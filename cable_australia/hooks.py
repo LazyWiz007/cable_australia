@@ -302,19 +302,25 @@ CUSTOM_PERMISSIONS = [
 	"Bin",
 	"Delivery Note",
 	"Item",
+	"Purchase Order",
 	"Quotation",
 	"Request for Quotation",
 	"Sales Invoice",
 	"Sales Order",
 	"Supplier Quotation",
+	"Warehouse",
 ]
 
 # Exported in this order, so records exist before others link to them.
 fixtures = [
 	{"dt": "Module Profile", "filters": [["name", "=", "Cable Australia staff"]]},
+	{"dt": "Custom Field", "filters": [["module", "=", "Cable Australia"]]},
 	{"dt": "Property Setter", "filters": [["module", "=", "Cable Australia"]]},
 	{"dt": "Custom DocPerm", "filters": [["parent", "in", CUSTOM_PERMISSIONS]]},
 	{"dt": "Custom Role", "filters": [["report", "is", "set"]]},
+	{"dt": "Workflow State", "filters": [["name", "in", ["Draft", "Waiting for Approval", "Approved", "Cancelled"]]]},
+	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Send for Approval", "Approve", "Send Back", "Cancel Order"]]]},
+	{"dt": "Workflow", "filters": [["name", "=", "Purchase Order Approval"]]},
 	{"dt": "Workspace", "filters": [["module", "=", "Cable Australia"]]},
 ]
 
@@ -322,7 +328,30 @@ fixtures = [
 override_whitelisted_methods = {
 	"erpnext.stock.get_item_details.get_item_details": "cable_australia.overrides.get_item_details",
 	"erpnext.stock.utils.get_incoming_rate": "cable_australia.overrides.get_incoming_rate",
+	"erpnext.buying.doctype.request_for_quotation.request_for_quotation.create_supplier_quotation": "cable_australia.features.ai_price.create_supplier_quotation",
 }
 
 # First page after an outside user signs in.
 role_home_page = {"Supplier": "rfq", "Customer": "quotations"}
+
+# The four key features
+doc_events = {
+	"Request for Quotation": {
+		"validate": "cable_australia.features.ai_price.clear_on_draft_rfq",
+		"before_submit": "cable_australia.features.ai_price.lock_on_rfq",
+	},
+	"Supplier Quotation": {"validate": "cable_australia.features.ai_price.compare_bid"},
+	"Purchase Order": {
+		"validate": "cable_australia.features.collusion.check_purchase_order",
+		"before_update_after_submit": "cable_australia.features.collusion.block_change_after_approval",
+	},
+	"Batch": {"validate": "cable_australia.features.dispatch.set_certificate_status"},
+	"Delivery Note": {"before_submit": "cable_australia.features.dispatch.check_delivery"},
+	"Sales Invoice": {"validate": "cable_australia.features.dispatch.block_stock_on_invoice"},
+}
+
+doctype_js = {
+	"Supplier Quotation": "public/js/supplier_quotation.js",
+	"Purchase Order": "public/js/purchase_order.js",
+	"Batch": "public/js/batch.js",
+}

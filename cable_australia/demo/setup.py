@@ -20,11 +20,18 @@ CABLES = [
 		"item_code": "CU-4C-16",
 		"item_name": "4-core 16 mm² copper cable",
 		"description": "4-core 16 mm² copper cable, sold by the metre",
+		"ca_metal": "Copper",
+		"ca_kg_per_metre": 0.57,
+		"ca_processing_cost": 3.50,
 	},
 	{
 		"item_code": "CU-1C-240-XLPE",
 		"item_name": "1-core 240 mm² copper cable, XLPE",
 		"description": "1-core 240 mm² copper cable, XLPE, 0.6/1 kV, sold by the metre",
+		"ca_metal": "Copper",
+		"ca_kg_per_metre": 2.15,
+		"ca_processing_cost": 6.00,
+		"ca_average_price": 41.00,
 	},
 ]
 
@@ -34,6 +41,7 @@ DRUMS = [
 	{"drum": "DRM-2026-0102", "item_code": "CU-4C-16", "metres": 320, "rate": 14.00},
 	{"drum": "DRM-2026-0103", "item_code": "CU-4C-16", "metres": 45, "rate": 14.00},
 ]
+SELL_PRICES = {"CU-4C-16": 20.00, "CU-1C-240-XLPE": 46.00}
 OPENING_STOCK_DATE = "2026-12-01"
 
 
@@ -46,7 +54,10 @@ def run():
 	setup_cables()
 	setup_drums()
 	setup_order_rules()
+	setup_prices()
 	users.run()
+	setup_certificates()
+	setup_shared_bank_account()
 	frappe.db.commit()
 	frappe.clear_cache()
 
@@ -155,6 +166,11 @@ def setup_cables():
 
 	for cable in CABLES:
 		if frappe.db.exists("Item", cable["item_code"]):
+			# Fill in price details on cables created before the AI price existed.
+			item = frappe.get_doc("Item", cable["item_code"])
+			if not item.ca_metal:
+				item.update({key: value for key, value in cable.items() if key.startswith("ca_")})
+				item.save()
 			continue
 		frappe.get_doc(
 			{
@@ -214,3 +230,103 @@ def setup_order_rules():
 	)
 	# No supplier bill for goods without a receipt.
 	frappe.db.set_single_value("Buying Settings", {"pr_required": "Yes", "maintain_same_rate": 1})
+	# The warehouse chooses the drum. ERPNext would otherwise take the oldest one, often a full drum.
+	frappe.db.set_single_value("Stock Settings", "auto_create_serial_and_batch_bundle_for_outward", 0)
+
+
+def setup_prices():
+	settings = frappe.get_single("Cable Price Settings")
+	if not settings.copper_usd_per_tonne:
+		settings.update(
+			{
+				"copper_usd_per_tonne": 10000,
+				"aluminium_usd_per_tonne": 2500,
+				"aud_usd_rate": 0.66,
+				"freight_per_metre": 1.50,
+				"average_price_weight": 30,
+				"variance_limit": 2,
+			}
+		)
+		settings.save()
+
+	for item_code, rate in SELL_PRICES.items():
+		key = {"item_code": item_code, "price_list": "Standard Selling"}
+		if not frappe.db.exists("Item Price", key):
+			frappe.get_doc({"doctype": "Item Price", "price_list_rate": rate, **key}).insert()
+
+
+def setup_certificates():
+	"""Two drums have a sample certificate. DRM-2026-0103 has none, so it shows as blocked."""
+	for drum in ("DRM-2026-0101", "DRM-2026-0102"):
+		batch = frappe.get_doc("Batch", drum)
+		if batch.ca_test_certificate:
+			continue
+		file = frappe.get_doc(
+			{
+				"doctype": "File",
+				"file_name": f"MTC-{drum}.pdf",
+				"attached_to_doctype": "Batch",
+				"attached_to_name": drum,
+				"attached_to_field": "ca_test_certificate",
+				"is_private": 1,
+				"content": sample_pdf(f"SAMPLE test certificate for drum {drum}. Demo only."),
+			}
+		).insert()
+		batch.ca_test_certificate = file.file_url
+		batch.save()
+	for drum in frappe.get_all("Batch", {"ca_test_certificate": ["is", "not set"]}, pluck="name"):
+		frappe.db.set_value("Batch", drum, "ca_certificate_status", "Blocked")
+
+
+def sample_pdf(text):
+	"""A one-line PDF, so the demo needs no real certificate."""
+	stream = f"BT /F1 14 Tf 60 760 Td ({text}) Tj ET"
+	objects = [
+		"<< /Type /Catalog /Pages 2 0 R >>",
+		"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+		"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R"
+		" /Resources << /Font << /F1 5 0 R >> >> >>",
+		f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream",
+		"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+	]
+	pdf, offsets = "%PDF-1.4\n", []
+	for number, body in enumerate(objects, 1):
+		offsets.append(len(pdf))
+		pdf += f"{number} 0 obj\n{body}\nendobj\n"
+	start = len(pdf)
+	pdf += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n"
+	pdf += "".join(f"{offset:010d} 00000 n \n" for offset in offsets)
+	pdf += f"trailer << /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF"
+	return pdf.encode()
+
+
+def setup_shared_bank_account():
+	"""Supplier B shares a made-up bank account with a made-up staff member."""
+	shared = "000-000 12345678"
+	if not frappe.db.exists("Employee", {"bank_ac_no": shared}):
+		frappe.get_doc(
+			{
+				"doctype": "Employee",
+				"first_name": "Alex",
+				"last_name": "Sample",
+				"company": COMPANY,
+				"gender": "Prefer not to say",
+				"date_of_birth": "1990-01-01",
+				"date_of_joining": "2025-07-01",
+				"bank_ac_no": shared,
+			}
+		).insert()
+
+	if not frappe.db.exists("Bank", "Sample Bank"):
+		frappe.get_doc({"doctype": "Bank", "bank_name": "Sample Bank"}).insert()
+	if not frappe.db.exists("Bank Account", {"party_type": "Supplier", "party": "Supplier B"}):
+		frappe.get_doc(
+			{
+				"doctype": "Bank Account",
+				"account_name": "Supplier B",
+				"bank": "Sample Bank",
+				"party_type": "Supplier",
+				"party": "Supplier B",
+				"bank_account_no": shared,
+			}
+		).insert()

@@ -39,3 +39,14 @@ Everyone shares one fictional password: `CableDemo2026`. Use it only on this loc
 | `supplier.a@example.com`, `supplier.b@example.com`, `supplier.c@example.com` | Suppliers A, B and C | Supplier portal |
 
 Logistics partners have no login yet. Permissions, hidden cost fields and home screens are in `cable_australia/fixtures`. After changing them in the browser, run `bench --site development.localhost export-fixtures --app cable_australia`.
+
+## The four key features
+
+| Feature | What it does | Code |
+|---|---|---|
+| AI price | Sending an RFQ works out a fair price per metre and locks it. Each bid shows its gap to that price, red above 2%. Rates are in Cable Price Settings. | `features/ai_price.py` |
+| Approval and warnings | Neeraj approves every purchase order. A bid that is not the cheapest needs a written reason. Shared bank accounts, ABNs and phone numbers with staff are flagged. | `features/collusion.py` |
+| Certificates | A drum without a test certificate cannot be dispatched. | `features/dispatch.py` |
+| Pre-dispatch checks | A delivery cannot be submitted until all three site checks are ticked. | `features/dispatch.py` |
+
+Bids are locked once sent, but they are not sealed: purchasing and the CEO can open them as they arrive.

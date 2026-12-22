@@ -1,0 +1,23 @@
+{
+ "actions": [], "creation": "2026-12-22 17:00:00", "doctype": "DocType", "editable_grid": 1, "engine": "InnoDB",
+ "field_order": ["metal_section", "copper_usd_per_tonne", "aluminium_usd_per_tonne", "column_break_1", "aud_usd_rate", "freight_per_metre", "rules_section", "average_price_weight", "column_break_2", "variance_limit"],
+ "fields": [
+  {"fieldname": "metal_section", "fieldtype": "Section Break", "label": "Today's rates", "description": "Sample values typed in for the demo. A live price feed comes later."},
+  {"fieldname": "copper_usd_per_tonne", "fieldtype": "Float", "label": "Copper (US$ per tonne)", "reqd": 1, "non_negative": 1},
+  {"fieldname": "aluminium_usd_per_tonne", "fieldtype": "Float", "label": "Aluminium (US$ per tonne)", "reqd": 1, "non_negative": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "aud_usd_rate", "fieldtype": "Float", "label": "US$ for A$1", "precision": "4", "reqd": 1, "non_negative": 1},
+  {"fieldname": "freight_per_metre", "fieldtype": "Currency", "label": "Freight (A$ per metre)", "options": "AUD", "non_negative": 1},
+  {"fieldname": "rules_section", "fieldtype": "Section Break", "label": "Rules"},
+  {"fieldname": "average_price_weight", "fieldtype": "Percent", "label": "Weight given to the 60-day average price", "default": "30"},
+  {"fieldname": "column_break_2", "fieldtype": "Column Break"},
+  {"fieldname": "variance_limit", "fieldtype": "Percent", "label": "Flag bids above the AI price by more than", "default": "2"}
+ ],
+ "issingle": 1, "links": [], "modified": "2026-12-22 17:00:00", "modified_by": "Administrator", "module": "Cable Australia", "name": "Cable Price Settings", "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "email": 1, "print": 1, "read": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"read": 1, "role": "Purchase User"},
+  {"read": 1, "role": "Purchase Manager"}
+ ],
+ "sort_field": "modified", "sort_order": "DESC", "states": [], "track_changes": 1
+}
