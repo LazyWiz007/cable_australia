@@ -1,0 +1,9 @@
+.DS_Store
+*.pyc
+__pycache__/
+*.egg-info
+*.swp
+node_modules/
+dist/
+.env
+site_config.json
