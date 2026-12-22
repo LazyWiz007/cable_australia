@@ -279,3 +279,50 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Cable Australia
+# ---------------
+
+permission_query_conditions = {
+	"Contact": "cable_australia.permissions.contact_query",
+	"Address": "cable_australia.permissions.address_query",
+	"User": "cable_australia.permissions.user_query",
+}
+
+has_permission = {
+	"Contact": "cable_australia.permissions.not_a_supplier",
+	"Address": "cable_australia.permissions.not_a_supplier",
+}
+
+# DocTypes whose role permissions we changed. ERPNext ignores its own rules for these.
+CUSTOM_PERMISSIONS = [
+	"Bank Reconciliation Tool",
+	"Bank Statement Import",
+	"Batch",
+	"Bin",
+	"Delivery Note",
+	"Item",
+	"Quotation",
+	"Request for Quotation",
+	"Sales Invoice",
+	"Sales Order",
+	"Supplier Quotation",
+]
+
+# Exported in this order, so records exist before others link to them.
+fixtures = [
+	{"dt": "Module Profile", "filters": [["name", "=", "Cable Australia staff"]]},
+	{"dt": "Property Setter", "filters": [["module", "=", "Cable Australia"]]},
+	{"dt": "Custom DocPerm", "filters": [["parent", "in", CUSTOM_PERMISSIONS]]},
+	{"dt": "Custom Role", "filters": [["report", "is", "set"]]},
+	{"dt": "Workspace", "filters": [["module", "=", "Cable Australia"]]},
+]
+
+# Sales staff never receive the purchase cost, not even in the background.
+override_whitelisted_methods = {
+	"erpnext.stock.get_item_details.get_item_details": "cable_australia.overrides.get_item_details",
+	"erpnext.stock.utils.get_incoming_rate": "cable_australia.overrides.get_incoming_rate",
+}
+
+# First page after an outside user signs in.
+role_home_page = {"Supplier": "rfq", "Customer": "quotations"}

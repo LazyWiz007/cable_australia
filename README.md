@@ -22,3 +22,20 @@ bench --site development.localhost set-config mute_emails 1
 ```
 
 When running frappe_docker without VS Code, publish ports 8000 and 9000 of the `frappe` service on `127.0.0.1` in `.devcontainer/docker-compose.yml`.
+
+## Demo logins
+
+Everyone shares one fictional password: `CableDemo2026`. Use it only on this local demo.
+
+| Login | Who | Starts on |
+|---|---|---|
+| `ceo@example.com` | Neeraj (CEO) | CEO Home |
+| `sales@example.com` | Sales | Sales Home |
+| `purchasing@example.com` | Purchasing | Purchasing Home |
+| `warehouse.brisbane@example.com` | Warehouse, Brisbane | Warehouse Home |
+| `warehouse.melbourne@example.com` | Warehouse, Melbourne | Warehouse Home |
+| `accounts@example.com` | Accounts | Accounts Home |
+| `customer@example.com` | SunPeak Energy Contractors | Customer portal |
+| `supplier.a@example.com`, `supplier.b@example.com`, `supplier.c@example.com` | Suppliers A, B and C | Supplier portal |
+
+Logistics partners have no login yet. Permissions, hidden cost fields and home screens are in `cable_australia/fixtures`. After changing them in the browser, run `bench --site development.localhost export-fixtures --app cable_australia`.

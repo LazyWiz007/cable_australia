@@ -1,0 +1,201 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-22 21:15:24.736457",
+  "name": "5fv7152ihi",
+  "page": null,
+  "ref_doctype": "Address",
+  "report": "Address And Contacts",
+  "roles": [
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Maintenance User"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-22 21:15:24.746281",
+  "name": "5fvdr4bub5",
+  "page": null,
+  "ref_doctype": "Cost Center",
+  "report": "Budget Variance Report",
+  "roles": [
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Accounts User"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-22 21:15:24.751414",
+  "name": "5fv44dsb16",
+  "page": null,
+  "ref_doctype": "Item",
+  "report": "Item Price Stock",
+  "roles": [
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Stock Manager"
+   },
+   {
+    "role": "Maintenance User"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Item Manager"
+   },
+   {
+    "role": "Manufacturing User"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-22 21:15:24.754753",
+  "name": "5fvi9nsh9s",
+  "page": null,
+  "ref_doctype": "Item",
+  "report": "Item Variant Details",
+  "roles": [
+   {
+    "role": "Maintenance User"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Manufacturing User"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Stock Manager"
+   },
+   {
+    "role": "Item Manager"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-22 21:15:24.758633",
+  "name": "5fvrgogv2c",
+  "page": null,
+  "ref_doctype": "Stock Ledger Entry",
+  "report": "Serial No Ledger",
+  "roles": [
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Purchase User"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-22 21:15:24.761292",
+  "name": "5fv3jl2trn",
+  "page": null,
+  "ref_doctype": "Serial and Batch Bundle",
+  "report": "Serial and Batch Summary",
+  "roles": [
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "System Manager"
+   },
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Maintenance User"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-22 21:15:24.764236",
+  "name": "5fvm089vt3",
+  "page": null,
+  "ref_doctype": "Item",
+  "report": "Stock Ageing",
+  "roles": [
+   {
+    "role": "Purchase User"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Maintenance User"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Manufacturing User"
+   },
+   {
+    "role": "Stock Manager"
+   },
+   {
+    "role": "Item Manager"
+   }
+  ]
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Custom Role",
+  "modified": "2026-12-22 21:15:24.767464",
+  "name": "5fvh47ee6s",
+  "page": null,
+  "ref_doctype": "Stock Ledger Entry",
+  "report": "Warehouse wise Item Balance Age and Value",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Stock User"
+   },
+   {
+    "role": "Stock Manager"
+   }
+  ]
+ }
+]

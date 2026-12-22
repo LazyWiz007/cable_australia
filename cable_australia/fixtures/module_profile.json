@@ -1,0 +1,131 @@
+[
+ {
+  "block_modules": [
+   {
+    "module": "EDI"
+   },
+   {
+    "module": "Subcontracting"
+   },
+   {
+    "module": "Bulk Transaction"
+   },
+   {
+    "module": "Telephony"
+   },
+   {
+    "module": "Communication"
+   },
+   {
+    "module": "Quality Management"
+   },
+   {
+    "module": "ERPNext Integrations"
+   },
+   {
+    "module": "Regional"
+   },
+   {
+    "module": "Maintenance"
+   },
+   {
+    "module": "Portal"
+   },
+   {
+    "module": "Assets"
+   },
+   {
+    "module": "Utilities"
+   },
+   {
+    "module": "Support"
+   },
+   {
+    "module": "Stock"
+   },
+   {
+    "module": "Manufacturing"
+   },
+   {
+    "module": "Setup"
+   },
+   {
+    "module": "Selling"
+   },
+   {
+    "module": "Projects"
+   },
+   {
+    "module": "Buying"
+   },
+   {
+    "module": "CRM"
+   },
+   {
+    "module": "Accounts"
+   },
+   {
+    "module": "Domain Enrichment"
+   },
+   {
+    "module": "Lead Syncing"
+   },
+   {
+    "module": "Users"
+   },
+   {
+    "module": "Data"
+   },
+   {
+    "module": "Build"
+   },
+   {
+    "module": "System"
+   },
+   {
+    "module": "Flow"
+   },
+   {
+    "module": "Studio"
+   },
+   {
+    "module": "Automation"
+   },
+   {
+    "module": "Contacts"
+   },
+   {
+    "module": "Printing"
+   },
+   {
+    "module": "Integrations"
+   },
+   {
+    "module": "Desk"
+   },
+   {
+    "module": "Geo"
+   },
+   {
+    "module": "Custom"
+   },
+   {
+    "module": "Email"
+   },
+   {
+    "module": "Workflow"
+   },
+   {
+    "module": "Website"
+   },
+   {
+    "module": "Core"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Module Profile",
+  "modified": "2026-12-22 21:16:46.733162",
+  "module_profile_name": "Cable Australia staff",
+  "name": "Cable Australia staff"
+ }
+]

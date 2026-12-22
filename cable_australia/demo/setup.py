@@ -7,6 +7,8 @@ import json
 
 import frappe
 
+from cable_australia.demo import users
+
 COMPANY = "Cable Australia (Demo)"
 ABBR = "CA"
 BRISBANE = f"Brisbane - {ABBR}"
@@ -37,11 +39,14 @@ OPENING_STOCK_DATE = "2026-12-01"
 
 def run():
 	setup_company()
+	remove_crm_samples()
 	setup_system()
 	setup_gst()
 	setup_warehouses()
 	setup_cables()
 	setup_drums()
+	setup_order_rules()
+	users.run()
 	frappe.db.commit()
 	frappe.clear_cache()
 
@@ -77,6 +82,14 @@ def setup_company():
 	)
 	if not frappe.db.exists("Company", COMPANY):
 		frappe.throw(f"Company setup did not finish: {result}")
+
+
+def remove_crm_samples():
+	"""Frappe CRM installs its own sample leads and users. Its own function removes only those."""
+	if not frappe.db.get_default("crm_demo_data_discarded") or frappe.db.get_default("crm_demo_data_created"):
+		from crm.demo.api import discard_demo_data
+
+		discard_demo_data()
 
 
 def setup_system():
@@ -191,3 +204,13 @@ def setup_drums():
 			],
 		}
 	).insert().submit()
+
+
+def setup_order_rules():
+	"""Switch on ERPNext's own checks for the steps staff used to skip."""
+	# Invoice only after goods leave. Warehouse cannot change the price agreed on the order.
+	frappe.db.set_single_value(
+		"Selling Settings", {"dn_required": "Yes", "maintain_same_sales_rate": 1}
+	)
+	# No supplier bill for goods without a receipt.
+	frappe.db.set_single_value("Buying Settings", {"pr_required": "Yes", "maintain_same_rate": 1})
