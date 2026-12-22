@@ -296,12 +296,16 @@ has_permission = {
 
 # DocTypes whose role permissions we changed. ERPNext ignores its own rules for these.
 CUSTOM_PERMISSIONS = [
+	"Address",
+	"Bank",
 	"Bank Reconciliation Tool",
 	"Bank Statement Import",
 	"Batch",
 	"Bin",
+	"Contact",
 	"Delivery Note",
 	"Item",
+	"Landed Cost Voucher",
 	"Purchase Order",
 	"Quotation",
 	"Request for Quotation",
@@ -318,9 +322,10 @@ fixtures = [
 	{"dt": "Property Setter", "filters": [["module", "=", "Cable Australia"]]},
 	{"dt": "Custom DocPerm", "filters": [["parent", "in", CUSTOM_PERMISSIONS]]},
 	{"dt": "Custom Role", "filters": [["report", "is", "set"]]},
-	{"dt": "Workflow State", "filters": [["name", "in", ["Draft", "Waiting for Approval", "Approved", "Cancelled"]]]},
-	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Send for Approval", "Approve", "Send Back", "Cancel Order"]]]},
+	{"dt": "Workflow State", "filters": [["name", "in", ["Draft", "Waiting for Approval", "Approved", "Sent to Supplier", "Cancelled"]]]},
+	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Send for Approval", "Approve", "Send Back", "Send to Supplier", "Cancel Order"]]]},
 	{"dt": "Workflow", "filters": [["name", "=", "Purchase Order Approval"]]},
+	{"dt": "Notification", "filters": [["module", "=", "Cable Australia"]]},
 	{"dt": "Workspace", "filters": [["module", "=", "Cable Australia"]]},
 ]
 
@@ -336,18 +341,42 @@ role_home_page = {"Supplier": "rfq", "Customer": "quotations"}
 
 # The four key features
 doc_events = {
+	"CRM Deal": {"validate": "cable_australia.features.crm.link_known_customer"},
 	"Request for Quotation": {
 		"validate": "cable_australia.features.ai_price.clear_on_draft_rfq",
 		"before_submit": "cable_australia.features.ai_price.lock_on_rfq",
 	},
 	"Supplier Quotation": {"validate": "cable_australia.features.ai_price.compare_bid"},
 	"Purchase Order": {
-		"validate": "cable_australia.features.collusion.check_purchase_order",
-		"before_update_after_submit": "cable_australia.features.collusion.block_change_after_approval",
+		"validate": [
+			"cable_australia.features.collusion.check_purchase_order",
+			"cable_australia.features.purchase_order.lock_while_with_neeraj",
+		],
+		"before_submit": "cable_australia.features.purchase_order.before_send",
+		"before_update_after_submit": [
+			"cable_australia.features.collusion.block_change_after_approval",
+			"cable_australia.features.purchase_order.update_arrival_date",
+		],
 	},
 	"Batch": {"validate": "cable_australia.features.dispatch.set_certificate_status"},
-	"Delivery Note": {"before_submit": "cable_australia.features.dispatch.check_delivery"},
-	"Sales Invoice": {"validate": "cable_australia.features.dispatch.block_stock_on_invoice"},
+	"Purchase Receipt": {
+		"on_submit": "cable_australia.features.drums.update_status",
+		"on_cancel": "cable_australia.features.drums.update_status",
+	},
+	"Delivery Note": {
+		"before_submit": "cable_australia.features.dispatch.check_delivery",
+		"on_submit": "cable_australia.features.drums.after_dispatch",
+		"before_cancel": "cable_australia.features.drums.before_dispatch_cancel",
+		"on_cancel": "cable_australia.features.drums.update_status",
+	},
+	"Stock Entry": {
+		"on_submit": "cable_australia.features.drums.update_status",
+		"on_cancel": "cable_australia.features.drums.update_status",
+	},
+	"Sales Invoice": {
+		"validate": "cable_australia.features.dispatch.block_stock_on_invoice",
+		"before_submit": "cable_australia.features.dispatch.need_proof_of_delivery",
+	},
 }
 
 doctype_js = {

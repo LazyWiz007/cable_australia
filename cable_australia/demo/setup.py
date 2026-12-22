@@ -7,7 +7,8 @@ import json
 
 import frappe
 
-from cable_australia.demo import users
+from cable_australia.demo import trading, users
+from cable_australia.features.drums import set_drum_status
 
 COMPANY = "Cable Australia (Demo)"
 ABBR = "CA"
@@ -58,6 +59,9 @@ def run():
 	users.run()
 	setup_certificates()
 	setup_shared_bank_account()
+	trading.run()
+	for drum in frappe.get_all("Batch", pluck="name"):
+		set_drum_status(drum)
 	frappe.db.commit()
 	frappe.clear_cache()
 
@@ -129,7 +133,7 @@ def setup_gst():
 
 
 def setup_warehouses():
-	for name in ("Brisbane", "Melbourne"):
+	for name in ("Brisbane", "Melbourne", "Brisbane Rejected", "Melbourne Rejected"):
 		if not frappe.db.exists("Warehouse", f"{name} - {ABBR}"):
 			frappe.get_doc(
 				{
@@ -137,6 +141,7 @@ def setup_warehouses():
 					"warehouse_name": name,
 					"company": COMPANY,
 					"parent_warehouse": f"All Warehouses - {ABBR}",
+					"is_rejected_warehouse": int(name.endswith("Rejected")),
 				}
 			).insert()
 

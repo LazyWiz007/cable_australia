@@ -88,7 +88,7 @@ def _clean(values):
 
 
 def block_change_after_approval(doc, method=None):
-	"""Purchase Order before update after submit. Neeraj approved this total, so only an approver may change it."""
+	"""Purchase Order before update after submit. Only an approver may change the total Neeraj approved."""
 	approved = frappe.db.get_value("Purchase Order", doc.name, "base_net_total")
 	if flt(approved, 2) != flt(doc.base_net_total, 2) and "Purchase Manager" not in frappe.get_roles():
 		frappe.throw(_("This order is already approved. Ask Neeraj to change it, or cancel it and start again."))

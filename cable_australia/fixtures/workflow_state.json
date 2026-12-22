@@ -3,9 +3,9 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "ok-sign",
-  "modified": "2026-12-22 15:55:08.399029",
+  "modified": "2026-12-22 21:33:37.157988",
   "name": "Approved",
-  "style": "Success",
+  "style": "Primary",
   "workflow_state_name": "Approved"
  },
  {
@@ -34,5 +34,14 @@
   "name": "Cancelled",
   "style": "Danger",
   "workflow_state_name": "Cancelled"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-12-22 21:33:37.151850",
+  "name": "Sent to Supplier",
+  "style": "Success",
+  "workflow_state_name": "Sent to Supplier"
  }
 ]

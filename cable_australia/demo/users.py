@@ -5,6 +5,9 @@ import frappe
 # One shared password for the demo logins only. It is listed in the README.
 DEMO_PASSWORD = "CableDemo2026"
 
+# Drums that fail inspection go here and can never be sold.
+REJECTED = "Brisbane Rejected - CA"
+
 STAFF = [
 	{
 		"email": "ceo@example.com",
@@ -24,14 +27,14 @@ STAFF = [
 		"name": "Warehouse Brisbane demo",
 		"roles": ["Stock User", "Quality Manager"],
 		"home": "Warehouse Home",
-		"warehouse": "Brisbane - CA",
+		"warehouses": ["Brisbane - CA", REJECTED],
 	},
 	{
 		"email": "warehouse.melbourne@example.com",
 		"name": "Warehouse Melbourne demo",
 		"roles": ["Stock User", "Quality Manager"],
 		"home": "Warehouse Home",
-		"warehouse": "Melbourne - CA",
+		"warehouses": ["Melbourne - CA", "Melbourne Rejected - CA"],
 	},
 	{
 		"email": "accounts@example.com",
@@ -78,17 +81,20 @@ def setup_staff(person):
 	user.default_workspace = person["home"]
 	user.save()
 
-	warehouse = person.get("warehouse")
-	if warehouse and not frappe.db.exists(
-		"User Permission", {"user": user.name, "allow": "Warehouse", "for_value": warehouse}
-	):
+	# Two locations and no default, so ERPNext does not fill the rejected box with the main warehouse.
+	for warehouse in person.get("warehouses", []):
+		existing = frappe.db.exists(
+			"User Permission", {"user": user.name, "allow": "Warehouse", "for_value": warehouse}
+		)
+		if existing:
+			frappe.db.set_value("User Permission", existing, "is_default", 0)
+			continue
 		frappe.get_doc(
 			{
 				"doctype": "User Permission",
 				"user": user.name,
 				"allow": "Warehouse",
 				"for_value": warehouse,
-				"is_default": 1,
 				"apply_to_all_doctypes": 1,
 			}
 		).insert()

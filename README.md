@@ -50,3 +50,17 @@ Logistics partners have no login yet. Permissions, hidden cost fields and home s
 | Pre-dispatch checks | A delivery cannot be submitted until all three site checks are ticked. | `features/dispatch.py` |
 
 Bids are locked once sent, but they are not sealed: purchasing and the CEO can open them as they arrive.
+
+## The sample order
+
+After `demo.setup.run`, these commands play the order from enquiry to matched payment. Each step runs as the demo user who would do it.
+
+| To do this | Run |
+|---|---|
+| Play the whole order | `bench --site development.localhost execute cable_australia.demo.order.run` |
+| Stop after a step, then carry on by hand | `bench --site development.localhost execute cable_australia.demo.order.run --kwargs '{"upto": 8}'` |
+| Clear the order and start again | `bench --site development.localhost execute cable_australia.demo.order.reset` |
+
+`reset` removes every enquiry, quotation, order, delivery, invoice and payment on the demo site, including ones made by hand. It refuses to run on any other site.
+
+The purchase order goes through these states: Draft, Waiting for Approval, Approved (Neeraj agrees with the pick), Sent to Supplier.
