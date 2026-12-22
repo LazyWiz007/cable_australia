@@ -7,6 +7,7 @@ import json
 
 import frappe
 
+from cable_australia import branding
 from cable_australia.demo import trading, users
 from cable_australia.features.drums import set_drum_status
 
@@ -50,6 +51,7 @@ def run():
 	setup_company()
 	remove_crm_samples()
 	setup_system()
+	branding.setup(COMPANY)
 	setup_gst()
 	setup_warehouses()
 	setup_cables()

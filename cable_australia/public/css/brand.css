@@ -1,0 +1,66 @@
+/* Cable Australia branding. One file for the desk, the sign-in page, the portals and the CRM.
+   The blue is taken from the company logo. */
+:root,
+[data-theme] {
+	--ca-blue: #0147ba;
+	--ca-blue-hover: #013a99;
+	--ca-blue-active: #012e7a;
+	--btn-primary: var(--ca-blue);
+}
+
+/* Main buttons: desk, sign-in page and portals. Red warning buttons keep their red. */
+.es-button[data-variant="solid"]:not([data-theme="red"], .btn-danger) {
+	--bt-solid-bg: var(--ca-blue);
+	--bt-solid-bg-hover: var(--ca-blue-hover);
+	--bt-solid-bg-active: var(--ca-blue-active);
+	--bt-solid-fg: #fff;
+}
+
+:is(.btn, .es-button).btn-primary,
+:is(.btn, .es-button).btn-primary:hover,
+:is(.btn, .es-button).btn-primary:focus {
+	background-color: var(--ca-blue);
+	border-color: var(--ca-blue);
+	color: #fff;
+}
+
+:is(.btn, .es-button).btn-primary:hover {
+	background-color: var(--ca-blue-hover);
+}
+
+:is(.btn, .es-button).btn-primary:active {
+	background-color: var(--ca-blue-active) !important;
+	color: #fff !important;
+}
+
+/* Main buttons: CRM */
+button.bg-surface-gray-10 {
+	background-color: var(--ca-blue);
+	color: #fff;
+}
+
+button.bg-surface-gray-10:hover {
+	background-color: var(--ca-blue-hover);
+}
+
+button.bg-surface-gray-10:active {
+	background-color: var(--ca-blue-active);
+}
+
+/* Logo */
+body .page-card-head img.app-logo {
+	max-height: 64px;
+}
+
+.navbar-brand img.ca-logo {
+	height: 36px;
+	width: auto;
+}
+
+/* The company name in the logo is black, so give it a white backing on dark screens. */
+[data-theme="dark"] .page-card-head img.app-logo,
+[data-theme="dark"] .navbar-brand img.ca-logo {
+	background: #fff;
+	border-radius: 6px;
+	padding: 6px;
+}

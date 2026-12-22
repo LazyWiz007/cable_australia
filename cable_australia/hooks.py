@@ -4,6 +4,7 @@ app_publisher = "Webrook Technologies & Consulting"
 app_description = "Cable Australia ERP demo on ERPNext v16"
 app_email = "demo@example.com"
 app_license = "mit"
+app_logo_url = "/assets/cable_australia/images/mark.png"
 
 # Apps
 # ------------------
@@ -34,11 +35,11 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/cable_australia/css/cable_australia.css"
+app_include_css = "/assets/cable_australia/css/brand.css"
 # app_include_js = "/assets/cable_australia/js/cable_australia.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/cable_australia/css/cable_australia.css"
+web_include_css = "/assets/cable_australia/css/brand.css"
 # web_include_js = "/assets/cable_australia/js/cable_australia.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -403,3 +404,5 @@ doctype_js = {
 	"Delivery Note": ["public/js/main_action.js", "public/js/delivery_note.js"],
 	"Bank Reconciliation Tool": "public/js/bank_reconciliation_tool.js",
 }
+
+after_request = ["cable_australia.branding.style_crm"]

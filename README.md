@@ -40,6 +40,10 @@ Everyone shares one fictional password: `CableDemo2026`. Use it only on this loc
 
 Logistics partners have no login yet. Permissions, hidden cost fields and home screens are in `cable_australia/fixtures`. After changing them in the browser, run `bench --site development.localhost export-fixtures --app cable_australia`.
 
+## Branding
+
+The logo is `public/images/logo.png` (`mark.png` is the square version). The button blue, `#0147ba`, comes from the logo and is set once in `public/css/brand.css`. `branding.py` puts them on the sign-in page, portals, CRM and printed documents.
+
 ## The four key features
 
 | Feature | What it does | Code |
