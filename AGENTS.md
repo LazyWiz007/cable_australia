@@ -39,6 +39,7 @@ When you answer:
 | `cable_australia/report/bid_comparison/` | The Compare bids report |
 | `fixtures/` | Fields, approval workflow, permissions, home screens, reminders |
 | `demo/setup.py`, `demo/users.py`, `demo/trading.py` | Sample data and logins |
+| `demo/background.py` | Other customers, enquiries, quotations and invoices |
 | `demo/order.py` | Plays the sample order, and resets it |
 | `hooks.py` | Connects all of the above to ERPNext |
 

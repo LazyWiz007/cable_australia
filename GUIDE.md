@@ -359,7 +359,7 @@ Without a proof of delivery, the invoice cannot be submitted. The customer sees 
 
 ### Step 17. Follow up late payment
 
-Open **Overdue invoices**. The demo includes one invoice that was three weeks overdue when the sample data was loaded.
+Open **Overdue invoices**. SunPeak has one that was three weeks overdue when the sample data was loaded.
 
 | How late | Who the reminder is for |
 |---|---|
@@ -421,15 +421,19 @@ The limits below are **proposed defaults** and still need Cable Australia's agre
 |---|---|
 | Company | Cable Australia (Demo), Australian dollars, GST 10% |
 | Warehouses | Brisbane and Melbourne, each with a rejected area |
-| Cables | `CU-4C-16` (sells at A$20.00/m) and `CU-1C-240-XLPE` (sells at A$46.00/m) |
-| Drums in Brisbane | `DRM-2026-0101` 1,000 m, `DRM-2026-0102` 320 m, `DRM-2026-0103` 45 m (offcut, no certificate). All are `CU-4C-16`. Melbourne starts empty |
-| Customer | SunPeak Energy Contractors, with the Ridgeview Solar Farm site |
+| Cables for the example order | `CU-4C-16` (sells at A$20.00/m) and `CU-1C-240-XLPE` (sells at A$46.00/m) |
+| Other cables | DC solar, battery storage, 240 mm² aluminium, 22 kV medium voltage and fire-rated |
+| Drums for the example order | In Brisbane: `DRM-2026-0101` 1,000 m, `DRM-2026-0102` 320 m, `DRM-2026-0103` 45 m (offcut, no certificate). All are `CU-4C-16` |
+| Other drums | `DRM-2026-0104` to `0108` in Brisbane, and `0109` to `0113` in Melbourne |
+| Customer in the example order | SunPeak Energy Contractors, with the Ridgeview Solar Farm site |
+| Other customers | Wattlebrook Electrical, Redgum Flat Energy, Coralstone Energy Storage and Ironbark Ridge Data Centres |
+| Work in progress | 4 deals at different stages, 3 new enquiries and 3 quotations, all for the other customers |
 | Suppliers | Supplier A (preferred), Supplier B (planted warning), Supplier C (new) |
 | Freight | Outback Haul at A$3.20 per km, Coastline Freight at A$1,850 per city, Sample Sea Freight |
 | Staff record | "Alex Sample", who shares a bank account with Supplier B |
-| Overdue invoice | One for A$5,500.00 to SunPeak |
+| Unpaid invoices | 4, including SunPeak's overdue one for A$5,500.00 |
 
-The demo starts with no enquiries, quotations or orders. You create those by following section 5, or a script can play them for you. See [DEMO.md](DEMO.md).
+The other customers' work is there so the screens look like a business in use. The SunPeak order is not there at the start. You create it by following section 5, or a script can play it for you. See [DEMO.md](DEMO.md).
 
 ## 9. What is not in the demo yet
 
@@ -465,7 +469,7 @@ Purchasing can add cables. For an AI price, an administrator must also fill in t
 A few standard ERPNext words remain. "Batch" and "Drum" mean the same thing.
 
 **Can I break anything?**
-No real business data is connected. An administrator can clear the orders and start again. That removes everyone's orders, not only yours.
+No real business data is connected. An administrator can clear the orders and start again. That removes every order people have made, not only yours, and puts the sample data back.
 
 ## 11. Words used
 

@@ -153,7 +153,7 @@ def setup_inspection():
 			{"specification": check, "numeric": 0, "value": "Yes"} for check in checks
 		],
 	)
-	for item_code in ("CU-4C-16", "CU-1C-240-XLPE"):
+	for item_code in frappe.get_all("Item", {"item_group": "Cable"}, pluck="name"):
 		frappe.db.set_value(
 			"Item",
 			item_code,
@@ -218,7 +218,7 @@ def setup_bank():
 
 def setup_overdue_invoice():
 	"""One older invoice that is 3 weeks overdue, so the reminders have something to act on."""
-	if frappe.db.exists("Sales Invoice", {"is_opening": "Yes", "docstatus": 1}):
+	if frappe.db.exists("Sales Invoice", {"customer": CUSTOMER, "is_opening": "Yes", "docstatus": 1}):
 		return
 	invoice = frappe.get_doc(
 		{

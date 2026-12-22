@@ -8,7 +8,7 @@ import json
 import frappe
 
 from cable_australia import branding
-from cable_australia.demo import trading, users
+from cable_australia.demo import background, trading, users
 from cable_australia.features.drums import set_drum_status
 
 COMPANY = "Cable Australia (Demo)"
@@ -35,6 +35,46 @@ CABLES = [
 		"ca_processing_cost": 6.00,
 		"ca_average_price": 41.00,
 	},
+	{
+		"item_code": "DC-SOLAR-2C-6",
+		"item_name": "DC solar cable, twin 6 mm²",
+		"description": "DC solar cable, twin 6 mm² copper, 1.5 kV DC, sold by the metre",
+		"ca_metal": "Copper",
+		"ca_kg_per_metre": 0.11,
+		"ca_processing_cost": 0.45,
+	},
+	{
+		"item_code": "BESS-CU-1C-185",
+		"item_name": "Battery storage cable, 1-core 185 mm² copper",
+		"description": "Battery storage cable, 1-core 185 mm² copper, 1.5 kV DC, sold by the metre",
+		"ca_metal": "Copper",
+		"ca_kg_per_metre": 1.65,
+		"ca_processing_cost": 4.80,
+	},
+	{
+		"item_code": "AL-4C-240-XLPE",
+		"item_name": "4-core 240 mm² aluminium cable, XLPE",
+		"description": "4-core 240 mm² aluminium cable, XLPE, 0.6/1 kV, sold by the metre",
+		"ca_metal": "Aluminium",
+		"ca_kg_per_metre": 2.60,
+		"ca_processing_cost": 12.00,
+	},
+	{
+		"item_code": "MV-AL-1C-300",
+		"item_name": "Medium voltage cable, 1-core 300 mm² aluminium, 22 kV",
+		"description": "Medium voltage cable, 1-core 300 mm² aluminium, 12.7/22 kV, sold by the metre",
+		"ca_metal": "Aluminium",
+		"ca_kg_per_metre": 0.81,
+		"ca_processing_cost": 27.00,
+	},
+	{
+		"item_code": "FR-CU-4C-25",
+		"item_name": "Fire-rated cable, 4-core 25 mm² copper",
+		"description": "Fire-rated cable, 4-core 25 mm² copper, 0.6/1 kV, sold by the metre",
+		"ca_metal": "Copper",
+		"ca_kg_per_metre": 0.89,
+		"ca_processing_cost": 7.20,
+	},
 ]
 
 # One batch is one drum. The batch quantity is the length left on it.
@@ -42,8 +82,26 @@ DRUMS = [
 	{"drum": "DRM-2026-0101", "item_code": "CU-4C-16", "metres": 1000, "rate": 14.00},
 	{"drum": "DRM-2026-0102", "item_code": "CU-4C-16", "metres": 320, "rate": 14.00},
 	{"drum": "DRM-2026-0103", "item_code": "CU-4C-16", "metres": 45, "rate": 14.00},
+	{"drum": "DRM-2026-0104", "item_code": "DC-SOLAR-2C-6", "metres": 5000, "rate": 2.30},
+	{"drum": "DRM-2026-0105", "item_code": "DC-SOLAR-2C-6", "metres": 5000, "rate": 2.30},
+	{"drum": "DRM-2026-0106", "item_code": "BESS-CU-1C-185", "metres": 1000, "rate": 30.50},
+	{"drum": "DRM-2026-0107", "item_code": "BESS-CU-1C-185", "metres": 1000, "rate": 30.50},
+	{"drum": "DRM-2026-0108", "item_code": "FR-CU-4C-25", "metres": 500, "rate": 22.00},
+	{"drum": "DRM-2026-0109", "item_code": "AL-4C-240-XLPE", "metres": 500, "rate": 24.00, "warehouse": MELBOURNE},
+	{"drum": "DRM-2026-0110", "item_code": "AL-4C-240-XLPE", "metres": 500, "rate": 24.00, "warehouse": MELBOURNE},
+	{"drum": "DRM-2026-0111", "item_code": "MV-AL-1C-300", "metres": 1000, "rate": 32.50, "warehouse": MELBOURNE},
+	{"drum": "DRM-2026-0112", "item_code": "MV-AL-1C-300", "metres": 1000, "rate": 32.50, "warehouse": MELBOURNE},
+	{"drum": "DRM-2026-0113", "item_code": "FR-CU-4C-25", "metres": 35, "rate": 22.00, "warehouse": MELBOURNE},
 ]
-SELL_PRICES = {"CU-4C-16": 20.00, "CU-1C-240-XLPE": 46.00}
+SELL_PRICES = {
+	"CU-4C-16": 20.00,
+	"CU-1C-240-XLPE": 46.00,
+	"DC-SOLAR-2C-6": 3.20,
+	"BESS-CU-1C-185": 36.00,
+	"AL-4C-240-XLPE": 32.00,
+	"MV-AL-1C-300": 41.00,
+	"FR-CU-4C-25": 29.00,
+}
 OPENING_STOCK_DATE = "2026-12-01"
 
 
@@ -62,6 +120,7 @@ def run():
 	setup_certificates()
 	setup_shared_bank_account()
 	trading.run()
+	background.run()
 	for drum in frappe.get_all("Batch", pluck="name"):
 		set_drum_status(drum)
 	frappe.db.commit()
@@ -194,7 +253,7 @@ def setup_cables():
 
 
 def setup_drums():
-	"""Create each drum and put its opening length into the Brisbane warehouse, once."""
+	"""Create each drum and put its opening length into its warehouse, once."""
 	new = []
 	for row in DRUMS:
 		if not frappe.db.exists("Batch", row["drum"]):
@@ -217,7 +276,7 @@ def setup_drums():
 			"items": [
 				{
 					"item_code": row["item_code"],
-					"warehouse": BRISBANE,
+					"warehouse": row.get("warehouse", BRISBANE),
 					"qty": row["metres"],
 					"valuation_rate": row["rate"],
 					"use_serial_batch_fields": 1,
@@ -265,8 +324,8 @@ def setup_prices():
 
 
 def setup_certificates():
-	"""Two drums have a sample certificate. DRM-2026-0103 has none, so it shows as blocked."""
-	for drum in ("DRM-2026-0101", "DRM-2026-0102"):
+	"""Every drum has a sample certificate except DRM-2026-0103, so that one shows as blocked."""
+	for drum in [row["drum"] for row in DRUMS if row["drum"] != "DRM-2026-0103"]:
 		batch = frappe.get_doc("Batch", drum)
 		if batch.ca_test_certificate:
 			continue

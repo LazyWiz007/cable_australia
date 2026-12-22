@@ -81,6 +81,6 @@ After `demo.setup.run`, these commands play the order from enquiry to matched pa
 | Make the bank file for matching by hand | `bench --site development.localhost execute cable_australia.demo.order.bank_file` |
 | Clear the order and start again | `bench --site development.localhost execute cable_australia.demo.order.reset` |
 
-`reset` removes every enquiry, quotation, order, delivery, invoice and payment on the demo site, including ones made by hand. It refuses to run on any other site.
+`reset` removes every enquiry, quotation, order, delivery, invoice and payment on the demo site, including ones made by hand. It then puts back the other customers' sample work (`demo/background.py`). It refuses to run on any other site.
 
 The purchase order goes through these states: Draft, Waiting for Approval, Approved (Neeraj agrees with the pick), Sent to Supplier.

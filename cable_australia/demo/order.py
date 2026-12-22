@@ -12,6 +12,7 @@ import frappe
 from frappe.model.workflow import apply_workflow
 from frappe.utils import add_days, add_to_date, flt, now_datetime, nowdate
 
+from cable_australia.demo import background
 from cable_australia.demo.setup import BRISBANE, COMPANY, SELL_PRICES, sample_pdf
 from cable_australia.demo.trading import BANK_ACCOUNT, CUSTOMER, SITE
 from cable_australia.features.drums import set_drum_status
@@ -47,6 +48,15 @@ ORDER_RECORDS = [
 	"CRM Lead",
 ]
 
+# Where each document says which customer it is for.
+CUSTOMER_FIELD = {
+	"CRM Deal": "organization",
+	"Quotation": "party_name",
+	"Sales Order": "customer",
+	"Delivery Note": "customer",
+	"Sales Invoice": "customer",
+}
+
 RESTART_NUMBERS = (
 	"CRM-LEAD", "CRM-DEAL", "PUR-RFQ", "PUR-SQTN", "PUR-ORD", "SAL-QTN", "SAL-ORD", "MAT-PRE", "MAT-DN",
 	"MAT-STE", "MAT-QA", "MAT-LCV", "ACC-PINV", "ACC-PAY", "ACC-JV", "ACC-BTN",
@@ -75,8 +85,10 @@ def as_user(name):
 
 
 def find(doctype, **filters):
-	"""The sample order's own record. The demo holds one order at a time."""
+	"""The sample order's own record. The demo holds one SunPeak order at a time, among other customers' work."""
 	filters.setdefault("docstatus", ["<", 2])
+	if doctype in CUSTOMER_FIELD:
+		filters.setdefault(CUSTOMER_FIELD[doctype], CUSTOMER)
 	return frappe.db.get_value(doctype, filters, "name", order_by="creation desc")
 
 
@@ -511,7 +523,7 @@ def import_bank_file(invoice, start_import):
 
 
 def reset():
-	"""Remove every order record, including ones made by hand, and put the stock back.
+	"""Remove every order record, including ones made by hand, then put back the stock and the other customers' work.
 
 	Only for the demo site: it refuses to run anywhere else.
 	"""
@@ -543,6 +555,7 @@ def reset():
 	# Number the next order from 1 again. Sales invoices keep counting, because the overdue one stays.
 	for prefix in RESTART_NUMBERS:
 		frappe.db.sql("update `tabSeries` set current = 0 where name like %s", f"{prefix}-20%")
+	background.add_orders_in_progress()
 	frappe.db.commit()
 	print(f"Removed {removed} records. Run the order again, or walk through it by hand.")
 
