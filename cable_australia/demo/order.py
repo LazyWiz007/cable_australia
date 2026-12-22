@@ -14,8 +14,9 @@ from frappe.utils import add_days, add_to_date, flt, now_datetime, nowdate
 
 from cable_australia.demo.setup import BRISBANE, COMPANY, SELL_PRICES, sample_pdf
 from cable_australia.demo.trading import BANK_ACCOUNT, CUSTOMER, SITE
-from cable_australia.demo.users import REJECTED
 from cable_australia.features.drums import set_drum_status
+from cable_australia.features.picking import suggest_drums
+from cable_australia.features.receiving import receive_drums as enter_drums
 
 IN_STOCK, TO_BUY = "CU-4C-16", "CU-1C-240-XLPE"
 CUT_FROM = "DRM-2026-0102"
@@ -83,7 +84,7 @@ def attach(doctype, name, field, text):
 	file = frappe.get_doc(
 		{
 			"doctype": "File",
-			"file_name": f"{field.removeprefix('ca_')}-{name}.pdf",
+			"file_name": f"{(field or 'test_certificate').removeprefix('ca_')}-{name}.pdf",
 			"attached_to_doctype": doctype,
 			"attached_to_name": name,
 			"attached_to_field": field,
@@ -270,41 +271,18 @@ def receive_drums():
 	from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
 
 	with as_user("warehouse.brisbane"):
-		for drum in NEW_DRUMS:
-			if not frappe.db.exists("Batch", drum):
-				batch = frappe.get_doc({"doctype": "Batch", "batch_id": drum, "item": TO_BUY}).insert()
-				batch.ca_test_certificate = attach(
-					"Batch", drum, "ca_test_certificate", f"SAMPLE test certificate for drum {drum}. Demo only."
-				)
-				batch.save()
-
 		receipt = make_purchase_receipt(find("Purchase Order"))
-		receipt.rejected_warehouse = REJECTED
-		receipt.set("items", split_by_drum(receipt.items[0], NEW_DRUMS))
-		for row in receipt.items:
-			row.rejected_warehouse = REJECTED
 		receipt.insert()
-		for row in receipt.items:
-			inspection = frappe.get_doc(
-				{
-					"doctype": "Quality Inspection",
-					"inspection_type": "Incoming",
-					"reference_type": "Purchase Receipt",
-					"reference_name": receipt.name,
-					"child_row_reference": row.name,
-					"item_code": row.item_code,
-					"batch_no": row.batch_no,
-					"sample_size": 1,
-					"inspected_by": frappe.session.user,
-				}
-			)
-			inspection.get_item_specification_details()
-			for check in inspection.readings:
-				check.reading_value = "Yes"
-			inspection.insert()
-			inspection.submit()
+		metres = flt(receipt.items[0].qty) / len(NEW_DRUMS)
+		certificate = attach(
+			"Purchase Receipt", receipt.name, None, "SAMPLE test certificate for these drums. Demo only."
+		)
+		drums = [
+			{"drum": drum, "metres": metres, "not_damaged": 1, "label_ok": 1, "metres_ok": 1}
+			for drum in NEW_DRUMS
+		]
+		enter_drums(receipt.name, drums, certificate)
 		receipt.reload()
-		receipt.submit()
 
 	with as_user("accounts"):
 		voucher = frappe.get_doc(
@@ -335,19 +313,6 @@ def receive_drums():
 	return f"3 drums inspected and in stock ({receipt.name}), freight added to their cost"
 
 
-def split_by_drum(row, drums):
-	"""One row per drum, sharing the metres equally."""
-	rows = []
-	for drum in drums:
-		part = row.as_dict(no_default_fields=True)
-		for field in ("name", "idx", "parent", "serial_and_batch_bundle"):
-			part.pop(field, None)
-		part.update(qty=flt(row.qty) / len(drums), use_serial_batch_fields=1, batch_no=drum)
-		part.update(received_qty=part["qty"], stock_qty=part["qty"])
-		rows.append(part)
-	return rows
-
-
 def pick_drums():
 	if find("Delivery Note"):
 		return
@@ -355,12 +320,11 @@ def pick_drums():
 
 	with as_user("warehouse.brisbane"):
 		note = make_delivery_note(find("Sales Order"))
-		small, large = sorted(note.items, key=lambda row: row.qty)
-		note.set("items", split_by_drum(small, [CUT_FROM]) + split_by_drum(large, NEW_DRUMS))
 		note.transporter = "Outback Haul"
 		note.vehicle_no = "SAMPLE-01"
 		note.insert()
-	return f"drums chosen on {note.name}"
+		picked = [pick["drum"] for pick in suggest_drums(note.name)]
+	return f"system chose {', '.join(picked)} for {note.name}"
 
 
 def dispatch():
@@ -479,29 +443,32 @@ def match_payment():
 	invoice = frappe.get_doc("Sales Invoice", find("Sales Invoice", is_opening="No", docstatus=1))
 	if invoice.status == "Paid":
 		return
-	from erpnext.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool import (
-		create_payment_entry_and_reconcile,
-	)
 	from erpnext.accounts.doctype.bank_statement_import.bank_statement_import import start_import
-	from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
+
+	from cable_australia.features.bank import find_matches, record_matches
 
 	with as_user("accounts"):
 		if not find("Bank Transaction"):
 			import_bank_file(invoice, start_import)
-		line = find("Bank Transaction", deposit=invoice.outstanding_amount)
-		payment = get_payment_entry("Sales Invoice", invoice.name)
-		payment.reference_no, payment.reference_date = invoice.name, nowdate()
-		create_payment_entry_and_reconcile(line, payment.as_dict())
+		record_matches(BANK_ACCOUNT, [match["line"] for match in find_matches(BANK_ACCOUNT)])
 	invoice.reload()
 	return f"bank file imported and matched. {invoice.name} is {invoice.status}"
 
 
 def bank_csv(invoice):
 	return (
-		"Date,Description,Reference Number,Deposit,Withdrawal\n"
-		f"{nowdate()},Payment from {invoice.customer} {invoice.name},{invoice.name},{invoice.outstanding_amount:.2f},0\n"
-		f"{nowdate()},Sample flight booking,CARD-0042,0,420.00\n"
+		"Date,Description,Reference Number,Deposit,Withdrawal,Bank Account\n"
+		f"{nowdate()},Payment from {invoice.customer} {invoice.name},{invoice.name},{invoice.outstanding_amount:.2f},0,{BANK_ACCOUNT}\n"
+		f"{nowdate()},Sample flight booking,CARD-0042,0,420.00,{BANK_ACCOUNT}\n"
 	)
+
+
+def bank_file():
+	"""Print a sample bank file that pays the open customer invoice, for matching by hand on screen."""
+	name = find("Sales Invoice", is_opening="No", docstatus=1)
+	if not name:
+		frappe.throw("Send the customer invoice first.")
+	print(bank_csv(frappe.get_doc("Sales Invoice", name)), end="")
 
 
 def import_bank_file(invoice, start_import):

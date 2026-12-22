@@ -9,6 +9,13 @@ frappe.query_reports["Bid Comparison"] = {
 			get_query: () => ({ filters: { docstatus: 1 } }),
 		},
 	],
+	onload(report) {
+		// Open on the latest request, not on an empty page.
+		if (report.get_filter_value("request_for_quotation")) return;
+		frappe.db
+			.get_list("Request for Quotation", { filters: { docstatus: 1 }, order_by: "creation desc", limit: 1 })
+			.then((rows) => rows.length && report.set_filter_value("request_for_quotation", rows[0].name));
+	},
 	formatter(value, row, column, data, default_formatter) {
 		const text = default_formatter(value, row, column, data);
 		if (!data || !value) return text;

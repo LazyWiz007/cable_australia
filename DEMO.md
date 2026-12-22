@@ -1,0 +1,61 @@
+# Showing the demo
+
+One order, from enquiry to payment, clicked through as each person. Aim for about 20 minutes.
+
+## Before people arrive
+
+1. Start the site: `~/cable-australia/start.sh`, then open http://development.localhost:8000 in Chrome.
+2. Clear the last run: `~/cable-australia/bench.sh bench --site development.localhost execute cable_australia.demo.order.reset`
+3. Have `~/cable-australia/demo-files` ready. It holds a sample test certificate and a sample proof of delivery (copies are in `cable_australia/demo/samples`).
+4. Logins and the shared password are in the [README](README.md#demo-logins). Use a separate Chrome profile or window for each person, so you do not have to sign out each time.
+
+Short of time? Play the first steps by script and carry on by hand. This one stops just before the drums arrive:
+
+`~/cable-australia/bench.sh bench --site development.localhost execute cable_australia.demo.order.run --kwargs '{"upto": 11}'`
+
+## The order
+
+| # | Sign in as | Click | Point out |
+|---|---|---|---|
+| 1 | Sales | **Enquiries and deals**, create a lead for SunPeak Energy Contractors, then **Convert to Deal** | The customer is recognised, not set up twice |
+| 2 | Sales | **Drums in stock** | The 16 mm² cable is in stock. The 240 mm² is not |
+| 3 | Purchasing | **Requests for quotation**, new: Suppliers A, B and C, `CU-1C-240-XLPE`, 3,000 metres. Save, Submit | One request goes to all three. The AI price locks at $40.35 |
+| 4 | Supplier A, B, C | Open the request in the portal and bid 40.10, 41.50 and 39.20 | A supplier sees neither the AI price nor the other bids, and can bid only once |
+| 5 | Purchasing | **Compare bids** | Supplier B is 2.8% over the AI price and shows red. C is the cheapest |
+| 6 | Purchasing | Open Supplier A's bid, **Create > Purchase Order**, Save. Fill in **Why this supplier?**, then **Actions > Send for Approval** | A is not the cheapest, so it cannot go to Neeraj without a reason |
+| 7 | Neeraj | **Purchase orders to approve**, open it, **Actions > Approve** | Purchasing cannot approve its own pick |
+| 8 | Sales | On the deal, create the quotation: `CU-4C-16` 300 m and `CU-1C-240-XLPE` 3,000 m. Save, Submit, then **Create > Sales Order**, Save, Submit | $158,400.00 with GST. Sales never sees the supplier or the cost |
+| 9 | Purchasing | On the purchase order: **Actions > Send to Supplier**. Fill in Delivery terms, set Supplier reply to Accepted, add a weekly arrival check, Update | One place for terms, reply and arrival date |
+| 10 | Warehouse, Brisbane | **Orders arriving**, open it, **Receive this order**, then **Receive drums**: DRM-2026-0201, 0202 and 0203 at 1,000 m each. Tick that all passed, attach `sample-certificate.pdf`, **Put into stock** | One window does the check, the certificate and the stock. Try it on a phone |
+| 11 | Warehouse, Brisbane | **Orders to send out**, open it, **Make delivery**, then **Suggest drums** | It picks DRM-2026-0102, the smallest drum that fits, and leaves an 18.5 m offcut |
+| 12 | Warehouse, Brisbane | Press **Submit** before ticking the three checks. Then tick them, Save, Submit | The truck cannot leave until all three are ticked |
+| 13 | Warehouse, Brisbane | On the delivery, fill in who received it and attach `sample-proof.pdf` | It saves by itself |
+| 14 | Accounts | **Deliveries to invoice**, open it, **Make invoice**, Save, Submit | No proof of delivery, no invoice |
+| 15 | Accounts | **Arrivals to bill**, open it, **Create > Purchase Invoice**, Save, Submit | A supplier bill needs a receipt |
+| 16 | Accounts | Make the bank file (below). **Match bank payments**, **Upload Bank Statement**, Save, attach the file, **Start Import** | |
+| 17 | Accounts | **Match bank payments** again, then **Match to invoices**, Yes | It matches only when the invoice number and the exact amount both agree |
+| 18 | Sales, then Customer | Sales: the deal is Won and the invoice is Paid. Customer: **Invoices** | Everyone sees the same answer |
+
+The bank file has to carry the new invoice's number, so make it after step 14:
+
+`~/cable-australia/bench.sh bench --site development.localhost execute cable_australia.demo.order.bank_file > ~/cable-australia/demo-files/bank.csv`
+
+Also worth showing: the overdue sample invoice (**Overdue invoices**), and the warning on Supplier B, who shares a bank account with a staff member.
+
+## Things that can trip you up
+
+- In a table, click an empty part of the page to close a list. The Escape key deletes a new row.
+- After **Start Import**, the page can still say "Not Started". The lines are in: go to **Match bank payments**.
+- If a page looks out of date, reload it.
+- Ignore the "new Banking module" link on the bank page.
+
+## Say this plainly
+
+These are not in the demo yet:
+
+- Bids lock when sent, but are not sealed: purchasing and Neeraj can open them as they arrive.
+- Suppliers and logistics partners do not record their own replies, arrival dates or proof. Our staff enter them.
+- A changed arrival date does not alert anyone yet.
+- The packing list and consignment note are not produced.
+- Reminder emails are written but not sent. Email is switched off.
+- All prices, companies and rates are made up.

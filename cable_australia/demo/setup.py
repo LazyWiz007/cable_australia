@@ -237,6 +237,8 @@ def setup_order_rules():
 	frappe.db.set_single_value("Buying Settings", {"pr_required": "Yes", "maintain_same_rate": 1})
 	# The warehouse chooses the drum. ERPNext would otherwise take the oldest one, often a full drum.
 	frappe.db.set_single_value("Stock Settings", "auto_create_serial_and_batch_bundle_for_outward", 0)
+	# A failed drum may go to the rejected area. features/receiving.py still stops it going into stock.
+	frappe.db.set_single_value("Stock Settings", "action_if_quality_inspection_is_rejected", "Warn")
 
 
 def setup_prices():

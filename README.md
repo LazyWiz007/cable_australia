@@ -49,9 +49,13 @@ Logistics partners have no login yet. Permissions, hidden cost fields and home s
 | Certificates | A drum without a test certificate cannot be dispatched. | `features/dispatch.py` |
 | Pre-dispatch checks | A delivery cannot be submitted until all three site checks are ticked. | `features/dispatch.py` |
 
+Three helpers keep the screens short: **Receive drums** (`features/receiving.py`), **Suggest drums**, which picks the smallest drum that fits (`features/picking.py`), and **Match to invoices** for bank payments (`features/bank.py`).
+
 Bids are locked once sent, but they are not sealed: purchasing and the CEO can open them as they arrive.
 
 ## The sample order
+
+To show it to people by hand, follow [DEMO.md](DEMO.md).
 
 After `demo.setup.run`, these commands play the order from enquiry to matched payment. Each step runs as the demo user who would do it.
 
@@ -59,6 +63,7 @@ After `demo.setup.run`, these commands play the order from enquiry to matched pa
 |---|---|
 | Play the whole order | `bench --site development.localhost execute cable_australia.demo.order.run` |
 | Stop after a step, then carry on by hand | `bench --site development.localhost execute cable_australia.demo.order.run --kwargs '{"upto": 8}'` |
+| Make the bank file for matching by hand | `bench --site development.localhost execute cable_australia.demo.order.bank_file` |
 | Clear the order and start again | `bench --site development.localhost execute cable_australia.demo.order.reset` |
 
 `reset` removes every enquiry, quotation, order, delivery, invoice and payment on the demo site, including ones made by hand. It refuses to run on any other site.

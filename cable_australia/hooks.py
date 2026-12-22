@@ -303,6 +303,7 @@ CUSTOM_PERMISSIONS = [
 	"Batch",
 	"Bin",
 	"Contact",
+	"Data Import Log",
 	"Delivery Note",
 	"Item",
 	"Landed Cost Voucher",
@@ -346,8 +347,15 @@ doc_events = {
 		"validate": "cable_australia.features.ai_price.clear_on_draft_rfq",
 		"before_submit": "cable_australia.features.ai_price.lock_on_rfq",
 	},
-	"Supplier Quotation": {"validate": "cable_australia.features.ai_price.compare_bid"},
+	"Supplier Quotation": {
+		"validate": "cable_australia.features.ai_price.compare_bid",
+		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
+	},
+	"Quotation": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
+	"Sales Order": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
+	"Purchase Invoice": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
 	"Purchase Order": {
+		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
 		"validate": [
 			"cable_australia.features.collusion.check_purchase_order",
 			"cable_australia.features.purchase_order.lock_while_with_neeraj",
@@ -360,10 +368,16 @@ doc_events = {
 	},
 	"Batch": {"validate": "cable_australia.features.dispatch.set_certificate_status"},
 	"Purchase Receipt": {
+		"before_submit": "cable_australia.features.receiving.keep_failed_drums_out",
+		"on_update": [
+			"cable_australia.features.forms.keep_tax_rows_current",
+			"cable_australia.features.receiving.skip_inspection_reminder",
+		],
 		"on_submit": "cable_australia.features.drums.update_status",
 		"on_cancel": "cable_australia.features.drums.update_status",
 	},
 	"Delivery Note": {
+		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
 		"before_submit": "cable_australia.features.dispatch.check_delivery",
 		"on_submit": "cable_australia.features.drums.after_dispatch",
 		"before_cancel": "cable_australia.features.drums.before_dispatch_cancel",
@@ -374,6 +388,7 @@ doc_events = {
 		"on_cancel": "cable_australia.features.drums.update_status",
 	},
 	"Sales Invoice": {
+		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
 		"validate": "cable_australia.features.dispatch.block_stock_on_invoice",
 		"before_submit": "cable_australia.features.dispatch.need_proof_of_delivery",
 	},
@@ -381,6 +396,10 @@ doc_events = {
 
 doctype_js = {
 	"Supplier Quotation": "public/js/supplier_quotation.js",
-	"Purchase Order": "public/js/purchase_order.js",
+	"Purchase Order": ["public/js/main_action.js", "public/js/purchase_order.js"],
+	"Sales Order": ["public/js/main_action.js", "public/js/sales_order.js"],
 	"Batch": "public/js/batch.js",
+	"Purchase Receipt": ["public/js/main_action.js", "public/js/purchase_receipt.js"],
+	"Delivery Note": ["public/js/main_action.js", "public/js/delivery_note.js"],
+	"Bank Reconciliation Tool": "public/js/bank_reconciliation_tool.js",
 }
