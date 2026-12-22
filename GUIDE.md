@@ -1,0 +1,488 @@
+# Cable Australia ERP demo: user guide
+
+This guide explains what the demo holds, what each person does, and how one order moves from a customer's first enquiry to the final payment.
+
+Everything in it is fictional: companies, people, prices, bank details and documents. No real bank, email or live price feed is connected.
+
+**Contents**
+
+1. [What this demo is](#1-what-this-demo-is)
+2. [Getting in](#2-getting-in)
+3. [Who does what](#3-who-does-what)
+4. [The whole flow at a glance](#4-the-whole-flow-at-a-glance)
+5. [Step by step: a full order](#5-step-by-step-a-full-order)
+6. [When things do not go to plan](#6-when-things-do-not-go-to-plan)
+7. [The rules the system enforces](#7-the-rules-the-system-enforces)
+8. [What sample data is inside](#8-what-sample-data-is-inside)
+9. [What is not in the demo yet](#9-what-is-not-in-the-demo-yet)
+10. [Common questions](#10-common-questions)
+11. [Words used](#11-words-used)
+
+---
+
+## 1. What this demo is
+
+Cable Australia buys electrical cable from manufacturers and sells it to project customers such as solar farm builders. This demo shows how one system can run that work.
+
+It is built on two products used together:
+
+- **ERPNext** handles quotations, purchasing, stock, deliveries, invoices and payments.
+- **Frappe CRM** handles customer enquiries and deals.
+
+Each person signs in and sees a home screen with only their own work. The demo adds these things to the standard products:
+
+| Feature | In plain words |
+|---|---|
+| **AI price** | A fair price per metre, worked out by a fixed formula before suppliers bid, so purchasing can tell a good bid from a high one |
+| **Bid comparison and CEO approval** | All bids side by side. No purchase order goes out until the CEO approves it |
+| **Collusion warning** | A warning if a supplier shares a bank account, ABN or phone number with a staff member |
+| **Drum tracking** | Every drum has its own number, metres left and status. The system suggests which drum to cut |
+| **Certificates** | A drum without its test certificate cannot leave the warehouse |
+| **Checks before the truck leaves** | Three checks must be ticked before goods can be sent |
+| **Payment matching** | Bank deposits are matched to invoices by invoice number and exact amount |
+
+"AI price" is the feature's name. In the demo it is a formula, and no AI service is called.
+
+## 2. Getting in
+
+1. Open the demo's address in Chrome. On the computer it was built on, that is `http://development.localhost:8000`. That address works only on that computer.
+2. Sign in with one of the logins below. Everyone shares the password `CableDemo2026`.
+3. To act as someone else, sign out and sign in as them. It is easier to give each person their own Chrome profile.
+
+| Sign in as | Login |
+|---|---|
+| CEO (Neeraj) | `ceo@example.com` |
+| Sales | `sales@example.com` |
+| Purchasing | `purchasing@example.com` |
+| Warehouse, Brisbane | `warehouse.brisbane@example.com` |
+| Warehouse, Melbourne | `warehouse.melbourne@example.com` |
+| Accounts | `accounts@example.com` |
+| Customer (SunPeak Energy Contractors) | `customer@example.com` |
+| Suppliers A, B and C | `supplier.a@example.com`, `supplier.b@example.com`, `supplier.c@example.com` |
+
+Downloading this repository gives you the code and this guide, not a running system. To install it, see [README.md](README.md#set-up-a-site). That is a job for a developer.
+
+**Save and Submit.** You will see both throughout. **Save** keeps a draft you can still change. **Submit** makes it final and passes it on.
+
+## 3. Who does what
+
+### Sales
+
+**Does:** logs enquiries, checks stock, sends quotations and revisions, turns an accepted quotation into a sales order, follows whether the customer has paid.
+
+**Home screen:** Enquiries and deals, Drums in stock, Quotations, Sales orders, Invoices and payments.
+
+**Cannot:** see suppliers, bids, purchase orders or what the cable cost.
+
+### Purchasing
+
+**Does:** asks suppliers for prices, compares bids, picks one, gives a reason if it is not the cheapest, sends the approved purchase order, records the supplier's reply, delivery terms and arrival dates.
+
+**Home screen:** Requests for quotation, Supplier bids, Compare bids, Purchase orders, Suppliers.
+
+**Cannot:** approve its own pick, enter or change a supplier's bid, change the AI price, or change an order while the CEO has it.
+
+### CEO (Neeraj)
+
+**Does:** approves purchase orders or sends them back, cancels an order a supplier declined, watches sales orders, deals and overdue invoices.
+
+**Home screen:** Purchase orders to approve, Compare bids, Sales orders, Overdue invoices, CRM deals.
+
+**Cannot:** change a supplier's bid or the locked AI price.
+
+### Warehouse (Brisbane and Melbourne)
+
+**Does:** receives and checks drums, attaches test certificates, chooses drums for an order, completes the checks before the truck leaves, records the proof of delivery.
+
+**Home screen:** Orders arriving, Receive drums, Orders to send out, Drums, Deliveries.
+
+**Cannot:** send goods out with a check missing or a certificate missing, or change the agreed price. Each warehouse works only with its own stock.
+
+### Accounts
+
+**Does:** invoices the customer, records supplier and freight bills, records other expenses, imports the bank file, matches payments, follows overdue invoices.
+
+**Home screen:** Deliveries to invoice, Customer invoices, Overdue invoices, Arrivals to bill, Supplier and freight bills, Match bank payments, Other expenses.
+
+**Cannot:** invoice a delivery that has no proof of delivery, or bill supplier goods that were never received.
+
+### Supplier (outside login)
+
+**Does:** opens the requests it was invited to and sends one bid. Sees its own orders and invoices.
+
+**Cannot:** see other suppliers' bids, see the AI price, or bid twice on the same request.
+
+### Customer (outside login)
+
+**Does:** views its own quotations, orders, shipments and invoices.
+
+**Cannot:** see anyone else's records, or anything about suppliers and cost.
+
+### Logistics partner
+
+Has no login yet. "Outback Haul" and "Coastline Freight" are set up as suppliers with sample rates, and staff record the delivery details for them.
+
+## 4. The whole flow at a glance
+
+```mermaid
+flowchart TD
+    A[Customer gets in touch] --> B[Sales logs the enquiry in the CRM]
+    B --> C{Enough in stock?}
+    C -- Yes --> K[Sales sends the quotation]
+    C -- No --> D[Purchasing asks suppliers for prices<br/>AI price locks]
+    D --> E[Each supplier sends one bid]
+    E --> F[Purchasing compares bids and picks one]
+    F --> G{CEO approves?}
+    G -- Sent back --> F
+    G -- Approved --> K
+    K --> L[Customer agrees: sales order]
+    L -- Some to be bought --> M[Purchasing sends the purchase order]
+    M --> N{Supplier accepts?}
+    N -- Declines --> F
+    N -- Accepts --> O[Drums arrive, are checked and go into stock]
+    L -- All in stock --> P
+    O --> P[Warehouse chooses drums and does 3 checks]
+    P --> Q[Truck delivers, proof is attached]
+    Q --> R[Accounts sends the invoice]
+    R --> S[Customer pays, bank file is matched]
+```
+
+| # | Step | Who |
+|---|---|---|
+| 1 | Log the enquiry | Sales |
+| 2 | Check stock | Sales |
+| 3 | Ask suppliers for prices | Purchasing |
+| 4 | Send bids | Suppliers |
+| 5 | Compare bids | Purchasing |
+| 6 | Pick a bid and ask for approval | Purchasing |
+| 7 | Approve | CEO |
+| 8 | Quote the customer and take the order | Sales |
+| 9 | Send the purchase order and record the reply | Purchasing |
+| 10 | Track the arrival date | Purchasing |
+| 11 | Receive and check the drums | Warehouse |
+| 12 | Choose the drums | Warehouse |
+| 13 | Check and send | Warehouse |
+| 14 | Record the proof of delivery | Warehouse |
+| 15 | Invoice the customer | Accounts |
+| 16 | Record supplier and freight bills | Accounts |
+| 17 | Follow up late payment | Accounts, Sales, CEO |
+| 18 | Match the payment | Accounts |
+
+If everything is in stock, skip steps 3 to 7 and 9 to 11.
+
+## 5. Step by step: a full order
+
+The example: **SunPeak Energy Contractors** needs cable for the **Ridgeview Solar Farm**.
+
+- 300 m of 4-core 16 mm² copper cable (`CU-4C-16`), which is in stock
+- 3,000 m of 1-core 240 mm² copper cable (`CU-1C-240-XLPE`), which is not
+
+### Step 1. A customer gets in touch (Sales)
+
+The customer may call, email or fill in a form somewhere. In the demo, sales types the enquiry in. There is no website form or inbox connected.
+
+1. On Sales Home, open **Enquiries and deals**. This is the CRM.
+2. Go to **Leads** and press **Create**.
+3. Enter the person's name, email and organisation. For the example, the organisation is `SunPeak Energy Contractors`.
+4. Save it, then use **Notes** or **Comment** to record what they asked for: cable, metres, site and date needed.
+5. When the enquiry is real, press **Convert to Deal**.
+
+A **lead** is someone who asked. A **deal** is a sale you are working on. If the organisation already exists as a customer, the deal uses that record, so the customer is not set up twice.
+
+**New customer?** Create the customer record *before* the lead: search for "Customer", create one with the same name as the organisation, and set **Tax Category** to `Domestic GST Customer`. Without it, the quotation has no GST. Setting its payment terms to `30 days from invoice` gives the invoice its due date.
+
+### Step 2. Check the stock (Sales)
+
+1. On Sales Home, open **Drums in stock**.
+2. Look at the cable, the metres left and whether the certificate says **Ready**.
+
+- **Enough in stock:** go to step 8.
+- **Not enough:** tell purchasing which cable, how many metres and when. Do this by phone or message: the demo has no button that passes the request across.
+
+### Step 3. Ask suppliers for a price (Purchasing)
+
+This is a **Request for Quotation**, or RFQ. One request goes to every supplier you choose.
+
+1. On Purchasing Home, open **Requests for quotation** and add a new one.
+2. Add the suppliers: `Supplier A`, `Supplier B` and `Supplier C`.
+3. Add the cable `CU-1C-240-XLPE`, 3,000 metres, and the date needed.
+4. **Save**, then **Submit**.
+
+On Submit, the system works out the **AI price** and locks it. For this cable it is **A$40.35 per metre**. Nobody can change it after that: the system ignores any edit. Suppliers never see it.
+
+<details>
+<summary>How the AI price is worked out</summary>
+
+```
+metal per kg     = (copper US$ per tonne / 1000) / AUD-USD rate   = (10,000 / 1000) / 0.66 = 15.15
+metal per metre  = metal per kg x kg of copper per metre          = 15.15 x 2.15           = 32.58
+should-cost      = metal + processing + freight                   = 32.58 + 6.00 + 1.50    = 40.08
+AI price         = 70% of should-cost + 30% of 60-day average     = 70% of 40.08 + 30% of 41.00 = 40.35
+```
+
+The copper price, exchange rate and freight are sample values typed into **Cable Price Settings**.
+</details>
+
+### Step 4. Suppliers send their bids (Supplier A, B and C)
+
+Each supplier does this under its own login:
+
+1. Open **Request for Quotations** and choose the request.
+2. Type the price per metre under **Rate**.
+3. Press **Make Quotation**.
+
+Sample bids: A `40.10`, B `41.50`, C `39.20`.
+
+A bid locks as soon as it is sent. Each supplier can bid once and cannot see the others.
+
+### Step 5. Compare the bids (Purchasing)
+
+Open **Compare bids** and choose the request.
+
+| Supplier | Bid per metre | Gap to AI price | What you see |
+|---|---|---|---|
+| Supplier C | A$39.20 | -2.9% | Cheapest |
+| Supplier A | A$40.10 | -0.6% | |
+| Supplier B | A$41.50 | +2.8% | Too high, plus a warning |
+
+- A bid more than **2%** above the AI price is marked **Too high**.
+- **Margin %** shows what is left if the cable sells at its list price. It does not count freight.
+- Supplier B also shows a **warning**: it has the same bank account as a staff member. This is planted in the sample data to show the check working.
+
+### Step 6. Pick one and ask for approval (Purchasing)
+
+The example picks Supplier A, a proven supplier, even though C is cheaper.
+
+1. Open Supplier A's bid and choose **Create > Purchase Order**.
+2. Check the date in **Required By**, then **Save**.
+3. Because it is not the cheapest, fill in **Why this supplier?**. For example: "Preferred supplier, proven on earlier projects".
+4. Choose **Actions > Send for Approval**.
+
+Without the reason, the system refuses to send it. While the CEO has the order, purchasing cannot change its supplier, prices or quantities.
+
+### Step 7. Approve (CEO)
+
+1. On CEO Home, open **Purchase orders to approve** and choose the order.
+2. Read the approval checks: whether it is the cheapest, how far it is above the cheapest, the written reason, and any supplier warning.
+3. Choose **Actions > Approve**, or **Actions > Send Back** to return it to purchasing.
+
+Every purchase order needs this approval, not only the ones that are not the cheapest. Purchasing cannot approve its own pick.
+
+Approval does not send the order. It waits until the customer has agreed.
+
+### Step 8. Quote the customer and take the order (Sales)
+
+**Send the quotation**
+
+1. Open the deal in the CRM and press **Create Quotation**.
+2. Add the cables and metres: `CU-4C-16`, 300 at A$20.00, and `CU-1C-240-XLPE`, 3,000 at A$46.00. The list prices fill in by themselves.
+3. **Save**, then **Submit**.
+
+The total is **A$158,400.00 including GST**. The customer sees it in its portal under **Quotations**. Email is switched off in the demo.
+
+**The customer wants changes?** On the quotation choose **Cancel**, then **Amend**. Change it, save and submit. The new version keeps the number and adds `-1`, `-2` and so on, so every revision stays on record.
+
+**The customer says yes?**
+
+1. On the quotation, choose **Create > Sales Order**.
+2. Check the delivery date and the site address, then **Save** and **Submit**.
+
+This **sales order** is the confirmed customer order. The warehouse and accounts work from it.
+
+### Step 9. Send the purchase order (Purchasing)
+
+1. Open the approved purchase order and choose **Actions > Send to Supplier**.
+2. Under **Delivery terms**, choose who ships it, where it goes, and who pays customs and freight.
+3. The supplier has **2 working days** to reply. The date is under **Reply due by**.
+4. When it replies, set **Supplier reply** to Accepted or Declined and press **Update**.
+
+Purchasing records the reply. The supplier can see the order in its portal, but cannot accept it there yet.
+
+### Step 10. Track the arrival date (Purchasing)
+
+Each week, on the same purchase order:
+
+1. Add a line under **Weekly arrival date checks**.
+2. Choose who confirmed it, such as the supplier or the freight forwarder.
+3. Tick that it is still on time. If it is not, enter the new date.
+4. Press **Update**.
+
+A new date changes **Expected arrival** on the order. Nobody is alerted, so tell the warehouse and the customer.
+
+### Step 11. The drums arrive (Warehouse, Brisbane)
+
+1. On Warehouse Home, open **Orders arriving**, choose the order and press **Receive this order**.
+2. Press **Receive drums**.
+3. Enter each drum number and its metres: `DRM-2026-0201`, `DRM-2026-0202` and `DRM-2026-0203`, 1,000 m each.
+4. Check each drum: not damaged, label matches, metres match. If they are all fine, tick that every drum passed.
+5. Attach the **test certificate**.
+6. Press **Put into stock**.
+
+Passed drums go into stock. A drum that fails any check goes to the rejected area, is marked **On hold** and cannot be sold. This screen also works on a phone.
+
+### Step 12. Choose the drums (Warehouse)
+
+1. Open **Orders to send out**, choose the order and press **Make delivery**.
+2. Press **Suggest drums**.
+
+The system picks the **smallest drum that fits**, so part-used drums go first. For the 300 m line it picks `DRM-2026-0102`, which holds 320 m. The cut uses 301.5 m, because 0.5% is allowed for trimming. That leaves 18.5 m.
+
+A drum with less than 50 m left becomes an **Offcut**, so it can be sold off.
+
+### Step 13. Check and send (Warehouse)
+
+Three boxes must be ticked on the delivery:
+
+1. Site is ready to unload (crane or unloading area confirmed)
+2. Driver's site induction is done
+3. Document pack is complete
+
+Then **Save** and **Submit**. The system refuses if a box is not ticked, a drum has no test certificate, or a drum is on hold.
+
+### Step 14. Record the proof of delivery (Warehouse)
+
+After the truck has delivered, open the delivery again. Fill in who received it, when the truck arrived and when it was signed, then attach the signed proof. It saves by itself.
+
+### Step 15. Invoice the customer (Accounts)
+
+1. Open **Deliveries to invoice** and choose the delivery.
+2. Press **Make invoice**, check it, then **Save** and **Submit**.
+
+Without a proof of delivery, the invoice cannot be submitted. The customer sees the invoice in its portal. Payment is due 30 days after the invoice date.
+
+### Step 16. Record what you owe (Accounts)
+
+- **The supplier's bill:** open **Arrivals to bill**, choose the arrival, then **Create > Purchase Invoice**. A bill for goods that were never received is refused.
+- **Freight bills:** open **Supplier and freight bills** and add one for the freight company.
+- **Freight as part of the cable's cost:** use a **Landed Cost Voucher** against the arrival.
+- **Other costs**, such as travel or a laptop: open **Other expenses**.
+
+### Step 17. Follow up late payment
+
+Open **Overdue invoices**. The demo includes one invoice that was three weeks overdue when the sample data was loaded.
+
+| How late | Who the reminder is for |
+|---|---|
+| 1 week | Customer and sales |
+| 2 weeks | Customer, sales and accounts |
+| 3 weeks | Customer, sales, accounts and the CEO |
+
+The reminders are written and set up, but email is switched off, so none are sent.
+
+### Step 18. Match the payment (Accounts)
+
+1. Get the bank file. In the demo this is a sample file, made with the command in [DEMO.md](DEMO.md).
+2. Open **Match bank payments** and choose **Upload Bank Statement**. Save, attach the file and press **Start Import**.
+3. Go back to **Match bank payments** and press **Match to invoices**.
+4. Check the list and confirm.
+
+It matches only when the invoice number **and** the exact amount both agree. Anything else is left for a person.
+
+The invoice then shows **Paid** to accounts, sales and the customer.
+
+## 6. When things do not go to plan
+
+| What happened | What to do |
+|---|---|
+| **The CEO sends the order back** | It returns to Draft. Purchasing changes it, or picks another bid, and sends it again |
+| **The supplier declines** | Purchasing sets **Supplier reply** to Declined. The CEO opens the order and chooses **Actions > Cancel Order**. Purchasing opens the next best bid, creates a new purchase order and sends it for approval |
+| **"Reason needed"** | The bid is not the cheapest. Fill in **Why this supplier?** |
+| **A supplier made a mistake in its bid** | Bids are locked. Send a new request for quotation |
+| **The quotation has no GST** | The customer has no tax category. Set it to `Domestic GST Customer`, then make the quotation again |
+| **"Cannot dispatch yet"** | The message lists what is missing: a tick, a drum or a certificate |
+| **A drum shows Blocked** | It has no test certificate. Open the drum and attach one. `DRM-2026-0103` is left like this on purpose |
+| **A drum is damaged on arrival** | Leave its check unticked in **Receive drums**. It goes to the rejected area, on hold |
+| **"Not enough ... ready" when suggesting drums** | There is not enough certified cable in that warehouse. Drums without a certificate do not count |
+| **"Delivery ... has no proof of delivery yet"** | The warehouse has not attached the signed proof |
+| **"Nothing to match"** | The invoice number or the amount in the bank file differs. Check for a part payment or a typing error |
+
+## 7. The rules the system enforces
+
+These hold no matter who is signed in from the list above:
+
+1. The AI price locks when the request is sent.
+2. A supplier can bid once per request, and the bid then locks.
+3. No purchase order is sent without the CEO's approval.
+4. A pick that is not the cheapest needs a written reason.
+5. Purchasing cannot change an order that is with the CEO or approved.
+6. Sales never sees supplier names, bids or cost.
+7. A drum that fails inspection cannot go into stock for sale.
+8. No dispatch without all three checks, and a certificate for every drum.
+9. No customer invoice without a delivery and its signed proof.
+10. No supplier bill for goods without a receipt.
+
+Key documents also keep a history of who changed what, and when.
+
+The limits below are **proposed defaults** and still need Cable Australia's agreement: 2% price gap, 50 m offcut, 0.5% trim, 2 working days for a supplier to reply.
+
+## 8. What sample data is inside
+
+| Kind | What is there |
+|---|---|
+| Company | Cable Australia (Demo), Australian dollars, GST 10% |
+| Warehouses | Brisbane and Melbourne, each with a rejected area |
+| Cables | `CU-4C-16` (sells at A$20.00/m) and `CU-1C-240-XLPE` (sells at A$46.00/m) |
+| Drums in Brisbane | `DRM-2026-0101` 1,000 m, `DRM-2026-0102` 320 m, `DRM-2026-0103` 45 m (offcut, no certificate). All are `CU-4C-16`. Melbourne starts empty |
+| Customer | SunPeak Energy Contractors, with the Ridgeview Solar Farm site |
+| Suppliers | Supplier A (preferred), Supplier B (planted warning), Supplier C (new) |
+| Freight | Outback Haul at A$3.20 per km, Coastline Freight at A$1,850 per city, Sample Sea Freight |
+| Staff record | "Alex Sample", who shares a bank account with Supplier B |
+| Overdue invoice | One for A$5,500.00 to SunPeak |
+
+The demo starts with no enquiries, quotations or orders. You create those by following section 5, or a script can play them for you. See [DEMO.md](DEMO.md).
+
+## 9. What is not in the demo yet
+
+- **Sealed bids.** Bids lock and suppliers cannot see each other's, but purchasing and the CEO can open them as they arrive.
+- **Supplier and logistics self-service.** Suppliers cannot accept orders, confirm dates or upload certificates themselves. Logistics partners have no login. Staff enter these.
+- **Alerts** when an arrival date changes, or before container storage charges begin.
+- **Email.** Nothing is sent, including quotations, invoices and reminders.
+- **A website enquiry form** or a connected inbox.
+- **An automatic handover** from sales to purchasing when stock is short.
+- **Freight bill checks** against the agreed rate, standby time and truck type.
+- **Packing list and consignment note**, and one combined download of all delivery documents.
+- **Empty drum returns.**
+- **Live copper prices and exchange rates**, a real bank connection, and an AI assistant inside the system.
+
+## 10. Common questions
+
+**Can sales quote before the CEO approves the purchase?**
+The system does not stop it. The agreed way of working is to wait, so the cost is known first.
+
+**Who sees the supplier's price?**
+Purchasing and the CEO see bids. Accounts sees supplier bills. The warehouse can open the purchase orders it receives. Sales and customers see none of it.
+
+**Does the CEO approve every purchase?**
+Yes, every purchase order.
+
+**Can we order several cables at once?**
+Yes. Add more lines to the request, quotation or order.
+
+**Can we add our own cables and suppliers?**
+Purchasing can add cables. For an AI price, an administrator must also fill in the cable's metal, weight per metre and processing cost. New suppliers need an administrator, who also gives them a login.
+
+**Why is the wording sometimes different from this guide?**
+A few standard ERPNext words remain. "Batch" and "Drum" mean the same thing.
+
+**Can I break anything?**
+No real business data is connected. An administrator can clear the orders and start again. That removes everyone's orders, not only yours.
+
+## 11. Words used
+
+| Word | Meaning |
+|---|---|
+| Lead | Someone who has made an enquiry |
+| Deal | A possible sale you are working on |
+| RFQ | Request for Quotation: asking suppliers for their price |
+| Supplier Quotation | A supplier's bid |
+| Quotation | Your price to the customer |
+| Sales Order | The customer's confirmed order |
+| Purchase Order | Your order to the supplier |
+| Purchase Receipt | The record of goods arriving |
+| Delivery Note | The record of goods leaving |
+| Sales Invoice | Your bill to the customer |
+| Purchase Invoice | A supplier's bill to you |
+| Should-cost | What the cable should cost, from metal, processing and freight |
+| Landed cost | The cable's full cost once freight and duty are added |
+| MTC | Manufacturer test certificate |
+| Offcut | A short length left on a drum, under 50 m |

@@ -1,5 +1,7 @@
 # Cable Australia ERP demo: project context
 
+> **Answering questions about the demo?** Read `AGENTS.md` and `GUIDE.md` first. They describe what exists today. This file is the build plan and includes features that are not built yet.
+
 Read this file before writing any code. It explains who the system is for, how the business works, and what the demo must show. When something here is unclear, make the simpler choice and note it in your reply.
 
 Prepared by Webrook Technologies & Consulting (Parashram Gore), 22 December 2026.

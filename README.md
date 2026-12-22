@@ -1,6 +1,17 @@
 # Cable Australia ERP demo
 
-Settings, customisations and sample data for the Cable Australia demo on ERPNext v16 with Frappe CRM. All data is fictional. `CLAUDE.md` explains the business and the demo story.
+Settings, customisations and sample data for the Cable Australia demo on ERPNext v16 with Frappe CRM. All data is fictional.
+
+**New here? Start with [GUIDE.md](GUIDE.md).** It explains what the demo holds, what each role does, and how an order goes from a customer's enquiry, through supplier bids and CEO approval, to payment.
+
+| File | For |
+|---|---|
+| [GUIDE.md](GUIDE.md) | Anyone using or trying the demo |
+| [DEMO.md](DEMO.md) | The person presenting it |
+| [AGENTS.md](AGENTS.md) | AI assistants. Open this repository in one and ask it about the demo |
+| [CLAUDE.md](CLAUDE.md) | The business background and build plan. It includes features that are not built yet |
+
+The rest of this page is for developers.
 
 ## Set up a site
 
