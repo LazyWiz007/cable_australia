@@ -1,0 +1,34 @@
+Batch,Drum
+Batches,Drums
+Batch No,Drum No
+Batch No.,Drum No.
+Batch Nos,Drum Nos
+Batch ID,Drum No
+Batch Details,Drum Details
+Batch Quantity,Metres Left
+Batch Qty,Metres Left
+Batch UOM,Drum Unit
+Batch Description,Drum Notes
+Parent Batch,Cut From Drum
+Has Batch No,Track by Drum
+Has Batch Nos,Track by Drum
+Select Batch,Select Drum
+Select Batch No,Select Drum No
+Select Batch Numbers,Select Drum Numbers
+Select Batch Nos,Select Drum Nos
+Select Batch Numbers based on Qty,Select Drum Numbers based on Qty
+Available Batch Qty at Warehouse,Metres Left on Drum at Warehouse
+Batch-Wise Balance History,Drum Balance History
+Use Serial No / Batch Fields,Use Drum No Field
+Pick Serial / Batch No,Pick Drum No
+Add Serial / Batch No,Add Drum No
+Add Serial / Batch No (Rejected Qty),Add Drum No (Rejected Qty)
+Add Serial / Batch Bundle,Add Drums
+Add Batch Nos,Add Drum Nos
+Serial / Batch No,Drum No
+Serial and Batch Bundle,Drum List
+Rejected Serial and Batch Bundle,Rejected Drum List
+Serial and Batch No,Drum No
+Serial & Batch,Drums
+Recalculate Batch Qty,Recalculate Metres Left
+Use Batch-wise Valuation,Use Drum-wise Valuation
