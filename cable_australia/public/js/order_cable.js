@@ -1,5 +1,5 @@
 (async () => {
-	const { el, money, metres, date, call } = window.ca_portal;
+	const { el, money, metres, date, call, send } = window.ca_portal;
 	const root = document.getElementById("ca-shop");
 	let shop;
 
@@ -101,6 +101,100 @@
 		}
 	}
 
+	// Fill the order from a PDF or photo. AI suggests, the customer checks.
+
+	const picker = el("input", { type: "file", id: "ca-file", className: "ca-hidden", accept: ".pdf,image/jpeg,image/png,image/webp" });
+	const choose = el("label", { className: "btn btn-default", htmlFor: "ca-file" }, "Choose a file");
+	const result = el("div", { role: "status" });
+	const reader = el(
+		"section",
+		{ className: "ca-reader", ariaLabel: "Fill in from a file" },
+		el(
+			"div",
+			{ className: "ca-reader-top" },
+			el(
+				"div",
+				{},
+				el("strong", {}, "Have a cable list? AI can fill this in."),
+				el("div", { className: "ca-quiet" }, "Add a PDF or a photo. Anthropic's Claude AI reads it, and we don't keep a copy.")
+			),
+			el("div", {}, picker, choose)
+		),
+		result
+	);
+	let reading = false;
+
+	picker.addEventListener("change", () => {
+		const [file] = picker.files;
+		picker.value = ""; // so the same file can be chosen again
+		if (file) read(file);
+	});
+	for (const type of ["dragover", "dragleave", "drop"]) {
+		reader.addEventListener(type, (event) => {
+			event.preventDefault();
+			reader.classList.toggle("over", type === "dragover");
+			if (type === "drop" && event.dataTransfer.files[0]) read(event.dataTransfer.files[0]);
+		});
+	}
+
+	function busy(on) {
+		reading = on;
+		picker.disabled = on;
+		choose.classList.toggle("disabled", on);
+		reader.setAttribute("aria-busy", String(on));
+		for (const line of shop.lines) line.input.disabled = on || !line.free;
+		on ? (button.disabled = true) : total();
+	}
+
+	async function read(file) {
+		if (reading) return;
+		if (file.size > 10 * 1024 * 1024) return result.replaceChildren(el("p", { className: "ca-problem" }, "That file is over 10 MB. Please send a smaller one."));
+		busy(true);
+		result.replaceChildren(el("p", { className: "ca-reading" }, `Reading ${file.name}… This can take up to a minute.`));
+		try {
+			const body = new FormData();
+			body.append("file", file);
+			fill(file.name, await send("order_reader.read_cable_list", { method: "POST", body }));
+		} catch (error) {
+			result.replaceChildren(el("p", { className: "ca-problem" }, error.message));
+		}
+		busy(false);
+	}
+
+	function fill(name, { lines, cut_short }) {
+		if (!lines.length) return result.replaceChildren(el("p", { className: "ca-problem" }, `We found no cables in ${name}. Nothing was changed.`));
+		const wanted = {};
+		for (const line of lines) if (line.item_code && line.metres) wanted[line.item_code] = (wanted[line.item_code] || 0) + line.metres;
+		for (const line of shop.lines) line.input.value = (line.free && wanted[line.item_code]) || "";
+		const free = Object.fromEntries(shop.lines.map((line) => [line.item_code, line.free]));
+		result.replaceChildren(
+			el("p", { className: "ca-read-title" }, Object.keys(wanted).length ? `Filled in from ${name}. Please check each line before you order.` : `Nothing in ${name} could be filled in.`),
+			el("ul", { className: "ca-read" }, lines.map((line) => found(line, free, wanted))),
+			cut_short ? el("p", { className: "ca-problem" }, "The list is long, so only the first lines were read.") : ""
+		);
+	}
+
+	function found(line, free, wanted) {
+		let state = ["ca-ok", "Filled in"];
+		if (!line.item_code) state = ["ca-no", "Not on your contract"];
+		else if (!line.metres) state = ["ca-check", "Enter the metres"];
+		else if (!free[line.item_code]) state = ["ca-no", "None ready today"];
+		else if (wanted[line.item_code] > free[line.item_code]) state = ["ca-check", `Only ${metres(free[line.item_code])} ready`];
+		else if (!line.sure) state = ["ca-check", "Please check"];
+		return el(
+			"li",
+			{ className: state[0] },
+			el(
+				"div",
+				{},
+				el("div", { className: "ca-quiet" }, `“${line.in_file}”`),
+				el("div", { className: "ca-name ca-num" }, line.item_code ? `${line.metres ? `${metres(line.metres)} of ` : ""}${line.name}` : "Ask your sales contact for a price"),
+				line.note && el("div", { className: "ca-quiet" }, line.note)
+			),
+			el("span", { className: "ca-state" }, state[1])
+		);
+	}
+
 	function draw() {
 		const form = el(
 			"form",
@@ -112,6 +206,7 @@
 			el("h1", {}, "Order cable"),
 			el("p", { className: "ca-quiet" }, `Your contract prices, delivered to ${shop.site}. Valid until ${date(shop.until)}.`),
 			metalNote() || "",
+			shop.reads_files ? reader : "",
 			form
 		);
 		if (shop.recent.length) {

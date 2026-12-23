@@ -34,6 +34,18 @@ bench --site development.localhost set-config mute_emails 1
 
 When running frappe_docker without VS Code, publish ports 8000 and 9000 of the `frappe` service on `127.0.0.1` in `.devcontainer/docker-compose.yml`.
 
+## AI key
+
+The Order cable page can read a customer's cable list with Claude. Without a key, that part is hidden and everything else works.
+
+Create a key in the [Claude Console](https://platform.claude.com/), then add it to the site. It is kept in `site_config.json`, which is never in Git. Allow a minute for the site to notice it.
+
+```bash
+bench --site development.localhost set-config anthropic_api_key <your key>
+```
+
+If the bench was set up before this feature, first run `bench setup requirements --python cable_australia`. A file that could not be read leaves the reason in the Error Log, under "Cable list not read".
+
 ## Demo logins
 
 Everyone shares one fictional password: `CableDemo2026`. Use it only on this local demo.

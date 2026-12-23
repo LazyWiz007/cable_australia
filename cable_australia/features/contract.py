@@ -1,6 +1,6 @@
 """Rate contracts: the customer orders from its own list at its agreed price, and the system does the office work.
 
-A contract is ERPNext's Blanket Order. The price follows the metal price by a fixed formula. No AI is used here.
+A contract is ERPNext's Blanket Order. The price follows the metal price by a fixed formula. No AI is used here; reading a cable list is in order_reader.py.
 """
 
 from contextlib import contextmanager
@@ -112,6 +112,8 @@ def get_shop():
 	contract = active_contract(frappe.session.user)
 	if not contract:
 		return None
+	from cable_australia.features.order_reader import reader_is_on
+
 	settings = frappe.get_cached_doc("Cable Price Settings")
 	lines = []
 	for row in contract.items:
@@ -137,6 +139,7 @@ def get_shop():
 		"follows_metal": cint(contract.ca_follow_metal),
 		"copper_change": metal_change(contract, settings),
 		"lines": lines,
+		"reads_files": reader_is_on(),
 		"recent": recent_orders(contract.customer),
 	}
 

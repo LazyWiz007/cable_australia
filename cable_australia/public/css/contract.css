@@ -36,6 +36,24 @@
 .ca-orders a { display: flex; justify-content: space-between; gap: 16px; min-height: 48px; align-items: center; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
 .ca-orders a:hover { color: var(--ca-blue); }
 
+/* Fill in from a file */
+.ca-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.ca-reader { border: 1.5px dashed #9aa6b8; border-radius: 10px; padding: 16px; margin: 16px 0; }
+.ca-reader.over { border-color: var(--ca-blue); background: #f4f7fc; }
+.ca-reader-top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.ca-reader .btn { margin: 0; white-space: nowrap; border: 1px solid #9aa6b8; background: #fff; color: var(--ink); cursor: pointer; }
+.ca-reader .btn.disabled { opacity: 0.55; pointer-events: none; }
+.ca-hidden:focus-visible + .btn { outline: 3px solid #9dbdf5; border-color: var(--ca-blue); }
+.ca-reader .ca-problem, .ca-reader .ca-reading, .ca-reader .ca-read-title { margin: 14px 0 0; overflow-wrap: anywhere; }
+.ca-reading { color: var(--ca-blue); font-weight: 600; animation: ca-breathe 1.6s ease-in-out infinite alternate; }
+.ca-read-title { font-weight: 650; }
+.ca-read { list-style: none; margin: 8px 0 0; padding: 0; }
+.ca-read li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.ca-state { font-weight: 600; color: var(--done); }
+.ca-read .ca-check .ca-state { color: #8a5200; }
+.ca-read .ca-no .ca-state { color: #a3241a; }
+@keyframes ca-breathe { from { opacity: 1; } to { opacity: 0.55; } }
+
 /* Tracking */
 .ca-now { font-size: 34px; font-weight: 700; line-height: 1.15; margin: 14px 0 2px; }
 .ca-map { height: min(46vh, 400px); min-height: 280px; border-radius: 12px; background: #e4ebf3; border: 1px solid var(--line); margin: 16px 0 6px; z-index: 0; }
@@ -71,7 +89,10 @@
 	.ca-now { font-size: 29px; }
 	.ca-cables li { grid-template-columns: 1fr 122px; column-gap: 14px; }
 	.ca-map { margin-inline: -8px; }
+	.ca-reader-top { flex-direction: column; align-items: stretch; }
+	.ca-reader .btn { width: 100%; }
+	.ca-read li { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.ca-steps li.fresh .ca-dot { animation: none; }
+	.ca-steps li.fresh .ca-dot, .ca-reading { animation: none; }
 }

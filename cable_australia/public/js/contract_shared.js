@@ -15,11 +15,18 @@ window.ca_portal = {
 		return node;
 	},
 
-	async call(method, args = {}, type = "POST") {
-		const response = await fetch(`/api/method/cable_australia.features.contract.${method}${type === "GET" ? `?${new URLSearchParams(args)}` : ""}`, {
+	call(method, args = {}, type = "POST") {
+		return window.ca_portal.send(`contract.${method}${type === "GET" ? `?${new URLSearchParams(args)}` : ""}`, {
 			method: type,
-			headers: { "Content-Type": "application/json", Accept: "application/json", "X-Frappe-CSRF-Token": frappe.csrf_token },
+			headers: { "Content-Type": "application/json" },
 			body: type === "GET" ? undefined : JSON.stringify(args),
+		});
+	},
+
+	async send(path, { headers, ...options }) {
+		const response = await fetch(`/api/method/cable_australia.features.${path}`, {
+			...options,
+			headers: { ...headers, Accept: "application/json", "X-Frappe-CSRF-Token": frappe.csrf_token },
 		});
 		const data = await response.json().catch(() => ({}));
 		if (response.ok) return data.message;
