@@ -30,6 +30,7 @@ When you answer:
 | `features/ai_price.py` | AI price formula, locking, gap to each bid, one bid per supplier |
 | `features/collusion.py` | Cheapest-bid check, written reason, shared bank account, ABN and phone warning |
 | `features/purchase_order.py` | Lock during approval, supplier reply date, arrival date |
+| `features/order_updates.py`, `public/js/your_deliveries.js` | Customer updates on every order, the weekly update, and the Your deliveries page |
 | `features/ceo_summary.py`, `public/js/ceo_summary.js` | Neeraj's summary on CEO Home: approvals, what is late, margin on open orders |
 | `features/supplier_portal.py`, `public/js/your_orders.js` | The supplier's Your orders page: accept or decline, weekly arrival date, drums and certificates |
 | `features/receiving.py` | Receive drums, inspect, reject |

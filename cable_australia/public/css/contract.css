@@ -116,3 +116,11 @@
 .ca-order-top a, .ca-read a { color: var(--ca-blue); font-weight: 600; text-decoration: underline; }
 .ca-link { justify-self: start; border: 0; background: none; color: var(--ca-blue); font-weight: 600; min-height: 32px; padding: 0 4px; text-decoration: underline; }
 .ca .ca-problem:not(:empty) { margin-top: 12px; }
+
+/* Your deliveries, for customers */
+.ca-order > .ca-steps { margin: 18px 0 4px; }
+.ca-order > h3 { margin-top: 24px; }
+.ca-updates { list-style: none; margin: 8px 0 0; padding: 0; }
+.ca-updates li { display: grid; grid-template-columns: 104px 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ca-updates p { margin: 0; max-width: 65ch; }
+@media (max-width: 520px) { .ca-updates li { grid-template-columns: 1fr; } }

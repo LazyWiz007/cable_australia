@@ -348,6 +348,7 @@ role_home_page = {"Supplier": "your-orders", "Customer": "order-cable"}
 
 standard_portal_menu_items = [
 	{"title": "Order cable", "route": "/order-cable", "reference_doctype": "Sales Order", "role": "Customer"},
+	{"title": "Your deliveries", "route": "/your-deliveries", "reference_doctype": "Sales Order", "role": "Customer"},
 	{"title": "Your orders", "route": "/your-orders", "reference_doctype": "Purchase Order", "role": "Supplier"},
 ]
 
@@ -369,7 +370,10 @@ doc_events = {
 	"Blanket Order": {"validate": "cable_australia.features.contract.fill_contract"},
 	"Sales Order": {
 		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
-		"on_submit": "cable_australia.features.contract.order_confirmed",
+		"on_submit": [
+			"cable_australia.features.contract.order_confirmed",
+			"cable_australia.features.order_updates.order_confirmed",
+		],
 	},
 	"Purchase Invoice": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
 	"Purchase Order": {
@@ -383,6 +387,7 @@ doc_events = {
 			"cable_australia.features.collusion.block_change_after_approval",
 			"cable_australia.features.purchase_order.update_arrival_date",
 		],
+		"on_update_after_submit": "cable_australia.features.order_updates.purchase_changed",
 	},
 	"Batch": {"validate": "cable_australia.features.dispatch.set_certificate_status"},
 	"Purchase Receipt": {
@@ -391,7 +396,10 @@ doc_events = {
 			"cable_australia.features.forms.keep_tax_rows_current",
 			"cable_australia.features.receiving.skip_inspection_reminder",
 		],
-		"on_submit": "cable_australia.features.drums.update_status",
+		"on_submit": [
+			"cable_australia.features.drums.update_status",
+			"cable_australia.features.order_updates.cable_arrived",
+		],
 		"on_cancel": "cable_australia.features.drums.update_status",
 	},
 	"Delivery Note": {
@@ -400,10 +408,19 @@ doc_events = {
 			"cable_australia.features.dispatch.check_delivery",
 			"cable_australia.features.contract.leave_warehouse",
 		],
-		"on_update_after_submit": "cable_australia.features.contract.signed_for",
-		"on_submit": "cable_australia.features.drums.after_dispatch",
+		"on_update_after_submit": [
+			"cable_australia.features.contract.signed_for",
+			"cable_australia.features.order_updates.delivered",
+		],
+		"on_submit": [
+			"cable_australia.features.drums.after_dispatch",
+			"cable_australia.features.order_updates.left_for_site",
+		],
 		"before_cancel": "cable_australia.features.drums.before_dispatch_cancel",
-		"on_cancel": "cable_australia.features.drums.update_status",
+		"on_cancel": [
+			"cable_australia.features.drums.update_status",
+			"cable_australia.features.order_updates.delivery_stopped",
+		],
 	},
 	"Stock Entry": {
 		"on_submit": "cable_australia.features.drums.update_status",
@@ -415,6 +432,8 @@ doc_events = {
 		"before_submit": "cable_australia.features.dispatch.need_proof_of_delivery",
 	},
 }
+
+scheduler_events = {"daily": ["cable_australia.features.order_updates.weekly_updates"]}
 
 doctype_list_js = {"Cable Advice": "public/js/cable_advice_list.js"}
 doctype_js = {

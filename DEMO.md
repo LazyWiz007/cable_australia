@@ -59,6 +59,7 @@ Say that this advice was prepared in advance for this one project, and that with
 | 9a | Supplier A | **Your orders**, on a phone. **Accept the order**, then **Yes, still on time** | It answers for itself, and is asked again every week. Nobody chases it |
 | 9b | Supplier A | Under **Drums and test certificates**: DRM-2026-0201, 0202 and 0203 at 1,000 m each, choose `sample-certificate.pdf`, **Send drums and certificate** | Certificates arrive before the truck does |
 | 9c | Purchasing | Reload the purchase order | Accepted, the date and the certificates are all there, and it says who entered them |
+| 9d | Customer | **Your deliveries**, on a phone | The order, the date and every update are already there. Nobody in the office wrote them, and the supplier is never named |
 | 10 | Warehouse, Brisbane | **Orders arriving**, open it, **Receive this order**, then **Receive drums**. Tick that all passed, **Put into stock** | The three drums and their certificates are already filled in. Try it on a phone |
 | 11 | Warehouse, Brisbane | **Orders to send out**, open it, **Make delivery**, then **Suggest drums** | It picks DRM-2026-0102, the smallest drum that fits, and leaves an 18.5 m offcut |
 | 12 | Warehouse, Brisbane | Press **Submit** before ticking the three checks. Then tick them, Save, Submit | The truck cannot leave until all three are ticked |
@@ -88,7 +89,7 @@ These are not in the demo yet:
 
 - Bids lock when sent, but are not sealed: purchasing and Neeraj can open them as they arrive.
 - Logistics partners have no login. Our staff enter their proof of delivery.
-- A changed arrival date alerts purchasing and the warehouse, but not the customer. Suppliers get no reminder email.
+- Customer updates appear on the customer's page. They are also prepared as emails, but email is off. Suppliers get no reminder email.
 - Rate contract orders get a delivery docket and packing list. The consignment note, and papers for other orders, are not produced.
 - The truck on the map is simulated.
 - Reminder emails are written but not sent. Email is switched off.

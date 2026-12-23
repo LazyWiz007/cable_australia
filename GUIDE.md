@@ -44,6 +44,7 @@ Each person signs in and sees a home screen with only their own work. The demo a
 | **Rate contracts** | A regular customer orders from its own price list on a phone. The system prepares the delivery and the invoice by itself. See [section 12](#12-the-order-that-runs-itself-rate-contracts) |
 | **Cable advice** | A customer describes a project. The system suggests which cables it needs, and a cable expert approves them before anything is quoted. See [section 13](#13-advice-for-a-customers-project) |
 | **Supplier page** | Suppliers accept orders, confirm arrival dates each week and send certificates themselves. Staff no longer chase them or type it in |
+| **Customer updates** | The customer is told each time something happens to an order, and at least once a week. Nobody has to call and ask. See [section 14](#14-keeping-the-customer-updated) |
 | **CEO summary** | Neeraj signs in to a short summary: what needs approval, what is late, and the margin on open orders while it can still change |
 | **Payment matching** | Bank deposits are matched to invoices by invoice number and exact amount |
 
@@ -141,7 +142,7 @@ The summary is written by fixed rules, not AI, and says so. If an administrator 
 
 ### Customer (outside login)
 
-**Does:** views its own quotations, orders, shipments and invoices. With a rate contract, it also orders cable, follows the truck on a map and signs for the delivery.
+**Does:** follows every order on **Your deliveries**, and views its own quotations, orders and invoices. With a rate contract, it also orders cable, follows the truck on a map and signs for the delivery.
 
 **Cannot:** see anyone else's records, or anything about suppliers and cost.
 
@@ -337,7 +338,7 @@ Nobody at Cable Australia has to chase. On **Your orders**, the supplier does tw
 
 Purchasing sees all of it on the purchase order, with who entered it. The order shows a warning if the supplier has not answered in time, or has not confirmed the date for over a week. Purchasing can still add a line under **Weekly arrival date checks**, for example when the freight forwarder reports a delay.
 
-The customer is not told about a new date automatically, so sales still has to do that. No email reminds the supplier either: it sees what is due when it signs in.
+The customer is told about a new date on **Your deliveries**, without the supplier's name or reason. If the new date is too late for the promised delivery, sales gets a notice to agree another one. No email reminds the supplier: it sees what is due when it signs in.
 
 ### Step 11. The drums arrive (Warehouse, Brisbane)
 
@@ -441,7 +442,8 @@ These hold no matter who is signed in from the list above:
 9. No customer invoice without a delivery and its signed proof.
 10. No supplier bill for goods without a receipt.
 11. No quotation from cable advice until a cable expert approves it.
-12. A supplier sees and answers only its own orders, and cannot send a drum without a test certificate.
+12. A customer never sees a supplier's name, reason or price in an update.
+13. A supplier sees and answers only its own orders, and cannot send a drum without a test certificate.
 
 Key documents also keep a history of who changed what, and when.
 
@@ -472,7 +474,7 @@ The other customers' work is there so the screens look like a business in use. T
 
 - **Sealed bids.** Bids lock and suppliers cannot see each other's, but purchasing and the CEO can open them as they arrive.
 - **Logistics self-service.** Logistics partners have no login. Staff enter their updates.
-- **Alerts to the customer** when an arrival date changes, and alerts before container storage charges begin.
+- **Alerts** before container storage charges begin.
 - **Email.** Nothing is sent, including quotations, invoices and reminders.
 - **A website enquiry form** or a connected inbox.
 - **An automatic handover** from sales to purchasing when stock is short.
@@ -597,3 +599,26 @@ With 400 m and 300 m, the quotation comes to $127,350.00 before GST. Those two l
 The real version is built but has not been tried with a live AI service. It turns on when an administrator adds an AI key. The project description and the names of our cables then go to Claude, Anthropic's AI. The customer's name, prices, costs and stock are not added, but anything written in the description is sent.
 
 To write your own: put what the customer wants in a note on the deal and press **Suggest cables**, or open **Cable advice** on Sales Home and add one.
+
+## 14. Keeping the customer updated
+
+The customer opens **Your deliveries**, on a phone or a computer. Every order shows where it is now, the delivery date, each cable, and the updates sent so far.
+
+**The system writes an update when:**
+
+| What happens | What the customer is told |
+|---|---|
+| Sales submits the order | What is in stock, what is being arranged, and the delivery date |
+| The supplier accepts | The cable is on order, and when it is due at our warehouse |
+| The supplier confirms the date | It is still on time |
+| The arrival date moves | The new date, the old date, and whether the delivery date still holds |
+| Drums pass inspection | The cable is in our warehouse |
+| The truck leaves | Who is bringing it, and the drum numbers |
+| The proof of delivery goes on | It was delivered, and who signed |
+| A week passes with no news | A weekly update on where everything stands |
+
+**When a date is too late.** The customer is told that a new delivery date will be agreed. Sales gets a notice under the bell, opens the order, presses **Customer updates**, chooses the new date and presses **Send update**. Sales can also write a message of its own there, and see everything already sent.
+
+**Who gets which cable.** If several customers wait for the same cable, stock and then arriving drums go to the oldest order first. A customer is told only about cable meant for that order.
+
+**What it does not do yet.** The same update is prepared as an email, but email is switched off in the demo, so nothing is sent. The page is where customers see it. The position of the truck is not known: on rate contract orders the map is simulated.

@@ -42,6 +42,7 @@ ORDER_RECORDS = [
 	"Purchase Receipt",
 	"Quality Inspection",
 	"Purchase Order",
+	"Order Update",
 	"Sales Order",
 	"Quotation",
 	"Cable Advice",
@@ -561,6 +562,7 @@ def reset():
 			removed += 1
 
 	frappe.db.delete("Notification Log", {"from_user": ["in", ["automatic.orders@example.com", *SUPPLIER_LOGINS]]})
+	frappe.db.delete("Email Queue", {"reference_doctype": "Order Update"})  # never sent: email is off
 	opening = frappe.get_all("Stock Reconciliation Item", {"docstatus": 1}, pluck="batch_no")
 	for drum in frappe.get_all("Batch", {"name": ["not in", opening]}, pluck="name"):
 		frappe.delete_doc("Batch", drum, force=1)
