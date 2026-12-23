@@ -1,0 +1,17 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Custom HTML Block",
+  "html": "<div class=\"ca-ceo\"><p>Working out today's summary…</p></div>",
+  "modified": "2026-12-23 17:52:09.912089",
+  "name": "Neeraj's summary",
+  "private": 0,
+  "roles": [
+   {
+    "role": "Purchase Manager"
+   }
+  ],
+  "script": "frappe.require(\"/assets/cable_australia/js/ceo_summary.js\", () => window.ca_ceo_summary(root_element));",
+  "style": ""
+ }
+]

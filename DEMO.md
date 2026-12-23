@@ -53,7 +53,7 @@ Say that this advice was prepared in advance for this one project, and that with
 | 4 | Supplier A, B, C | Open the request in the portal and bid 40.10, 41.50 and 39.20 | A supplier sees neither the AI price nor the other bids, and can bid only once |
 | 5 | Purchasing | **Compare bids** | Supplier B is 2.8% over the AI price and shows red. C is the cheapest |
 | 6 | Purchasing | Open Supplier A's bid, **Create > Purchase Order**, Save. Fill in **Why this supplier?**, then **Actions > Send for Approval** | A is not the cheapest, so it cannot go to Neeraj without a reason |
-| 7 | Neeraj | **Purchase orders to approve**, open it, **Actions > Approve** | Purchasing cannot approve its own pick |
+| 7 | Neeraj | **CEO Home**. Read the summary, press the order under **Needs your approval**, then **Actions > Approve** | One page says what to decide, what is late and the margin: 9.6% on this purchase. Purchasing cannot approve its own pick |
 | 8 | Sales | On the deal, create the quotation: `CU-4C-16` 300 m and `CU-1C-240-XLPE` 3,000 m. Save, Submit, then **Create > Sales Order**, Save, Submit | $158,400.00 with GST. Sales never sees the supplier or the cost |
 | 9 | Purchasing | On the purchase order: **Actions > Send to Supplier**. Fill in Delivery terms, Update | Purchasing's work ends here. The supplier does the rest |
 | 9a | Supplier A | **Your orders**, on a phone. **Accept the order**, then **Yes, still on time** | It answers for itself, and is asked again every week. Nobody chases it |
@@ -92,4 +92,5 @@ These are not in the demo yet:
 - Rate contract orders get a delivery docket and packing list. The consignment note, and papers for other orders, are not produced.
 - The truck on the map is simulated.
 - Reminder emails are written but not sent. Email is switched off.
+- Neeraj's summary is written by fixed rules from live records, not by AI. Its 8% margin target is our suggestion, and delivery to site is not in the margin.
 - All prices, companies and rates are made up.

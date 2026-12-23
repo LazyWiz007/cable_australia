@@ -44,6 +44,7 @@ Each person signs in and sees a home screen with only their own work. The demo a
 | **Rate contracts** | A regular customer orders from its own price list on a phone. The system prepares the delivery and the invoice by itself. See [section 12](#12-the-order-that-runs-itself-rate-contracts) |
 | **Cable advice** | A customer describes a project. The system suggests which cables it needs, and a cable expert approves them before anything is quoted. See [section 13](#13-advice-for-a-customers-project) |
 | **Supplier page** | Suppliers accept orders, confirm arrival dates each week and send certificates themselves. Staff no longer chase them or type it in |
+| **CEO summary** | Neeraj signs in to a short summary: what needs approval, what is late, and the margin on open orders while it can still change |
 | **Payment matching** | Bank deposits are matched to invoices by invoice number and exact amount |
 
 "AI price" is the feature's name. In the demo it is a formula, and no AI service is called.
@@ -100,7 +101,17 @@ Downloading this repository gives you the code and this guide, not a running sys
 
 **Does:** approves purchase orders or sends them back, cancels an order a supplier declined, watches sales orders, deals and overdue invoices.
 
-**Home screen:** Purchase orders to approve, Compare bids, Sales orders, Overdue invoices, CRM deals.
+**Home screen:** a summary of the day, then Purchase orders to approve, Compare bids, Sales orders, Overdue invoices, CRM deals.
+
+**The summary** is worked out from the live records each time the page opens. Press any line to open its record. Only the CEO can see it.
+
+- **Needs your approval:** each purchase waiting, whether it is the cheapest bid, purchasing's reason, any supplier warning, and the margin it leaves at our list price.
+- **Late:** suppliers who declined, have not answered, have moved the date past when it is needed, or have not confirmed it for over a week. Also deliveries past their promised date, deliveries not invoiced, and unpaid invoices.
+- **Margin while it can still change:** confirmed orders not fully invoiced, and open quotations, lowest margin first. The cost is the stock value, or the purchase price plus sea freight for cable still to arrive. Delivery to site is not included. If the cable has no stock value and no approved purchase, it says the cost is not known yet.
+
+A margin under the target shows in red. The target is 8%, set in **Cable Price Settings**. It is a proposed figure that Neeraj still has to agree.
+
+The summary is written by fixed rules, not AI, and says so. If an administrator adds an AI key, a **Write it with AI** button appears. It sends these figures, with customer and supplier names, to Claude, Anthropic's AI service, only when Neeraj presses it. That part has not been tried with a live AI service.
 
 **Cannot:** change a supplier's bid or the locked AI price.
 
@@ -278,7 +289,7 @@ Without the reason, the system refuses to send it. While the CEO has the order, 
 
 ### Step 7. Approve (CEO)
 
-1. On CEO Home, open **Purchase orders to approve** and choose the order.
+1. On CEO Home, press the order under **Needs your approval**.
 2. Read the approval checks: whether it is the cheapest, how far it is above the cheapest, the written reason, and any supplier warning.
 3. Choose **Actions > Approve**, or **Actions > Send Back** to return it to purchasing.
 

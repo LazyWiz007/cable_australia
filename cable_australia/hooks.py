@@ -331,6 +331,7 @@ fixtures = [
 	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Send for Approval", "Approve", "Send Back", "Send to Supplier", "Cancel Order"]]]},
 	{"dt": "Workflow", "filters": [["name", "=", "Purchase Order Approval"]]},
 	{"dt": "Notification", "filters": [["module", "=", "Cable Australia"]]},
+	{"dt": "Custom HTML Block", "filters": [["name", "=", "Neeraj's summary"]]},
 	{"dt": "Workspace", "filters": [["module", "=", "Cable Australia"]]},
 	{"dt": "CRM Form Script", "filters": [["name", "=", "Suggest cables for CRM Deal"]]},
 ]

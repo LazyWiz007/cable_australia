@@ -1,8 +1,13 @@
 [
  {
   "charts": [],
-  "content": "[{\"id\": \"h0\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eCEO Home\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"p0\", \"type\": \"paragraph\", \"data\": {\"text\": \"Approve purchases, watch sales and overdue invoices.\", \"col\": 12}}, {\"id\": \"s00\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase orders to approve\", \"col\": 4}}, {\"id\": \"s01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Compare bids\", \"col\": 4}}, {\"id\": \"s02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales orders\", \"col\": 4}}, {\"id\": \"s03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Overdue invoices\", \"col\": 4}}, {\"id\": \"s04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CRM deals\", \"col\": 4}}]",
-  "custom_blocks": [],
+  "content": "[{\"id\": \"h0\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eCEO Home\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"b0\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Neeraj's summary\", \"col\": 12}}, {\"id\": \"s00\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase orders to approve\", \"col\": 4}}, {\"id\": \"s01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Compare bids\", \"col\": 4}}, {\"id\": \"s02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales orders\", \"col\": 4}}, {\"id\": \"s03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Overdue invoices\", \"col\": 4}}, {\"id\": \"s04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CRM deals\", \"col\": 4}}]",
+  "custom_blocks": [
+   {
+    "custom_block_name": "Neeraj's summary",
+    "label": "Neeraj's summary"
+   }
+  ],
   "docstatus": 0,
   "doctype": "Workspace",
   "external_link": null,
@@ -15,7 +20,7 @@
   "link_to": null,
   "link_type": "DocType",
   "links": [],
-  "modified": "2026-12-22 21:24:32.309827",
+  "modified": "2026-12-23 17:50:50.050055",
   "module": "Cable Australia",
   "module_onboarding": null,
   "name": "CEO Home",

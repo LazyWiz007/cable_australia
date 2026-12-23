@@ -15,6 +15,7 @@
   "average_price_weight",
   "column_break_2",
   "variance_limit",
+  "margin_target",
   "contract_section",
   "default_transporter",
   "column_break_3",
@@ -83,6 +84,13 @@
    "default": "2"
   },
   {
+   "fieldname": "margin_target",
+   "fieldtype": "Percent",
+   "label": "Warn the CEO when a margin is under",
+   "default": "8",
+   "description": "A proposed figure. Neeraj still has to agree it."
+  },
+  {
    "fieldname": "contract_section",
    "fieldtype": "Section Break",
    "label": "Rate contract orders"
@@ -115,7 +123,7 @@
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-23 09:00:00",
+ "modified": "2026-12-23 21:00:00",
  "modified_by": "Administrator",
  "module": "Cable Australia",
  "name": "Cable Price Settings",

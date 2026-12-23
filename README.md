@@ -36,7 +36,7 @@ When running frappe_docker without VS Code, publish ports 8000 and 9000 of the `
 
 ## AI key (optional)
 
-The demo needs no key. Without one, the Order cable page reads only the two sample files in `cable_australia/demo/samples`, using prepared readings (`readings.json`), and cable advice works only for the sample project (`project.json`). Neither costs anything.
+The demo needs no key. Without one, the Order cable page reads only the two sample files in `cable_australia/demo/samples`, using prepared readings (`readings.json`), and cable advice works only for the sample project (`project.json`). Neither costs anything. Neeraj's summary needs no key either: it is written by fixed rules.
 
 To read any cable list and advise on any project with Claude, which is paid, create a key in the [Claude Console](https://platform.claude.com/), then add it to the site. It is kept in `site_config.json`, which is never in Git. Allow a minute for the site to notice it.
 
@@ -44,7 +44,7 @@ To read any cable list and advise on any project with Claude, which is paid, cre
 bench --site development.localhost set-config anthropic_api_key <your key>
 ```
 
-If the bench was set up before this feature, first run `bench setup requirements --python cable_australia`. A file that could not be read leaves the reason in the Error Log, under "Cable list not read". Failed advice is under "Cable advice not made".
+If the bench was set up before this feature, first run `bench setup requirements --python cable_australia`. A file that could not be read leaves the reason in the Error Log, under "Cable list not read". Failed advice is under "Cable advice not made", and a failed summary under "CEO summary not written".
 
 ## Demo logins
 

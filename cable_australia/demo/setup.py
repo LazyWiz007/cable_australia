@@ -319,6 +319,9 @@ def setup_prices():
 			}
 		)
 		settings.save()
+	if not settings.margin_target:
+		settings.margin_target = 8
+		settings.save()
 
 	for item_code, rate in SELL_PRICES.items():
 		key = {"item_code": item_code, "price_list": "Standard Selling"}
