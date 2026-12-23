@@ -40,7 +40,8 @@ async function show_customer_updates(frm) {
 	if (frm.doc.name !== name) return; // another order was opened meanwhile
 	const when = (update) => frappe.datetime.str_to_user(update.creation.split(" ")[0]);
 	const safe = frappe.utils.escape_html;
-	if (updates.length) {
+	// The warehouse needs this space for its Make delivery button.
+	if (updates.length && frm.has_perm("write")) {
 		frm.set_intro(__("Customer last told on {0}: {1}", [when(updates[0]), safe(updates[0].message)]), "blue");
 	}
 	if (!frm.has_perm("write") && !updates.length) return;
