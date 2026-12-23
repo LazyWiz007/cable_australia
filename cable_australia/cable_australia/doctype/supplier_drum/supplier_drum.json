@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 20:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "drum",
+  "item_code",
+  "metres",
+  "certificate"
+ ],
+ "fields": [
+  {
+   "fieldname": "drum",
+   "fieldtype": "Data",
+   "label": "Drum number",
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Cable",
+   "options": "Item",
+   "in_list_view": 1,
+   "columns": 3,
+   "reqd": 1
+  },
+  {
+   "fieldname": "metres",
+   "fieldtype": "Float",
+   "label": "Metres",
+   "in_list_view": 1,
+   "columns": 2,
+   "precision": "1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "certificate",
+   "fieldtype": "Attach",
+   "label": "Test certificate",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 20:00:00",
+ "modified_by": "Administrator",
+ "module": "Cable Australia",
+ "name": "Supplier Drum",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -33,6 +33,7 @@ def before_send(doc, method=None):
 def update_arrival_date(doc, method=None):
 	"""Before update after submit. The newest changed date becomes the expected arrival date."""
 	for check in doc.ca_arrival_checks:
+		check.entered_by = check.entered_by or frappe.session.user
 		if not check.still_on_time and not check.new_date:
 			frappe.throw(_("Row {0}: enter the new arrival date.").format(check.idx))
 	changed = [check.new_date for check in doc.ca_arrival_checks if not check.still_on_time]

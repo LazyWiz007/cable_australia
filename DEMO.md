@@ -55,8 +55,11 @@ Say that this advice was prepared in advance for this one project, and that with
 | 6 | Purchasing | Open Supplier A's bid, **Create > Purchase Order**, Save. Fill in **Why this supplier?**, then **Actions > Send for Approval** | A is not the cheapest, so it cannot go to Neeraj without a reason |
 | 7 | Neeraj | **Purchase orders to approve**, open it, **Actions > Approve** | Purchasing cannot approve its own pick |
 | 8 | Sales | On the deal, create the quotation: `CU-4C-16` 300 m and `CU-1C-240-XLPE` 3,000 m. Save, Submit, then **Create > Sales Order**, Save, Submit | $158,400.00 with GST. Sales never sees the supplier or the cost |
-| 9 | Purchasing | On the purchase order: **Actions > Send to Supplier**. Fill in Delivery terms, set Supplier reply to Accepted, add a weekly arrival check, Update | One place for terms, reply and arrival date |
-| 10 | Warehouse, Brisbane | **Orders arriving**, open it, **Receive this order**, then **Receive drums**: DRM-2026-0201, 0202 and 0203 at 1,000 m each. Tick that all passed, attach `sample-certificate.pdf`, **Put into stock** | One window does the check, the certificate and the stock. Try it on a phone |
+| 9 | Purchasing | On the purchase order: **Actions > Send to Supplier**. Fill in Delivery terms, Update | Purchasing's work ends here. The supplier does the rest |
+| 9a | Supplier A | **Your orders**, on a phone. **Accept the order**, then **Yes, still on time** | It answers for itself, and is asked again every week. Nobody chases it |
+| 9b | Supplier A | Under **Drums and test certificates**: DRM-2026-0201, 0202 and 0203 at 1,000 m each, choose `sample-certificate.pdf`, **Send drums and certificate** | Certificates arrive before the truck does |
+| 9c | Purchasing | Reload the purchase order | Accepted, the date and the certificates are all there, and it says who entered them |
+| 10 | Warehouse, Brisbane | **Orders arriving**, open it, **Receive this order**, then **Receive drums**. Tick that all passed, **Put into stock** | The three drums and their certificates are already filled in. Try it on a phone |
 | 11 | Warehouse, Brisbane | **Orders to send out**, open it, **Make delivery**, then **Suggest drums** | It picks DRM-2026-0102, the smallest drum that fits, and leaves an 18.5 m offcut |
 | 12 | Warehouse, Brisbane | Press **Submit** before ticking the three checks. Then tick them, Save, Submit | The truck cannot leave until all three are ticked |
 | 13 | Warehouse, Brisbane | On the delivery, fill in who received it and attach `sample-proof.pdf` | It saves by itself |
@@ -84,8 +87,8 @@ Also worth showing: the overdue sample invoice (**Overdue invoices**), and the w
 These are not in the demo yet:
 
 - Bids lock when sent, but are not sealed: purchasing and Neeraj can open them as they arrive.
-- Suppliers and logistics partners do not record their own replies, arrival dates or proof. Our staff enter them.
-- A changed arrival date does not alert anyone yet.
+- Logistics partners have no login. Our staff enter their proof of delivery.
+- A changed arrival date alerts purchasing and the warehouse, but not the customer. Suppliers get no reminder email.
 - Rate contract orders get a delivery docket and packing list. The consignment note, and papers for other orders, are not produced.
 - The truck on the map is simulated.
 - Reminder emails are written but not sent. Email is switched off.

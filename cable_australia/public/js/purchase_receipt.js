@@ -13,7 +13,14 @@ frappe.ui.form.on("Purchase Receipt", {
 
 const DRUM_CHECKS = ["not_damaged", "label_ok", "metres_ok"];
 
-function ask_for_drums(frm) {
+async function ask_for_drums(frm) {
+	// Start from the drums the supplier listed, so the warehouse only checks them.
+	const { message: expected } = await frappe.call({
+		method: "cable_australia.features.receiving.expected_drums",
+		args: { receipt: frm.doc.name },
+	});
+	const has_certificate = new Set((expected || []).filter((row) => row.has_certificate).map((row) => row.drum));
+	const data = (expected || []).map(({ drum, item_code, metres }) => ({ drum, item_code, metres }));
 	const cables = [...new Set(frm.doc.items.map((row) => row.item_code))];
 	const column = (fieldname, label, fieldtype, extra) => ({
 		fieldname,
@@ -37,7 +44,7 @@ function ask_for_drums(frm) {
 		title: __("Receive drums"),
 		size: "large",
 		fields: [
-			{ fieldname: "drums", fieldtype: "Table", label: __("Drums on this truck"), fields, data: [{}] },
+			{ fieldname: "drums", fieldtype: "Table", label: __("Drums on this truck"), fields, data: data.length ? data : [{}] },
 			{
 				fieldname: "all_passed",
 				fieldtype: "Check",
@@ -54,7 +61,9 @@ function ask_for_drums(frm) {
 				fieldname: "certificate",
 				fieldtype: "Attach",
 				label: __("Test certificate for these drums"),
-				description: __("Without one, the drums stay blocked and cannot be sent out."),
+				description: has_certificate.size
+					? __("The supplier has already sent certificates for the drums above. Add one only for other drums.")
+					: __("Without one, the drums stay blocked and cannot be sent out."),
 			},
 		],
 		primary_action_label: __("Put into stock"),
@@ -86,7 +95,8 @@ function ask_for_drums(frm) {
 				const names = failed.map((row) => frappe.utils.escape_html(row.drum || "?")).join(", ");
 				warnings.push(__("Not every check is ticked for {0}. Reject and keep out of stock?", [names]));
 			}
-			if (failed.length < drums.length && !values.certificate) {
+			const uncertified = drums.filter((row) => !failed.includes(row) && !has_certificate.has((row.drum || "").trim()));
+			if (uncertified.length && !values.certificate) {
 				warnings.push(__("No test certificate is attached. The drums will be blocked until one is added. Carry on?"));
 			}
 			if (!warnings.length) return send();

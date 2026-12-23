@@ -17,12 +17,15 @@ from cable_australia.demo.setup import BRISBANE, COMPANY, SELL_PRICES, sample_pd
 from cable_australia.demo.trading import BANK_ACCOUNT, CUSTOMER, SITE
 from cable_australia.features.drums import set_drum_status
 from cable_australia.features.picking import suggest_drums
+from cable_australia.features import supplier_portal
+from cable_australia.features.receiving import expected_drums
 from cable_australia.features.receiving import receive_drums as enter_drums
 
 IN_STOCK, TO_BUY = "CU-4C-16", "CU-1C-240-XLPE"
 CUT_FROM = "DRM-2026-0102"
 NEW_DRUMS = ("DRM-2026-0201", "DRM-2026-0202", "DRM-2026-0203")
 BIDS = {"Supplier A": 40.10, "Supplier B": 41.50, "Supplier C": 39.20}
+SUPPLIER_LOGINS = ("supplier.a@example.com", "supplier.b@example.com", "supplier.c@example.com")
 SITE_DISTANCE_KM = 620
 SEA_FREIGHT = 4500  # A$1.50 per metre on 3,000 m
 
@@ -244,9 +247,9 @@ def send_purchase_order():
 		return
 	with as_user("purchasing"):
 		order = apply_workflow(order, "Send to Supplier")
-		order.ca_supplier_reply = "Accepted"
-		order.save()
-	return f"{order.name} sent. Supplier A accepted before {order.ca_reply_due}"
+	with as_user("supplier.a"):
+		supplier_portal.reply(order.name, True)
+	return f"{order.name} sent. Supplier A accepted it in its portal, due by {order.ca_reply_due}"
 
 
 def delivery_terms():
@@ -265,8 +268,21 @@ def arrival_checks():
 	order = frappe.get_doc("Purchase Order", find("Purchase Order"))
 	if order.ca_arrival_checks:
 		return
+	with as_user("supplier.a"):
+		supplier_portal.confirm_arrival(order.name)
+		certificate = supplier_portal.save_certificate(
+			order, sample_pdf("SAMPLE test certificate for these drums. Demo only."), NEW_DRUMS[0]
+		)
+		order.reload()
+		metres = flt(order.items[0].qty) / len(NEW_DRUMS)
+		for drum in NEW_DRUMS:
+			order.append(
+				"ca_supplier_drums",
+				{"drum": drum, "item_code": TO_BUY, "metres": metres, "certificate": certificate},
+			)
+		supplier_portal.save(order)
+	order.reload()
 	with as_user("purchasing"):
-		order.append("ca_arrival_checks", {"check_date": nowdate(), "confirmed_by": "Supplier", "still_on_time": 1})
 		order.append(
 			"ca_arrival_checks",
 			{
@@ -278,7 +294,7 @@ def arrival_checks():
 			},
 		)
 		order.save()
-	return f"arrival checked, now expected {order.ca_arrival_date}"
+	return f"supplier confirmed the date and sent 3 drums with certificates. Now expected {order.ca_arrival_date}"
 
 
 def receive_drums():
@@ -289,15 +305,10 @@ def receive_drums():
 	with as_user("warehouse.brisbane"):
 		receipt = make_purchase_receipt(find("Purchase Order"))
 		receipt.insert()
-		metres = flt(receipt.items[0].qty) / len(NEW_DRUMS)
-		certificate = attach(
-			"Purchase Receipt", receipt.name, None, "SAMPLE test certificate for these drums. Demo only."
-		)
 		drums = [
-			{"drum": drum, "metres": metres, "not_damaged": 1, "label_ok": 1, "metres_ok": 1}
-			for drum in NEW_DRUMS
+			{**drum, "not_damaged": 1, "label_ok": 1, "metres_ok": 1} for drum in expected_drums(receipt.name)
 		]
-		enter_drums(receipt.name, drums, certificate)
+		enter_drums(receipt.name, drums)
 		receipt.reload()
 
 	with as_user("accounts"):
@@ -549,7 +560,7 @@ def reset():
 			frappe.delete_doc(doctype, name, force=1, ignore_permissions=True)
 			removed += 1
 
-	frappe.db.delete("Notification Log", {"from_user": "automatic.orders@example.com"})
+	frappe.db.delete("Notification Log", {"from_user": ["in", ["automatic.orders@example.com", *SUPPLIER_LOGINS]]})
 	opening = frappe.get_all("Stock Reconciliation Item", {"docstatus": 1}, pluck="batch_no")
 	for drum in frappe.get_all("Batch", {"name": ["not in", opening]}, pluck="name"):
 		frappe.delete_doc("Batch", drum, force=1)

@@ -1,0 +1,7 @@
+{% extends "templates/web.html" %}
+{% block title %}Your orders{% endblock %}
+{% block page_content %}
+<link rel="stylesheet" href="/assets/cable_australia/css/contract.css">
+<main class="ca" id="ca-work" aria-busy="true"><p class="ca-quiet">Loading your orders…</p></main>
+{% endblock %}
+{% block script %}<script src="/assets/cable_australia/js/contract_shared.js"></script><script src="/assets/cable_australia/js/your_orders.js"></script>{% endblock %}

@@ -255,13 +255,14 @@ def setup_overdue_invoice():
 def setup_portal_menu():
 	"""Customers and suppliers see only the pages the demo uses."""
 	settings = frappe.get_single("Portal Settings")
-	unused = ("Projects", "Issues", "Timesheets", "Material Request", "Addresses", "Newsletter")
+	unused = ("Purchase Orders", "Projects", "Issues", "Timesheets", "Material Request", "Addresses", "Newsletter")
 	changed = [row for row in settings.menu if row.title in unused and row.enabled]
 	for row in changed:
 		row.enabled = 0
-	order = [row for row in settings.menu if row.route == "/order-cable"]
-	if order and settings.menu[0] is not order[0]:
-		settings.menu = order + [row for row in settings.menu if row is not order[0]]
+	first = ("/order-cable", "/your-orders")
+	order = [row for row in settings.menu if row.route in first]
+	if order and [row.route for row in settings.menu[: len(order)]] != [row.route for row in order]:
+		settings.menu = order + [row for row in settings.menu if row.route not in first]
 		for number, row in enumerate(settings.menu, 1):
 			row.idx = number
 		changed = True

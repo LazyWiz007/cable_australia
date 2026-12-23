@@ -43,6 +43,7 @@ Each person signs in and sees a home screen with only their own work. The demo a
 | **Checks before the truck leaves** | Three checks must be ticked before goods can be sent |
 | **Rate contracts** | A regular customer orders from its own price list on a phone. The system prepares the delivery and the invoice by itself. See [section 12](#12-the-order-that-runs-itself-rate-contracts) |
 | **Cable advice** | A customer describes a project. The system suggests which cables it needs, and a cable expert approves them before anything is quoted. See [section 13](#13-advice-for-a-customers-project) |
+| **Supplier page** | Suppliers accept orders, confirm arrival dates each week and send certificates themselves. Staff no longer chase them or type it in |
 | **Payment matching** | Bank deposits are matched to invoices by invoice number and exact amount |
 
 "AI price" is the feature's name. In the demo it is a formula, and no AI service is called.
@@ -89,7 +90,7 @@ Downloading this repository gives you the code and this guide, not a running sys
 
 ### Purchasing
 
-**Does:** asks suppliers for prices, compares bids, picks one, gives a reason if it is not the cheapest, sends the approved purchase order, records the supplier's reply, delivery terms and arrival dates.
+**Does:** asks suppliers for prices, compares bids, picks one, gives a reason if it is not the cheapest, sends the approved purchase order, sets the delivery terms, and follows the supplier's answers and arrival dates.
 
 **Home screen:** Requests for quotation, Supplier bids, Compare bids, Purchase orders, Suppliers.
 
@@ -121,7 +122,9 @@ Downloading this repository gives you the code and this guide, not a running sys
 
 ### Supplier (outside login)
 
-**Does:** opens the requests it was invited to and sends one bid. Sees its own orders and invoices.
+**Does:** sends one bid on each request it was invited to. Accepts or declines its orders, confirms the arrival date each week, and sends drum numbers and test certificates. Sees its own invoices.
+
+**Home screen:** Your orders, which shows what is waiting for it. It works on a phone.
 
 **Cannot:** see other suppliers' bids, see the AI price, or bid twice on the same request.
 
@@ -240,7 +243,7 @@ The copper price, exchange rate and freight are sample values typed into **Cable
 
 Each supplier does this under its own login:
 
-1. Open **Request for Quotations** and choose the request.
+1. On **Your orders**, press the request under **We are asking for your price**.
 2. Type the price per metre under **Rate**.
 3. Press **Make Quotation**.
 
@@ -305,30 +308,33 @@ This **sales order** is the confirmed customer order. The warehouse and accounts
 ### Step 9. Send the purchase order (Purchasing)
 
 1. Open the approved purchase order and choose **Actions > Send to Supplier**.
-2. Under **Delivery terms**, choose who ships it, where it goes, and who pays customs and freight.
-3. The supplier has **2 working days** to reply. The date is under **Reply due by**.
-4. When it replies, set **Supplier reply** to Accepted or Declined and press **Update**.
+2. Under **Delivery terms**, choose who ships it, where it goes, and who pays customs and freight. Press **Update**.
 
-Purchasing records the reply. The supplier can see the order in its portal, but cannot accept it there yet.
+**The supplier answers for itself (Supplier A).** It signs in and lands on **Your orders**. It sees the order, its own price and **Can you supply this?**, with **2 working days** to answer.
 
-### Step 10. Track the arrival date (Purchasing)
+- **Accept the order:** purchasing gets a notice under the bell, and the order shows Accepted.
+- **Decline:** it must say why. Purchasing and the CEO get a notice. See [section 6](#6-when-things-do-not-go-to-plan).
 
-Each week, on the same purchase order:
+The answer is final. If a supplier replies by phone instead, purchasing can still set **Supplier reply** on the order.
 
-1. Add a line under **Weekly arrival date checks**.
-2. Choose who confirmed it, such as the supplier or the freight forwarder.
-3. Tick that it is still on time. If it is not, enter the new date.
-4. Press **Update**.
+### Step 10. Track the arrival date and collect certificates (Supplier A)
 
-A new date changes **Expected arrival** on the order. Nobody is alerted, so tell the warehouse and the customer.
+Nobody at Cable Australia has to chase. On **Your orders**, the supplier does two things:
+
+1. **Once a week, it confirms the arrival date.** It presses **Yes, still on time**, or **No, the date changed** and gives the new date and the reason. A new date changes **Expected arrival** on the order, and purchasing and that warehouse get a notice under the bell.
+2. **It sends the drum numbers and test certificates.** For the example, enter `DRM-2026-0201`, `DRM-2026-0202` and `DRM-2026-0203`, 1,000 m each, choose `sample-certificate.pdf` and press **Send drums and certificate**. One PDF or photo can cover several drums. It cannot list more metres than were ordered, and can remove a drum until it arrives.
+
+Purchasing sees all of it on the purchase order, with who entered it. The order shows a warning if the supplier has not answered in time, or has not confirmed the date for over a week. Purchasing can still add a line under **Weekly arrival date checks**, for example when the freight forwarder reports a delay.
+
+The customer is not told about a new date automatically, so sales still has to do that. No email reminds the supplier either: it sees what is due when it signs in.
 
 ### Step 11. The drums arrive (Warehouse, Brisbane)
 
 1. On Warehouse Home, open **Orders arriving**, choose the order and press **Receive this order**.
 2. Press **Receive drums**.
-3. Enter each drum number and its metres: `DRM-2026-0201`, `DRM-2026-0202` and `DRM-2026-0203`, 1,000 m each.
+3. The drums the supplier listed are already filled in. Check them against the truck, and add any that are missing.
 4. Check each drum: not damaged, label matches, metres match. If they are all fine, tick that every drum passed.
-5. Attach the **test certificate**.
+5. The supplier's certificates are already with the drums. Attach a **test certificate** only for a drum that has none.
 6. Press **Put into stock**.
 
 Passed drums go into stock. A drum that fails any check goes to the rejected area, is marked **On hold** and cannot be sold. This screen also works on a phone.
@@ -398,7 +404,7 @@ The invoice then shows **Paid** to accounts, sales and the customer.
 | What happened | What to do |
 |---|---|
 | **The CEO sends the order back** | It returns to Draft. Purchasing changes it, or picks another bid, and sends it again |
-| **The supplier declines** | Purchasing sets **Supplier reply** to Declined. The CEO opens the order and chooses **Actions > Cancel Order**. Purchasing opens the next best bid, creates a new purchase order and sends it for approval |
+| **The supplier declines** | The supplier declines on its own page and says why. Purchasing and the CEO get a notice. The CEO opens the order and chooses **Actions > Cancel Order**. Purchasing opens the next best bid, creates a new purchase order and sends it for approval |
 | **"Reason needed"** | The bid is not the cheapest. Fill in **Why this supplier?** |
 | **A supplier made a mistake in its bid** | Bids are locked. Send a new request for quotation |
 | **The quotation has no GST** | The customer has no tax category. Set it to `Domestic GST Customer`, then make the quotation again |
@@ -424,6 +430,7 @@ These hold no matter who is signed in from the list above:
 9. No customer invoice without a delivery and its signed proof.
 10. No supplier bill for goods without a receipt.
 11. No quotation from cable advice until a cable expert approves it.
+12. A supplier sees and answers only its own orders, and cannot send a drum without a test certificate.
 
 Key documents also keep a history of who changed what, and when.
 
@@ -453,8 +460,8 @@ The other customers' work is there so the screens look like a business in use. T
 ## 9. What is not in the demo yet
 
 - **Sealed bids.** Bids lock and suppliers cannot see each other's, but purchasing and the CEO can open them as they arrive.
-- **Supplier and logistics self-service.** Suppliers cannot accept orders, confirm dates or upload certificates themselves. Logistics partners have no login. Staff enter these.
-- **Alerts** when an arrival date changes, or before container storage charges begin.
+- **Logistics self-service.** Logistics partners have no login. Staff enter their updates.
+- **Alerts to the customer** when an arrival date changes, and alerts before container storage charges begin.
 - **Email.** Nothing is sent, including quotations, invoices and reminders.
 - **A website enquiry form** or a connected inbox.
 - **An automatic handover** from sales to purchasing when stock is short.

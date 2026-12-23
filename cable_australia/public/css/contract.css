@@ -96,3 +96,23 @@
 @media (prefers-reduced-motion: reduce) {
 	.ca-steps li.fresh .ca-dot, .ca-reading { animation: none; }
 }
+
+/* Your orders, for suppliers */
+.ca [hidden] { display: none !important; }
+.ca h3 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+.ca-order { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 4px; }
+.ca-order-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.ca-order-top h2 { margin: 20px 0 8px; }
+.ca-order-lines { list-style: none; margin: 0 0 4px; padding: 0; }
+.ca-part { border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 18px 0; }
+.ca .btn-default { border: 1px solid #9aa6b8; background: #fff; color: var(--ink); }
+.ca .ca-field { display: block; margin: 12px 0 0; }
+.ca-field span { display: block; font-weight: 600; margin-bottom: 6px; }
+.ca .ca-field input, .ca-field select { width: 100%; height: 50px; font-size: 17px; border: 1px solid #9aa6b8; border-radius: 8px; padding: 0 12px; background: #fff; color: var(--ink); }
+.ca .ca-field input:focus-visible, .ca-field select:focus-visible { outline: 3px solid #9dbdf5; border-color: var(--ca-blue); }
+.ca-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 14px; }
+.ca-drums { margin-top: 14px; }
+.ca-drums > .btn { margin-top: 14px; }
+.ca-order-top a, .ca-read a { color: var(--ca-blue); font-weight: 600; text-decoration: underline; }
+.ca-link { justify-self: start; border: 0; background: none; color: var(--ca-blue); font-weight: 600; min-height: 32px; padding: 0 4px; text-decoration: underline; }
+.ca .ca-problem:not(:empty) { margin-top: 12px; }

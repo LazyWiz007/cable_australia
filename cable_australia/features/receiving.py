@@ -22,6 +22,7 @@ def receive_drums(receipt: str, drums: str | list, certificate: str | None = Non
 	drums = [frappe._dict(drum) for drum in frappe.parse_json(drums) or []]
 	check_entries(drums)
 
+	from_supplier = {row.drum: row.certificate for row in supplier_drums(doc)}
 	lines = {row.item_code: row for row in reversed(doc.items)}
 	drum_items = {code for code in lines if frappe.get_cached_value("Item", code, "has_batch_no")}
 	rows = [row.as_dict(no_default_fields=True) for row in doc.items if row.item_code not in drum_items]
@@ -30,7 +31,7 @@ def receive_drums(receipt: str, drums: str | list, certificate: str | None = Non
 		if drum.item_code not in drum_items:
 			frappe.throw(_("Drum {0}: choose a cable that is on this receipt.").format(drum.drum))
 		drum.passed = all(drum.get(check) for check in CHECKS)
-		new_drum(drum, certificate)
+		new_drum(drum, from_supplier.get(drum.drum) or certificate)
 		rows.append(row_for_drum(lines[drum.item_code], drum))
 
 	doc.set("items", [])
@@ -49,6 +50,30 @@ def receive_drums(receipt: str, drums: str | list, certificate: str | None = Non
 		"accepted": [drum.drum for drum in drums if drum.passed],
 		"rejected": [drum.drum for drum in drums if not drum.passed],
 	}
+
+
+def supplier_drums(receipt):
+	"""The drums the supplier listed for the orders on this receipt."""
+	orders = {row.purchase_order for row in receipt.items if row.purchase_order}
+	return frappe.get_all(
+		"Supplier Drum",
+		{"parent": ["in", list(orders)], "parenttype": "Purchase Order"},
+		["drum", "item_code", "metres", "certificate"],
+		order_by="parent, idx",
+	)
+
+
+@frappe.whitelist()
+def expected_drums(receipt: str):
+	"""What the supplier says is coming and is not in stock yet, to fill in the Receive drums window."""
+	doc = frappe.get_doc("Purchase Receipt", receipt)
+	doc.check_permission("read")
+	cables = {row.item_code for row in doc.items}
+	return [
+		{"drum": row.drum, "item_code": row.item_code, "metres": row.metres, "has_certificate": bool(row.certificate)}
+		for row in supplier_drums(doc)
+		if row.item_code in cables and not frappe.db.exists("Batch", row.drum)
+	]
 
 
 def check_entries(drums):

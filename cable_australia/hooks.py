@@ -343,9 +343,12 @@ override_whitelisted_methods = {
 }
 
 # First page after an outside user signs in.
-role_home_page = {"Supplier": "rfq", "Customer": "order-cable"}
+role_home_page = {"Supplier": "your-orders", "Customer": "order-cable"}
 
-standard_portal_menu_items = [{"title": "Order cable", "route": "/order-cable", "reference_doctype": "Sales Order", "role": "Customer"}]
+standard_portal_menu_items = [
+	{"title": "Order cable", "route": "/order-cable", "reference_doctype": "Sales Order", "role": "Customer"},
+	{"title": "Your orders", "route": "/your-orders", "reference_doctype": "Purchase Order", "role": "Supplier"},
+]
 
 # The four key features
 doc_events = {

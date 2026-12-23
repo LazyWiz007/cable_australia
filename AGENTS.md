@@ -30,6 +30,7 @@ When you answer:
 | `features/ai_price.py` | AI price formula, locking, gap to each bid, one bid per supplier |
 | `features/collusion.py` | Cheapest-bid check, written reason, shared bank account, ABN and phone warning |
 | `features/purchase_order.py` | Lock during approval, supplier reply date, arrival date |
+| `features/supplier_portal.py`, `public/js/your_orders.js` | The supplier's Your orders page: accept or decline, weekly arrival date, drums and certificates |
 | `features/receiving.py` | Receive drums, inspect, reject |
 | `features/picking.py`, `features/drums.py` | Smallest drum that fits, trim, offcut and drum status |
 | `features/dispatch.py` | Certificates, the three checks, proof of delivery |
