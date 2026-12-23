@@ -105,6 +105,7 @@
 
 	const picker = el("input", { type: "file", id: "ca-file", className: "ca-hidden", accept: ".pdf,image/jpeg,image/png,image/webp" });
 	const choose = el("label", { className: "btn btn-default", htmlFor: "ca-file" }, "Choose a file");
+	const about = el("div", { className: "ca-quiet" });
 	const result = el("div", { role: "status" });
 	const reader = el(
 		"section",
@@ -116,7 +117,7 @@
 				"div",
 				{},
 				el("strong", {}, "Have a cable list? AI can fill this in."),
-				el("div", { className: "ca-quiet" }, "Add a PDF or a photo. Anthropic's Claude AI reads it, and we don't keep a copy.")
+				about
 			),
 			el("div", {}, picker, choose)
 		),
@@ -196,6 +197,9 @@
 	}
 
 	function draw() {
+		about.textContent = shop.uses_ai
+			? "Add a PDF or a photo. Anthropic's Claude AI reads it, and we don't keep a copy."
+			: "Demo: works with the two sample files, using readings prepared in advance. Nothing is sent to an AI.";
 		const form = el(
 			"form",
 			{ onsubmit: order, noValidate: true },
@@ -206,7 +210,7 @@
 			el("h1", {}, "Order cable"),
 			el("p", { className: "ca-quiet" }, `Your contract prices, delivered to ${shop.site}. Valid until ${date(shop.until)}.`),
 			metalNote() || "",
-			shop.reads_files ? reader : "",
+			reader,
 			form
 		);
 		if (shop.recent.length) {

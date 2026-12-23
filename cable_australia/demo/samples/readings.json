@@ -1,0 +1,48 @@
+{
+ "bf648db258fe49e28feebe0a1742980350d1c19b297af0b672f2da1e4541a8f1": [
+  {
+   "in_file": "PV string cable, twin core, 6 mm², black, 2 drums x 1,000 m",
+   "item_code": "DC-SOLAR-2C-6",
+   "metres": 2000,
+   "sure": true,
+   "note": "2 drums x 1,000 m"
+  },
+  {
+   "in_file": "Fire rated power cable, 4C x 25 mm² Cu, to pump house, 0.2 km",
+   "item_code": "FR-CU-4C-25",
+   "metres": 200,
+   "sure": true,
+   "note": "0.2 km"
+  },
+  {
+   "in_file": "Cat 6 data cable, outdoor, gel filled, 500 m",
+   "item_code": null,
+   "metres": 500,
+   "sure": true,
+   "note": "Data cable is not on this contract."
+  }
+ ],
+ "0ca2faea6875ba189d8a0c68ece40cdbbafae703d281edfd629d23e2558ff5a8": [
+  {
+   "in_file": "solar twin 6mm 1500 m",
+   "item_code": "DC-SOLAR-2C-6",
+   "metres": 1500,
+   "sure": true,
+   "note": ""
+  },
+  {
+   "in_file": "fire rated 4 core 25, 3 lengths of 60 m",
+   "item_code": "FR-CU-4C-25",
+   "metres": 180,
+   "sure": true,
+   "note": "3 lengths x 60 m"
+  },
+  {
+   "in_file": "battery single 185, 400? check w/ Dave",
+   "item_code": "BESS-CU-1C-185",
+   "metres": 400,
+   "sure": false,
+   "note": "The note has a question mark after 400, so please confirm the length."
+  }
+ ]
+}

@@ -449,7 +449,7 @@ The other customers' work is there so the screens look like a business in use. T
 - **Consignment note.** Rate contract orders get a delivery docket, packing list and test certificates in one download. Other orders do not yet.
 - **Real truck tracking.** The truck on the map is simulated. Real tracking needs the driver's phone or the trucking company's data.
 - **Empty drum returns.**
-- **Live copper prices and exchange rates**, a real bank connection, and an AI assistant that answers questions inside the system. AI is used only to read a customer's cable list.
+- **Live copper prices and exchange rates**, a real bank connection, and an AI assistant that answers questions inside the system. Reading any cable list with live AI is built, but switched off in the demo: it uses prepared readings of two sample files.
 
 ## 10. Common questions
 
@@ -531,14 +531,16 @@ For example, fire-rated cable was agreed at A$28.00 when copper was US$9,800 a t
 
 **In the sample data.** SunPeak has a contract for DC solar, fire-rated, battery storage and 4-core 16 mm² cable. Records the system makes show "Automatic orders" as their author. Nobody can sign in as that account.
 
-**Filling the order from a file (AI).** On **Order cable**, the customer can add a PDF or a photo of a cable list, up to 10 MB and 20 pages. Claude, Anthropic's AI, reads it, works out lengths such as "2 drums x 1,000 m", and fills in the metres. Each line shows one of these:
+**Filling the order from a file.** In this demo it works with two sample files, `sample-cable-list.pdf` and `sample-site-note.jpg`. Their readings were prepared in advance and no AI is called, so it costs nothing. The page says so. Any other file is refused with a message.
+
+The real version is built but has not been tried with a live AI service. It turns on when an administrator adds an AI key. On **Order cable**, the customer can add a PDF or a photo of a cable list, up to 10 MB and 20 pages. Claude, Anthropic's AI, then reads it, works out lengths such as "2 drums x 1,000 m", and fills in the metres. Each line shows one of these:
 
 - **Filled in**: matched to a contract cable.
-- **Please check**: the AI was not sure, for example because the handwriting is unclear.
+- **Please check**: the reading was not certain, for example because the handwriting is unclear.
 - **Only ... ready**, or **None ready today**: more than is in stock.
 - **Enter the metres**: the file gave no clear length.
 - **Not on your contract**: ask sales for a price.
 
-The AI only suggests. The customer checks the lines and presses **Order now**, and the system then checks the contract, price, stock and limit as usual. The file goes to Anthropic to be read, and this system keeps no copy. This part appears only when an administrator has added an AI key. Each customer connection can read 20 files an hour.
+The reading is only a suggestion. The customer checks the lines and presses **Order now**, and the system then checks the contract, price, stock and limit as usual. With a key, the file goes to Anthropic to be read. This system keeps no copy either way. Each customer connection can read 20 files an hour.
 
-Reading files is the only step that uses AI. The rest is fixed rules. The map background needs an internet connection; without it, the route still shows on a plain background.
+Reading files is the only step designed to use AI. The rest is fixed rules. The map background needs an internet connection; without it, the route still shows on a plain background.

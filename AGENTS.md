@@ -18,7 +18,7 @@ When you answer:
 
 - Many readers are not technical. Use plain words, name the role that does the step, and give the exact button names from `GUIDE.md`.
 - `CLAUDE.md` is the **plan**, and includes features that are not built. Never describe something as working because `CLAUDE.md` mentions it. Check section 9 of `GUIDE.md`.
-- Bids are locked, **not sealed**. The "AI price" is a formula, not a call to an AI model. The one real AI call reads a customer's cable list on the Order cable page (`features/order_reader.py`), and it only suggests lines. Everything else in rate contract orders is automatic rules, not AI, and the truck on the map is simulated.
+- Bids are locked, **not sealed**. The "AI price" is a formula, not a call to an AI model. Reading a cable list on the Order cable page (`features/order_reader.py`) uses prepared readings of two sample files, so the demo calls no AI. The live AI version is built, off without a key, and untested against the real service. Everything else in rate contract orders is automatic rules, not AI, and the truck on the map is simulated.
 - Prices, rates and limits are samples or proposals, not real or agreed figures.
 - Having this repository does not mean the system is running. Do not claim to see live orders or stock.
 - If the guide and the code disagree, trust the code and say so.
@@ -34,7 +34,7 @@ When you answer:
 | `features/picking.py`, `features/drums.py` | Smallest drum that fits, trim, offcut and drum status |
 | `features/dispatch.py` | Certificates, the three checks, proof of delivery |
 | `features/contract.py` | Rate contracts: copper-linked price, customer orders, automatic steps, tracking, signing |
-| `features/order_reader.py` | Reads a cable list (PDF or photo) with Claude and suggests order lines |
+| `features/order_reader.py` | Suggests order lines from a cable list: prepared readings in the demo, Claude when a key is set |
 | `features/documents.py` | Delivery papers and signed proof as PDFs |
 | `www/`, `public/js/order_cable.js`, `public/js/track_order.js` | The customer's Order cable and Track order pages |
 | `features/bank.py` | Match payments to invoices |

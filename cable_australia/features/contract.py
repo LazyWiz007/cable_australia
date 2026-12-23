@@ -112,7 +112,7 @@ def get_shop():
 	contract = active_contract(frappe.session.user)
 	if not contract:
 		return None
-	from cable_australia.features.order_reader import reader_is_on
+	from cable_australia.features.order_reader import uses_ai
 
 	settings = frappe.get_cached_doc("Cable Price Settings")
 	lines = []
@@ -139,7 +139,7 @@ def get_shop():
 		"follows_metal": cint(contract.ca_follow_metal),
 		"copper_change": metal_change(contract, settings),
 		"lines": lines,
-		"reads_files": reader_is_on(),
+		"uses_ai": uses_ai(),
 		"recent": recent_orders(contract.customer),
 	}
 

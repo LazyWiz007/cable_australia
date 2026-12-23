@@ -1,10 +1,12 @@
 """Reads a customer's cable list (PDF or photo) with AI and suggests the order lines.
 
-This is the only real AI call in the app. It only suggests: the customer checks the lines and presses Order now,
+Without an AI key, as in the demo, only the two sample files work. Their readings were prepared in advance, the page
+says so, and nothing is sent anywhere. With a key, this is the only real AI call in the app. Either way it only suggests: the customer checks the lines and presses Order now,
 and contract.place_order then checks contract, price, stock and limit as if the lines had been typed.
 """
 
 import base64
+import hashlib
 import json
 from io import BytesIO
 
@@ -37,7 +39,7 @@ Return one entry for every cable the file asks for, in the order it appears. Lea
 If the file is not a cable list, return no lines."""
 
 
-def reader_is_on():
+def uses_ai():
 	return bool(frappe.conf.get("anthropic_api_key"))
 
 
@@ -48,14 +50,23 @@ def read_cable_list():
 	contract = active_contract(frappe.session.user)
 	if not contract:
 		frappe.throw(_("You have no rate contract running today."), frappe.PermissionError)
-	if not reader_is_on():
-		frappe.throw(_("Reading files is not switched on yet. Please enter the metres yourself."))
 
 	upload = frappe.request.files.get("file")
 	if not upload:
 		frappe.throw(_("Choose a PDF or a photo."))
-	block = file_block(upload.stream.read(MAX_BYTES + 1))
-	return tidy(ask(block, contract), contract)
+	content = upload.stream.read(MAX_BYTES + 1)
+	block = file_block(content)
+	return tidy(ask(block, contract) if uses_ai() else prepared_reading(content), contract)
+
+
+def prepared_reading(content):
+	"""The free demo. Match the exact sample file, never guess at any other."""
+	with open(frappe.get_app_path("cable_australia", "demo", "samples", "readings.json"), encoding="utf-8") as file:
+		readings = json.load(file)
+	lines = readings.get(hashlib.sha256(content).hexdigest())
+	if lines is None:
+		frappe.throw(_("This demo can only read its two sample files. Please enter the metres yourself."))
+	return lines
 
 
 # The file

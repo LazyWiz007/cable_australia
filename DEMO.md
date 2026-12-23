@@ -25,9 +25,9 @@ Put the customer on a phone or a narrow window, the warehouse in a second window
 | 4 | Neeraj | **Sales orders**, open it, **Track order** | The truck moves, and the blue bar counts what the system did |
 | 5 | Customer | After 90 seconds, **Sign for delivery** | The invoice appears by itself |
 
-**The AI moment.** For step 1, use **Choose a file** instead of typing, and pick `sample-cable-list.pdf` from `~/cable-australia/demo-files`. The AI should fill in the same 2,000 m and 200 m, leave out the cable ties, and say that the data cable is not on the contract. `sample-site-note.jpg` is a handwritten note with one unclear length. It needs the AI key (see the [README](README.md#ai-key)) and an internet connection. Try it once before people arrive.
+**The AI example.** For step 1, use **Choose a file** instead of typing, and pick `sample-cable-list.pdf` from `~/cable-australia/demo-files`. It fills in the same 2,000 m and 200 m, leaves out the cable ties, and says that the data cable is not on the contract. `sample-site-note.jpg` is a handwritten note with one unclear length. Both readings were prepared in advance, so this is free and needs no AI key. Only these two files work.
 
-Say that the truck is simulated, and that only reading the file is AI. The rest is automation. An order above $50,000 waits for sales, which is worth showing: battery storage cable, 1,500 m.
+Say that the truck is simulated, that the file reading is a prepared example of what AI will do, and that the rest is automation, not AI. An order above $50,000 waits for sales, which is worth showing: battery storage cable, 1,500 m.
 
 This order and the one below use different drums, so you can show both without a reset.
 
