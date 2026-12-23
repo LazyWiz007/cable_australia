@@ -43,6 +43,17 @@ This order and the one below use different drums, so you can show both without a
 
 Say that this advice was prepared in advance for this one project, and that with live AI it would work for any. It does not calculate current rating or voltage drop: the expert does.
 
+## Every way in (2 minutes, optional)
+
+Show this first if the question is "what about customers who do it differently?"
+
+| Sign in as | Do | Point out |
+|---|---|---|
+| Nobody: a private window | Open `/ask-for-a-price`, fill it in, send | No account needed |
+| Sales | The bell, then the new notice | It opens the CRM with the customer's own words. Nobody typed it in |
+| Customer | **Order cable**, order any cable | An online order |
+| Sales | **Sales orders**, open it, **Open in CRM** | The same customer, the same history. A phone order lands in the same place: set **How it came in** |
+
 ## The order
 
 | # | Sign in as | Click | Point out |
@@ -88,6 +99,7 @@ Also worth showing: the overdue sample invoice (**Overdue invoices**), and the w
 These are not in the demo yet:
 
 - Bids lock when sent, but are not sealed: purchasing and Neeraj can open them as they arrive.
+- A website request reaches sales, but our reply is not emailed. No email inbox is connected.
 - Logistics partners have no login. Our staff enter their proof of delivery.
 - Customer updates appear on the customer's page. They are also prepared as emails, but email is off. Suppliers get no reminder email.
 - Rate contract orders get a delivery docket and packing list. The consignment note, and papers for other orders, are not produced.

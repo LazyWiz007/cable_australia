@@ -19,6 +19,8 @@ Everything in it is fictional: companies, people, prices, bank details and docum
 11. [Words used](#11-words-used)
 12. [The order that runs itself: rate contracts](#12-the-order-that-runs-itself-rate-contracts)
 13. [Advice for a customer's project](#13-advice-for-a-customers-project)
+14. [Keeping the customer updated](#14-keeping-the-customer-updated)
+15. [Every way in, one system](#15-every-way-in-one-system)
 
 ---
 
@@ -44,6 +46,7 @@ Each person signs in and sees a home screen with only their own work. The demo a
 | **Rate contracts** | A regular customer orders from its own price list on a phone. The system prepares the delivery and the invoice by itself. See [section 12](#12-the-order-that-runs-itself-rate-contracts) |
 | **Cable advice** | A customer describes a project. The system suggests which cables it needs, and a cable expert approves them before anything is quoted. See [section 13](#13-advice-for-a-customers-project) |
 | **Supplier page** | Suppliers accept orders, confirm arrival dates each week and send certificates themselves. Staff no longer chase them or type it in |
+| **One place for every enquiry and order** | Website, phone, email or a project to advise on: each one lands in the same CRM and ERP. See [section 15](#15-every-way-in-one-system) |
 | **Customer updates** | The customer is told each time something happens to an order, and at least once a week. Nobody has to call and ask. See [section 14](#14-keeping-the-customer-updated) |
 | **CEO summary** | Neeraj signs in to a short summary: what needs approval, what is late, and the margin on open orders while it can still change |
 | **Payment matching** | Bank deposits are matched to invoices by invoice number and exact amount |
@@ -207,7 +210,7 @@ The example: **SunPeak Energy Contractors** needs cable for the **Ridgeview Sola
 
 ### Step 1. A customer gets in touch (Sales)
 
-The customer may call, email or fill in a form somewhere. In the demo, sales types the enquiry in. There is no website form or inbox connected.
+The customer may fill in **Ask for a price** on the website, call or email. A website request arrives by itself: sales gets a notice under the bell, which opens the customer's own words. For a call or an email, sales types it in as below. No inbox is connected.
 
 1. On Sales Home, open **Enquiries and deals**. This is the CRM.
 2. Go to **Leads** and press **Create**.
@@ -476,7 +479,7 @@ The other customers' work is there so the screens look like a business in use. T
 - **Logistics self-service.** Logistics partners have no login. Staff enter their updates.
 - **Alerts** before container storage charges begin.
 - **Email.** Nothing is sent, including quotations, invoices and reminders.
-- **A website enquiry form** or a connected inbox.
+- **A connected inbox.** Enquiries by email are typed in. The website form works.
 - **An automatic handover** from sales to purchasing when stock is short.
 - **Freight bill checks** against the agreed rate, standby time and truck type.
 - **Consignment note.** Rate contract orders get a delivery docket, packing list and test certificates in one download. Other orders do not yet.
@@ -622,3 +625,30 @@ The customer opens **Your deliveries**, on a phone or a computer. Every order sh
 **Who gets which cable.** If several customers wait for the same cable, stock and then arriving drums go to the oldest order first. A customer is told only about cable meant for that order.
 
 **What it does not do yet.** The same update is prepared as an email, but email is switched off in the demo, so nothing is sent. The page is where customers see it. The position of the truck is not known: on rate contract orders the map is simulated.
+
+## 15. Every way in, one system
+
+A customer can start anywhere. The CRM and ERP are the common ground: one customer record, one stock figure, one history.
+
+| How the customer comes in | What they or we do | Where it lands |
+|---|---|---|
+| Asks on the website, new to us | **Ask for a price** at `/ask-for-a-price`. No sign-in needed | A new lead, with their own words in **Notes** |
+| Asks on the website, already a customer | The same page, signed in. It does not ask who they are | A new deal on their record, next step "Send a quotation" |
+| Orders online | **Order cable**, with a rate contract | A sales order, and a won deal in the CRM |
+| Calls or emails to order | Sales creates the sales order and sets **How it came in** | The same: a sales order, and a won deal |
+| Calls or emails to ask a price | Sales creates the lead, as in [step 1](#step-1-a-customer-gets-in-touch-sales) | A lead, then a deal |
+| Describes a project | Sales presses **Suggest cables** on the deal | [Cable advice](#13-advice-for-a-customers-project), then a quotation |
+
+From there every order is the same: the customer sees its quotation, its order and its [updates](#14-keeping-the-customer-updated) in one place.
+
+**Who gets the request.** The salesperson who last looked after that company, or else the one with the fewest open enquiries. In the CRM, each salesperson sees only their own leads and deals.
+
+**From order to CRM.** On a sales order, press **Open in CRM** to see the deal. If an order without a quotation is cancelled, its deal is marked lost.
+
+**Sensible limits.**
+
+- The same person asking again adds a note to their open lead instead of making a second one.
+- If a visitor uses the email address of an existing customer, sales is told to check that it is them. The request is not put on that customer's record.
+- One internet connection can send 20 requests an hour.
+
+**What it does not do yet.** Our reply is not emailed. A customer with a login finds the quotation under **Quotations**. For a new company, sales has to send it another way.

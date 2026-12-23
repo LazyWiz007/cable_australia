@@ -53,6 +53,7 @@ def ensure(doctype, name, **values):
 
 def setup_crm():
 	"""Let sales make a quotation straight from a CRM deal, and close the deal when it is ordered."""
+	ensure("CRM Lead Source", "Phone", source_name="Phone")
 	settings = frappe.get_single("ERPNext CRM Settings")
 	if settings.enabled:
 		return
@@ -259,7 +260,7 @@ def setup_portal_menu():
 	changed = [row for row in settings.menu if row.title in unused and row.enabled]
 	for row in changed:
 		row.enabled = 0
-	first = ("/order-cable", "/your-deliveries", "/your-orders")
+	first = ("/order-cable", "/ask-for-a-price", "/your-deliveries", "/your-orders")
 	order = [row for row in settings.menu if row.route in first]
 	if order and [row.route for row in settings.menu[: len(order)]] != [row.route for row in order]:
 		settings.menu = order + [row for row in settings.menu if row.route not in first]

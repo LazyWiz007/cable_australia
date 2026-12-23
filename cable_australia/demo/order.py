@@ -116,7 +116,7 @@ def attach(doctype, name, field, text):
 
 
 def enquiry():
-	if find("CRM Deal", docstatus=0):
+	if find("CRM Deal", docstatus=0, lead=["is", "set"]):
 		return
 	with as_user("sales"):
 		lead = frappe.get_doc(
@@ -218,7 +218,7 @@ def quote_customer():
 				"doctype": "Quotation",
 				"quotation_to": "Customer",
 				"party_name": CUSTOMER,
-				"crm_deal": find("CRM Deal", docstatus=0),
+				"crm_deal": find("CRM Deal", docstatus=0, lead=["is", "set"]),
 				"company": COMPANY,
 				"valid_till": add_days(nowdate(), 14),
 				"items": [
@@ -562,6 +562,9 @@ def reset():
 			removed += 1
 
 	frappe.db.delete("Notification Log", {"from_user": ["in", ["automatic.orders@example.com", *SUPPLIER_LOGINS]]})
+	# What the CRM told sales about website requests and orders that are now gone
+	frappe.db.delete("CRM Notification", {"from_user": "automatic.orders@example.com"})
+	frappe.db.delete("ToDo", {"assigned_by": "automatic.orders@example.com"})
 	frappe.db.delete("Email Queue", {"reference_doctype": "Order Update"})  # never sent: email is off
 	opening = frappe.get_all("Stock Reconciliation Item", {"docstatus": 1}, pluck="batch_no")
 	for drum in frappe.get_all("Batch", {"name": ["not in", opening]}, pluck="name"):

@@ -202,7 +202,7 @@ def start_from_deal(deal):
 		return found
 	note = frappe.get_all(
 		"FCRM Note",
-		{"reference_doctype": "CRM Deal", "reference_docname": deal},
+		{"reference_doctype": ["in", ["CRM Deal", "CRM Lead"]], "reference_docname": ["in", [deal, doc.lead or deal]]},
 		["title", "content"],
 		order_by="creation desc",
 		limit=1,

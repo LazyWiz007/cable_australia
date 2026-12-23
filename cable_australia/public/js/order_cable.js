@@ -18,7 +18,12 @@
 		root.replaceChildren(
 			el("h1", {}, "Order cable"),
 			el("p", { className: "ca-quiet" }, "You have no rate contract running today. Your sales contact can set one up."),
-			el("div", { className: "ca-row" }, el("a", { className: "btn btn-primary", href: "/quotations" }, "See your quotations"))
+			el(
+				"div",
+				{ className: "ca-row" },
+				el("a", { className: "btn btn-primary", href: "/ask-for-a-price" }, "Ask for a price"),
+				el("a", { className: "btn btn-default", href: "/quotations" }, "See your quotations")
+			)
 		);
 	}
 

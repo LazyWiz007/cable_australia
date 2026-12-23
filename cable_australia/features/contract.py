@@ -228,6 +228,7 @@ def _place_order(lines, expected):
 				"order_type": "Sales",
 				"delivery_date": add_days(nowdate(), 2),
 				"ca_rate_contract": contract.name,
+				"ca_came_in_by": "Website",
 				"shipping_address_name": contract.ca_site,
 				"items": items,
 			}
@@ -338,7 +339,7 @@ def needs_a_person(doctype, name, message):
 	frappe.db.commit()
 
 
-def tell(users, doc, message):
+def tell(users, doc, message, link=None):
 	for user in users:
 		frappe.get_doc(
 			{
@@ -349,6 +350,7 @@ def tell(users, doc, message):
 				"document_type": doc.doctype,
 				"document_name": doc.name,
 				"subject": message,
+				"link": link,
 			}
 		).insert(ignore_permissions=True)
 

@@ -348,6 +348,7 @@ role_home_page = {"Supplier": "your-orders", "Customer": "order-cable"}
 
 standard_portal_menu_items = [
 	{"title": "Order cable", "route": "/order-cable", "reference_doctype": "Sales Order", "role": "Customer"},
+	{"title": "Ask for a price", "route": "/ask-for-a-price", "reference_doctype": "Quotation", "role": "Customer"},
 	{"title": "Your deliveries", "route": "/your-deliveries", "reference_doctype": "Sales Order", "role": "Customer"},
 	{"title": "Your orders", "route": "/your-orders", "reference_doctype": "Purchase Order", "role": "Supplier"},
 ]
@@ -373,7 +374,9 @@ doc_events = {
 		"on_submit": [
 			"cable_australia.features.contract.order_confirmed",
 			"cable_australia.features.order_updates.order_confirmed",
+			"cable_australia.features.ways_in.order_confirmed",
 		],
+		"on_cancel": "cable_australia.features.ways_in.order_cancelled",
 	},
 	"Purchase Invoice": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
 	"Purchase Order": {

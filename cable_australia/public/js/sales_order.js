@@ -8,6 +8,9 @@ frappe.ui.form.on("Sales Order", {
 				frm.set_intro(__("Above this customer's order limit. Check it, then press Submit. The system does the rest."), "orange");
 			}
 		}
+		if (frm.doc.ca_crm_deal && frappe.model.can_read("CRM Deal")) {
+			frm.add_custom_button(__("Open in CRM"), () => window.open(`/crm/deals/${encodeURIComponent(frm.doc.ca_crm_deal)}`, "_blank"));
+		}
 		if (frm.doc.docstatus === 1) show_customer_updates(frm);
 		if (frm.doc.docstatus === 1 && !frm.has_perm("write")) {
 			if (frm.doc.per_delivered < 100 && frappe.model.can_create("Delivery Note")) {

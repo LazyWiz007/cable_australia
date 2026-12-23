@@ -1,0 +1,30 @@
+{% extends "templates/web.html" %}
+{% block title %}Ask for a price{% endblock %}
+{% block page_content %}
+<link rel="stylesheet" href="/assets/cable_australia/css/contract.css">
+<main class="ca{% if customer %} known{% endif %}" id="ca-ask">
+	<h1>Ask for a price</h1>
+	<p class="ca-quiet">Tell us the cable you need, or what you are building. If you are not sure which cable is right, we will advise you.</p>
+	<form id="ca-ask-form" novalidate>
+		<label class="ca-field"><span>What do you need?</span>
+			<textarea name="need" rows="5" maxlength="2000" required placeholder="For example: 3,000 m of 1-core 240 mm² copper cable"></textarea></label>
+		<div class="ca-pair">
+			<label class="ca-field"><span>Where should it go? (optional)</span><input name="place" maxlength="140" placeholder="Town or site"></label>
+			<label class="ca-field"><span>When do you need it? (optional)</span><input name="needed_by" type="date" min="{{ today }}"></label>
+		</div>
+		{% if not customer %}
+		<div class="ca-pair">
+			<label class="ca-field"><span>Your name</span><input name="name" maxlength="80" autocomplete="name" required></label>
+			<label class="ca-field"><span>Company</span><input name="company" maxlength="120" autocomplete="organization" required></label>
+			<label class="ca-field"><span>Email</span><input name="email" type="email" maxlength="140" autocomplete="email" required></label>
+			<label class="ca-field"><span>Phone (optional)</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+		</div>
+		{% endif %}
+		<div class="ca-hidden" aria-hidden="true"><input name="fax" tabindex="-1" autocomplete="off"></div>
+		<p class="ca-problem" role="alert"></p>
+		<div class="ca-row"><button class="btn btn-primary" type="submit">Ask for a price</button></div>
+	</form>
+	{% if not customer %}<p class="ca-quiet" style="margin-top:24px">Already a customer? <a href="/login?redirect-to=/order-cable">Sign in to order</a></p>{% endif %}
+</main>
+{% endblock %}
+{% block script %}<script src="/assets/cable_australia/js/contract_shared.js"></script><script src="/assets/cable_australia/js/ask_for_a_price.js"></script>{% endblock %}
