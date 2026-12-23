@@ -18,6 +18,7 @@ Everything in it is fictional: companies, people, prices, bank details and docum
 10. [Common questions](#10-common-questions)
 11. [Words used](#11-words-used)
 12. [The order that runs itself: rate contracts](#12-the-order-that-runs-itself-rate-contracts)
+13. [Advice for a customer's project](#13-advice-for-a-customers-project)
 
 ---
 
@@ -41,6 +42,7 @@ Each person signs in and sees a home screen with only their own work. The demo a
 | **Certificates** | A drum without its test certificate cannot leave the warehouse |
 | **Checks before the truck leaves** | Three checks must be ticked before goods can be sent |
 | **Rate contracts** | A regular customer orders from its own price list on a phone. The system prepares the delivery and the invoice by itself. See [section 12](#12-the-order-that-runs-itself-rate-contracts) |
+| **Cable advice** | A customer describes a project. The system suggests which cables it needs, and a cable expert approves them before anything is quoted. See [section 13](#13-advice-for-a-customers-project) |
 | **Payment matching** | Bank deposits are matched to invoices by invoice number and exact amount |
 
 "AI price" is the feature's name. In the demo it is a formula, and no AI service is called.
@@ -55,6 +57,7 @@ Each person signs in and sees a home screen with only their own work. The demo a
 |---|---|
 | CEO (Neeraj) | `ceo@example.com` |
 | Sales | `sales@example.com` |
+| Cable expert | `expert@example.com` |
 | Purchasing | `purchasing@example.com` |
 | Warehouse, Brisbane | `warehouse.brisbane@example.com` |
 | Warehouse, Melbourne | `warehouse.melbourne@example.com` |
@@ -70,11 +73,19 @@ Downloading this repository gives you the code and this guide, not a running sys
 
 ### Sales
 
-**Does:** logs enquiries, checks stock, sends quotations and revisions, turns an accepted quotation into a sales order, follows whether the customer has paid.
+**Does:** logs enquiries, prepares cable advice for a project, checks stock, sends quotations and revisions, turns an accepted quotation into a sales order, follows whether the customer has paid.
 
-**Home screen:** Enquiries and deals, Drums in stock, Quotations, Sales orders, Invoices and payments, Rate contracts.
+**Home screen:** Enquiries and deals, Cable advice, Drums in stock, Quotations, Sales orders, Invoices and payments, Rate contracts.
 
-**Cannot:** see suppliers, bids, purchase orders or what the cable cost.
+**Cannot:** see suppliers, bids, purchase orders or what the cable cost, or approve cable advice.
+
+### Cable expert
+
+**Does:** checks the cables suggested for a customer's project, corrects them and approves them.
+
+**Home screen:** Cable advice to approve, All cable advice, Drums in stock.
+
+**Cannot:** see suppliers, bids, costs, quotations or invoices.
 
 ### Purchasing
 
@@ -412,6 +423,7 @@ These hold no matter who is signed in from the list above:
 8. No dispatch without all three checks, and a certificate for every drum.
 9. No customer invoice without a delivery and its signed proof.
 10. No supplier bill for goods without a receipt.
+11. No quotation from cable advice until a cable expert approves it.
 
 Key documents also keep a history of who changed what, and when.
 
@@ -428,8 +440,9 @@ The limits below are **proposed defaults** and still need Cable Australia's agre
 | Drums for the example order | In Brisbane: `DRM-2026-0101` 1,000 m, `DRM-2026-0102` 320 m, `DRM-2026-0103` 45 m (offcut, no certificate). All are `CU-4C-16` |
 | Other drums | `DRM-2026-0104` to `0108` in Brisbane, and `0109` to `0113` in Melbourne |
 | Customer in the example order | SunPeak Energy Contractors, with the Ridgeview Solar Farm site |
-| Other customers | Wattlebrook Electrical, Redgum Flat Energy, Coralstone Energy Storage and Ironbark Ridge Data Centres |
-| Work in progress | 4 deals at different stages, 3 new enquiries and 3 quotations, all for the other customers |
+| Other customers | Wattlebrook Electrical, Redgum Flat Energy, Coralstone Energy Storage, Ironbark Ridge Data Centres and Banksia Plains Solar |
+| Project to advise on | Banksia Plains Solar Farm, 5 MW, in a note on the Banksia Plains Solar deal |
+| Work in progress | 5 deals at different stages, 3 new enquiries and 3 quotations, all for the other customers |
 | Suppliers | Supplier A (preferred), Supplier B (planted warning), Supplier C (new) |
 | Freight | Outback Haul at A$3.20 per km, Coastline Freight at A$1,850 per city, Sample Sea Freight |
 | Staff record | "Alex Sample", who shares a bank account with Supplier B |
@@ -449,7 +462,7 @@ The other customers' work is there so the screens look like a business in use. T
 - **Consignment note.** Rate contract orders get a delivery docket, packing list and test certificates in one download. Other orders do not yet.
 - **Real truck tracking.** The truck on the map is simulated. Real tracking needs the driver's phone or the trucking company's data.
 - **Empty drum returns.**
-- **Live copper prices and exchange rates**, a real bank connection, and an AI assistant that answers questions inside the system. Reading any cable list with live AI is built, but switched off in the demo: it uses prepared readings of two sample files.
+- **Live copper prices and exchange rates**, a real bank connection, and an AI assistant that answers questions inside the system. Reading any cable list or advising on any project with live AI is built, but switched off in the demo: it uses prepared answers for two sample files and one sample project.
 
 ## 10. Common questions
 
@@ -543,4 +556,26 @@ The real version is built but has not been tried with a live AI service. It turn
 
 The reading is only a suggestion. The customer checks the lines and presses **Order now**, and the system then checks the contract, price, stock and limit as usual. With a key, the file goes to Anthropic to be read. This system keeps no copy either way. Each customer connection can read 20 files an hour.
 
-Reading files is the only step designed to use AI. The rest is fixed rules. The map background needs an internet connection; without it, the route still shows on a plain background.
+Reading files is the only step here designed to use AI. The rest is fixed rules. The map background needs an internet connection; without it, the route still shows on a plain background.
+
+## 13. Advice for a customer's project
+
+Many customers do not send a list of cables. They say what they are building, and ask what they need. This turns that into a checked list and a quotation.
+
+| # | Who | What to do | What happens |
+|---|---|---|---|
+| 1 | Sales | On Sales Home, open **Enquiries and deals**, then **Deals**, then Banksia Plains Solar. The **Notes** tab holds what the customer said. Press **Suggest cables** | A cable advice opens in a new tab with the customer's words already in it |
+| 2 | Sales | Press **Suggest cables** | Five cables, each with the reason, the metres, the stock in Brisbane or Melbourne, and any question for the customer |
+| 3 | Sales | Fill in the two missing lengths, for example 400 and 300. Press **Send to expert** | It is refused while any length is missing |
+| 4 | Cable expert | Open **Cable advice to approve**. Check each line, change what is wrong, press **Approve**, then **Yes** | The advice locks, with the expert's name and the time |
+| 5 | Sales | Open the advice again and press **Make quotation**, then **Save** | A draft quotation with the approved cables at the normal selling prices |
+
+With 400 m and 300 m, the quotation comes to $127,350.00 before GST. Those two lengths are only examples.
+
+**A person always decides.** The wrong cable is a safety risk, so the system only suggests. Sales cannot approve, and there is no quotation from the advice before the expert does. The expert still has to confirm the current rating, voltage drop, fault level and how each cable is laid. The system does not calculate these.
+
+**In this demo the advice was prepared in advance** for this one project, and no AI is called, so it is free. The screen says so. For any other project, open **Change the lines** and add the cables by hand. The expert's approval works the same way.
+
+The real version is built but has not been tried with a live AI service. It turns on when an administrator adds an AI key. The project description and the names of our cables then go to Claude, Anthropic's AI. The customer's name, prices, costs and stock are not added, but anything written in the description is sent.
+
+To write your own: put what the customer wants in a note on the deal and press **Suggest cables**, or open **Cable advice** on Sales Home and add one.

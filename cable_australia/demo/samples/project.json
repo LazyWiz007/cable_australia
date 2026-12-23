@@ -1,0 +1,42 @@
+{
+	"title": "Banksia Plains Solar Farm, 5 MW",
+	"need": "We are building a 5 MW solar farm near Emerald, with a small battery on site. The panel strings run at 1,500 V DC, and we expect about 8,000 m of string cable. The inverters send 800 V AC to the transformer, and we connect to the grid at 22 kV, 600 m away. The control building needs a fire-rated supply, about 150 m. What cable do we need, and can you quote it?",
+	"lines": [
+		{
+			"used_for": "Solar panels to the inverters",
+			"item_code": "DC-SOLAR-2C-6",
+			"metres": 8000,
+			"why": "Rated 1.5 kV DC, which matches strings at 1,500 V. The metres are the customer's own figure.",
+			"question": ""
+		},
+		{
+			"used_for": "Inverters to the transformer",
+			"item_code": "AL-4C-240-XLPE",
+			"metres": null,
+			"why": "Rated 0.6/1 kV, so it suits 800 V AC. Aluminium costs less on large runs.",
+			"question": "How far is it from the inverters to the transformer, and how many runs are there?"
+		},
+		{
+			"used_for": "Transformer to the grid",
+			"item_code": "MV-AL-1C-300",
+			"metres": 1800,
+			"why": "Rated 12.7/22 kV for the 22 kV connection. It is single core, so three are needed: 3 x 600 m.",
+			"question": ""
+		},
+		{
+			"used_for": "Battery to its inverter",
+			"item_code": "BESS-CU-1C-185",
+			"metres": null,
+			"why": "Rated 1.5 kV DC and made for battery storage.",
+			"question": "How far is the battery from its inverter, and what is its highest current?"
+		},
+		{
+			"used_for": "Control building supply",
+			"item_code": "FR-CU-4C-25",
+			"metres": 150,
+			"why": "Fire-rated, so it is made to keep the supply on during a fire. The metres are the customer's own figure.",
+			"question": ""
+		}
+	],
+	"checks": "Confirm the current rating and voltage drop for each run, how the cables are laid, and the fault level at the 22 kV connection."
+}

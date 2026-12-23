@@ -1,4 +1,4 @@
-"""Keep supplier names away from sales staff in contacts, addresses and logins."""
+"""Keep supplier names away from sales staff and the cable expert in contacts, addresses and logins."""
 
 import frappe
 
@@ -12,11 +12,14 @@ SUPPLIER_ROLES = {
 	"System Manager",
 }
 
+# These people advise or sell. They never see who supplies the cable or what it costs.
+SALES_ROLES = {"Sales User", "Cable Expert"}
+
 
 def hides_suppliers(user=None):
 	user = user or frappe.session.user
 	roles = set(frappe.get_roles(user))
-	return user != "Administrator" and "Sales User" in roles and not roles & SUPPLIER_ROLES
+	return bool(user != "Administrator" and roles & SALES_ROLES and not roles & SUPPLIER_ROLES)
 
 
 def contact_query(user=None, doctype=None):

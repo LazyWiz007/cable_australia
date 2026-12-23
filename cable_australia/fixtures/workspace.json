@@ -108,7 +108,7 @@
  },
  {
   "charts": [],
-  "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eSales Home\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"p1\", \"type\": \"paragraph\", \"data\": {\"text\": \"Start with new enquiries, check drums in stock, then quote.\", \"col\": 12}}, {\"id\": \"s10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Enquiries and deals\", \"col\": 4}}, {\"id\": \"s11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Drums in stock\", \"col\": 4}}, {\"id\": \"s12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quotations\", \"col\": 4}}, {\"id\": \"s13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales orders\", \"col\": 4}}, {\"id\": \"s14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Invoices and payments\", \"col\": 4}}, {\"id\": \"s_rate\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rate contracts\", \"col\": 4}}]",
+  "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eSales Home\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"p1\", \"type\": \"paragraph\", \"data\": {\"text\": \"Start with new enquiries, advise on the cable, check drums in stock, then quote.\", \"col\": 12}}, {\"id\": \"s10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Enquiries and deals\", \"col\": 4}}, {\"id\": \"s_adv\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cable advice\", \"col\": 4}}, {\"id\": \"s11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Drums in stock\", \"col\": 4}}, {\"id\": \"s12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quotations\", \"col\": 4}}, {\"id\": \"s13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales orders\", \"col\": 4}}, {\"id\": \"s14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Invoices and payments\", \"col\": 4}}, {\"id\": \"s_rate\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rate contracts\", \"col\": 4}}]",
   "custom_blocks": [],
   "docstatus": 0,
   "doctype": "Workspace",
@@ -122,7 +122,7 @@
   "link_to": null,
   "link_type": "DocType",
   "links": [],
-  "modified": "2026-12-23 15:15:05.590301",
+  "modified": "2026-12-23 16:53:09.546789",
   "module": "Cable Australia",
   "module_onboarding": null,
   "name": "Sales Home",
@@ -219,6 +219,20 @@
     "report_ref_doctype": null,
     "restrict_to_domain": null,
     "stats_filter": "[[\"Blanket Order\", \"blanket_order_type\", \"=\", \"Selling\"]]",
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Grey",
+    "doc_view": "List",
+    "format": "{}",
+    "icon": null,
+    "kanban_board": null,
+    "label": "Cable advice",
+    "link_to": "Cable Advice",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": "[[\"Cable Advice\", \"docstatus\", \"<\", 2]]",
     "type": "DocType",
     "url": null
    }
@@ -574,6 +588,85 @@
   ],
   "standard": 0,
   "title": "Accounts Home",
+  "type": "Workspace"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"h0\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eExpert Home\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"p0\", \"type\": \"paragraph\", \"data\": {\"text\": \"Check the cables suggested for each project before they are quoted.\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cable advice to approve\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"All cable advice\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Drums in stock\", \"col\": 4}}]",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "external_link": null,
+  "for_user": null,
+  "hide_custom": 0,
+  "icon": "handshake",
+  "indicator_color": "green",
+  "is_hidden": 0,
+  "label": "Expert Home",
+  "link_to": null,
+  "link_type": "DocType",
+  "links": [],
+  "modified": "2026-12-23 17:00:00.983842",
+  "module": "Cable Australia",
+  "module_onboarding": null,
+  "name": "Expert Home",
+  "number_cards": [],
+  "parent_page": null,
+  "public": 1,
+  "quick_lists": [],
+  "restrict_to_domain": null,
+  "roles": [
+   {
+    "role": "Cable Expert"
+   }
+  ],
+  "sequence_id": 2.5,
+  "shortcuts": [
+   {
+    "color": "Orange",
+    "doc_view": "List",
+    "format": "{}",
+    "icon": null,
+    "kanban_board": null,
+    "label": "Cable advice to approve",
+    "link_to": "Cable Advice",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": "[[\"Cable Advice\", \"status\", \"=\", \"Waiting for expert\"]]",
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Grey",
+    "doc_view": "List",
+    "format": "{}",
+    "icon": null,
+    "kanban_board": null,
+    "label": "All cable advice",
+    "link_to": "Cable Advice",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": "[[\"Cable Advice\", \"docstatus\", \"<\", 2]]",
+    "type": "DocType",
+    "url": null
+   },
+   {
+    "color": "Grey",
+    "doc_view": "List",
+    "format": "{}",
+    "icon": null,
+    "kanban_board": null,
+    "label": "Drums in stock",
+    "link_to": "Batch",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": "[[\"Batch\", \"batch_qty\", \">\", 0]]",
+    "type": "DocType",
+    "url": null
+   }
+  ],
+  "standard": 0,
+  "title": "Expert Home",
   "type": "Workspace"
  }
 ]

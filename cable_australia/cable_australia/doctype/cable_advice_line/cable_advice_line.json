@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 17:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "used_for",
+  "item_code",
+  "metres",
+  "stock_status",
+  "cb",
+  "item_name",
+  "warehouse",
+  "sb",
+  "why",
+  "question"
+ ],
+ "fields": [
+  {
+   "fieldname": "used_for",
+   "fieldtype": "Data",
+   "label": "Used for",
+   "in_list_view": 1,
+   "columns": 3,
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Cable",
+   "options": "Item",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "metres",
+   "fieldtype": "Int",
+   "label": "Metres",
+   "in_list_view": 1,
+   "columns": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "stock_status",
+   "fieldtype": "Data",
+   "label": "Stock",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Cable name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "why",
+   "fieldtype": "Small Text",
+   "label": "Why this cable"
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Small Text",
+   "label": "Ask the customer"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 17:00:00",
+ "modified_by": "Administrator",
+ "module": "Cable Australia",
+ "name": "Cable Advice Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

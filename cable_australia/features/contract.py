@@ -112,7 +112,7 @@ def get_shop():
 	contract = active_contract(frappe.session.user)
 	if not contract:
 		return None
-	from cable_australia.features.order_reader import uses_ai
+	from cable_australia.features.ai import uses_ai
 
 	settings = frappe.get_cached_doc("Cable Price Settings")
 	lines = []

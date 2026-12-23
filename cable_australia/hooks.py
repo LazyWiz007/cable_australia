@@ -304,7 +304,9 @@ CUSTOM_PERMISSIONS = [
 	"Batch",
 	"Bin",
 	"Blanket Order",
+	"CRM Deal",
 	"Contact",
+	"Customer",
 	"Data Import Log",
 	"Delivery Note",
 	"Item",
@@ -330,6 +332,7 @@ fixtures = [
 	{"dt": "Workflow", "filters": [["name", "=", "Purchase Order Approval"]]},
 	{"dt": "Notification", "filters": [["module", "=", "Cable Australia"]]},
 	{"dt": "Workspace", "filters": [["module", "=", "Cable Australia"]]},
+	{"dt": "CRM Form Script", "filters": [["name", "=", "Suggest cables for CRM Deal"]]},
 ]
 
 # Sales staff never receive the purchase cost, not even in the background.
@@ -355,7 +358,10 @@ doc_events = {
 		"validate": "cable_australia.features.ai_price.compare_bid",
 		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
 	},
-	"Quotation": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
+	"Quotation": {
+		"validate": "cable_australia.features.cable_advice.check_quotation",
+		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
+	},
 	"Blanket Order": {"validate": "cable_australia.features.contract.fill_contract"},
 	"Sales Order": {
 		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
@@ -406,7 +412,9 @@ doc_events = {
 	},
 }
 
+doctype_list_js = {"Cable Advice": "public/js/cable_advice_list.js"}
 doctype_js = {
+	"Cable Advice": ["public/js/main_action.js", "public/js/cable_advice.js"],
 	"Supplier Quotation": "public/js/supplier_quotation.js",
 	"Purchase Order": ["public/js/main_action.js", "public/js/purchase_order.js"],
 	"Sales Order": ["public/js/main_action.js", "public/js/sales_order.js"],

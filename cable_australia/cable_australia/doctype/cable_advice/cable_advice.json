@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 17:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "project_section",
+  "customer",
+  "project_name",
+  "cb1",
+  "status",
+  "crm_deal",
+  "need_section",
+  "project_need",
+  "advice_section",
+  "advice_view",
+  "expert_checks",
+  "lines_section",
+  "lines",
+  "record_section",
+  "suggested_by",
+  "cb2",
+  "checked_by",
+  "checked_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_section",
+   "fieldtype": "Section Break",
+   "label": "The project"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "label": "Project",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nWaiting for expert\nApproved\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "crm_deal",
+   "fieldtype": "Link",
+   "label": "CRM deal",
+   "options": "CRM Deal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "need_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "project_need",
+   "fieldtype": "Small Text",
+   "label": "What the customer wants to build",
+   "reqd": 1,
+   "description": "Use the customer's own words: size, voltages, distances and anything special."
+  },
+  {
+   "fieldname": "advice_section",
+   "fieldtype": "Section Break",
+   "label": "Suggested cables"
+  },
+  {
+   "fieldname": "advice_view",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "expert_checks",
+   "fieldtype": "Small Text",
+   "label": "For the expert to check"
+  },
+  {
+   "fieldname": "lines_section",
+   "fieldtype": "Section Break",
+   "label": "Change the lines",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Cables",
+   "options": "Cable Advice Line"
+  },
+  {
+   "fieldname": "record_section",
+   "fieldtype": "Section Break",
+   "label": "Record"
+  },
+  {
+   "fieldname": "suggested_by",
+   "fieldtype": "Data",
+   "label": "Suggested by",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checked_by",
+   "fieldtype": "Link",
+   "label": "Approved by",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "checked_on",
+   "fieldtype": "Datetime",
+   "label": "Approved on",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Cable Advice",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 19:00:00",
+ "modified_by": "Administrator",
+ "module": "Cable Australia",
+ "name": "Cable Advice",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Cable Expert",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "title": "Draft",
+   "color": "Gray"
+  },
+  {
+   "title": "Waiting for expert",
+   "color": "Orange"
+  },
+  {
+   "title": "Approved",
+   "color": "Green"
+  },
+  {
+   "title": "Cancelled",
+   "color": "Red"
+  }
+ ],
+ "autoname": "ADV-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "title_field": "project_name",
+ "show_title_field_in_link": 0,
+ "search_fields": "project_name,customer"
+}

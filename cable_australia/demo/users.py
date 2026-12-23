@@ -17,6 +17,12 @@ STAFF = [
 	},
 	{"email": "sales@example.com", "name": "Sales demo", "roles": ["Sales User"], "home": "Sales Home"},
 	{
+		"email": "expert@example.com",
+		"name": "Cable expert demo",
+		"roles": ["Cable Expert"],
+		"home": "Expert Home",
+	},
+	{
 		"email": "purchasing@example.com",
 		"name": "Purchasing demo",
 		"roles": ["Purchase User", "Item Manager"],

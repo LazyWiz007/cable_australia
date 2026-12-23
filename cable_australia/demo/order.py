@@ -41,9 +41,11 @@ ORDER_RECORDS = [
 	"Purchase Order",
 	"Sales Order",
 	"Quotation",
+	"Cable Advice",
 	"Supplier Quotation",
 	"Request for Quotation",
 	"Bank Statement Import",
+	"FCRM Note",
 	"CRM Deal",
 	"CRM Lead",
 ]
@@ -58,7 +60,7 @@ CUSTOMER_FIELD = {
 }
 
 RESTART_NUMBERS = (
-	"CRM-LEAD", "CRM-DEAL", "PUR-RFQ", "PUR-SQTN", "PUR-ORD", "SAL-QTN", "SAL-ORD", "MAT-PRE", "MAT-DN",
+	"ADV", "CRM-LEAD", "CRM-DEAL", "PUR-RFQ", "PUR-SQTN", "PUR-ORD", "SAL-QTN", "SAL-ORD", "MAT-PRE", "MAT-DN",
 	"MAT-STE", "MAT-QA", "MAT-LCV", "ACC-PINV", "ACC-PAY", "ACC-JV", "ACC-BTN",
 )  # fmt: skip
 

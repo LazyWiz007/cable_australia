@@ -17,6 +17,7 @@ CUSTOMERS = [
 	("Redgum Flat Energy", "Tom", "Avery", "tom.avery@example.com", "Mildura", "Victoria", "3500"),
 	("Coralstone Energy Storage", "Mei", "Harding", "mei.harding@example.com", "Gladstone", "Queensland", "4680"),
 	("Ironbark Ridge Data Centres", "Daniel", "Okoro", "daniel.okoro@example.com", "Melbourne", "Victoria", "3000"),
+	("Banksia Plains Solar", "Olivia", "Marsh", "olivia.marsh@example.com", "Emerald", "Queensland", "4720"),
 ]
 
 # customer, source, status, days ago, expected value, their yearly revenue, next step
@@ -25,6 +26,7 @@ ENQUIRIES = [
 	("Redgum Flat Energy", "Website", "Negotiation", 16, 123000, 38000000, "Agree delivery in two lots"),
 	("Coralstone Energy Storage", "Existing Customer", "Ready to Close", 23, 72000, 21500000, "Waiting for their order number"),
 	("Ironbark Ridge Data Centres", "Reference", "Qualification", 2, 58000, 54000000, "Confirm the fire rating needed"),
+	("Banksia Plains Solar", "Email", "Qualification", 0, 127000, 9200000, "Advise which cables they need"),
 ]
 
 # People who asked but are not deals yet: first name, last name, organisation, source, status, days ago
@@ -131,7 +133,25 @@ def add_enquiry(customer, source, status, days_ago, value, revenue, next_step):
 		}
 	)
 	deal.save()
+	if customer == "Banksia Plains Solar":
+		add_project_note(deal.name)
 	age("CRM Deal", deal.name, days_ago)
+
+
+def add_project_note(deal):
+	"""What the customer asked for, in their own words. Cable advice starts from this."""
+	from cable_australia.features.cable_advice import sample
+
+	project = sample()
+	frappe.get_doc(
+		{
+			"doctype": "FCRM Note",
+			"title": project["title"],
+			"content": f"<p>{project['need']}</p>",
+			"reference_doctype": "CRM Deal",
+			"reference_docname": deal,
+		}
+	).insert()
 
 
 def add_lead(first, last, organization, source, status, days_ago, email=None):

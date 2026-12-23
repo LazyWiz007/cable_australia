@@ -1,8 +1,8 @@
 """Reads a customer's cable list (PDF or photo) with AI and suggests the order lines.
 
 Without an AI key, as in the demo, only the two sample files work. Their readings were prepared in advance, the page
-says so, and nothing is sent anywhere. With a key, this is the only real AI call in the app. Either way it only suggests: the customer checks the lines and presses Order now,
-and contract.place_order then checks contract, price, stock and limit as if the lines had been typed.
+says so, and nothing is sent anywhere. With a key, ai.py sends the file to Claude. Either way it only suggests: the customer
+checks the lines and presses Order now, and contract.place_order then checks contract, price, stock and limit as if the lines had been typed.
 """
 
 import base64
@@ -14,9 +14,9 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from cable_australia.features.ai import ask, or_nothing, record, uses_ai
 from cable_australia.features.contract import active_contract
 
-MODEL = "claude-opus-5-6"
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PAGES = 20
 MAX_PIXELS = 60_000_000
@@ -39,10 +39,6 @@ Return one entry for every cable the file asks for, in the order it appears. Lea
 If the file is not a cable list, return no lines."""
 
 
-def uses_ai():
-	return bool(frappe.conf.get("anthropic_api_key"))
-
-
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=20, seconds=60 * 60)
 def read_cable_list():
@@ -56,7 +52,7 @@ def read_cable_list():
 		frappe.throw(_("Choose a PDF or a photo."))
 	content = upload.stream.read(MAX_BYTES + 1)
 	block = file_block(content)
-	return tidy(ask(block, contract) if uses_ai() else prepared_reading(content), contract)
+	return tidy(read_with_ai(block, contract) if uses_ai() else prepared_reading(content), contract)
 
 
 def prepared_reading(content):
@@ -127,65 +123,25 @@ def shrink_photo(content):
 
 
 def answer_shape(codes):
-	def or_nothing(kind):
-		return {"anyOf": [kind, {"type": "null"}]}
-
-	line = {
-		"in_file": {"type": "string"},
-		"item_code": or_nothing({"type": "string", "enum": codes}),
-		"metres": or_nothing({"type": "integer"}),
-		"sure": {"type": "boolean"},
-		"note": {"type": "string"},
-	}
-	entry = {"type": "object", "properties": line, "required": list(line), "additionalProperties": False}
-	return {
-		"type": "object",
-		"properties": {"lines": {"type": "array", "items": entry}},
-		"required": ["lines"],
-		"additionalProperties": False,
-	}
+	line = record(
+		in_file={"type": "string"},
+		item_code=or_nothing({"type": "string", "enum": codes}),
+		metres=or_nothing({"type": "integer"}),
+		sure={"type": "boolean"},
+		note={"type": "string"},
+	)
+	return record(lines={"type": "array", "items": line})
 
 
-def ask(block, contract):
-	import anthropic
-
+def read_with_ai(block, contract):
 	cables = "\n".join(f"{row.item_code}: {row.item_name}" for row in contract.items)
-	try:
-		client = anthropic.Anthropic(api_key=frappe.conf.anthropic_api_key, timeout=90, max_retries=1)
-		reply = client.beta.messages.create(
-			model=MODEL,
-			max_tokens=16000,
-			system=TASK,
-			messages=[{"role": "user", "content": [block, {"type": "text", "text": f"Cables on this contract:\n{cables}"}]}],
-			output_config={
-				"effort": "medium",
-				"format": {"type": "json_schema", "schema": answer_shape([row.item_code for row in contract.items])},
-			},
-			betas=["server-side-fallback-2026-07-01"],
-			fallbacks="default",
-		)
-	except anthropic.AuthenticationError:
-		give_up("The AI key was refused. Save a working key.")
-	except anthropic.RateLimitError:
-		give_up("The AI service says too many requests, or the spending limit is reached.")
-	except anthropic.APIStatusError as error:
-		give_up(f"The AI service answered {error.status_code}: {error.message}")
-	except anthropic.APIConnectionError as error:
-		give_up(f"The AI service could not be reached: {type(error).__name__}")
-
-	if reply.stop_reason != "end_turn":
-		give_up(f"The AI stopped early: {reply.stop_reason}")
-	try:
-		return json.loads(next(part.text for part in reversed(reply.content) if part.type == "text"))["lines"]
-	except (StopIteration, ValueError, KeyError):
-		give_up("The AI answer could not be read.")
-
-
-def give_up(reason):
-	"""Staff see the reason in the Error Log. The customer can always type the order."""
-	frappe.log_error(title="Cable list not read", message=reason)
-	frappe.db.commit()  # the message below would undo the log
-	frappe.throw(_("We could not read that file just now. Please try again, or enter the metres yourself."))
+	return ask(
+		TASK,
+		[block, {"type": "text", "text": f"Cables on this contract:\n{cables}"}],
+		answer_shape([row.item_code for row in contract.items]),
+		failed="Cable list not read",
+		sorry=_("We could not read that file just now. Please try again, or enter the metres yourself."),
+	)["lines"]
 
 
 # The answer

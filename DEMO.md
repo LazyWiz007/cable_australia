@@ -31,6 +31,18 @@ Say that the truck is simulated, that the file reading is a prepared example of 
 
 This order and the one below use different drums, so you can show both without a reset.
 
+## Then this: a project, not a cable list (about 2 minutes)
+
+| # | Sign in as | Click | Point out |
+|---|---|---|---|
+| 1 | Sales | **Enquiries and deals**, **Deals**, Banksia Plains Solar, **Notes** | The customer describes a solar farm. No cable is named |
+| 2 | Sales | **Suggest cables**, then **Suggest cables** again on the page that opens | Five cables, why each one fits, live stock in both warehouses, and what to ask the customer |
+| 3 | Sales | Type 400 and 300 in the two orange boxes, **Send to expert** | Nothing goes on with a length missing |
+| 4 | Cable expert | **Cable advice to approve**, open it, **Approve**, **Yes** | A person decides. Sales cannot do this |
+| 5 | Sales | Reload the advice, **Make quotation**, **Save** | $127,350.00 before GST, with nothing typed twice |
+
+Say that this advice was prepared in advance for this one project, and that with live AI it would work for any. It does not calculate current rating or voltage drop: the expert does.
+
 ## The order
 
 | # | Sign in as | Click | Point out |

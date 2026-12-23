@@ -1,0 +1,13 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "CRM Form Script",
+  "dt": "CRM Deal",
+  "enabled": 1,
+  "is_standard": 0,
+  "modified": "2026-12-23 16:53:09.602270",
+  "name": "Suggest cables for CRM Deal",
+  "script": "class CRMDeal {\n\tonLoad() {\n\t\tif (this.doc.__newDocument) return\n\t\tthis.actions.push({\n\t\t\tlabel: __(\"Suggest cables\"),\n\t\t\tonClick: () => {\n\t\t\t\tcall(\"cable_australia.features.cable_advice.start_from_deal\", { deal: this.doc.name })\n\t\t\t\t\t.then((name) => window.open(`/app/cable-advice/${encodeURIComponent(name)}`, \"_blank\"))\n\t\t\t\t\t.catch((e) => toast.error(e.messages?.[0] || __(\"Could not open the cable advice.\")))\n\t\t\t}\n\t\t})\n\t}\n}\n",
+  "view": "Form"
+ }
+]
