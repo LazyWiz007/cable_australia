@@ -26,7 +26,7 @@ def suggest_drums(delivery: str):
 		):
 			rows.append(clean(line.as_dict(no_default_fields=True)))
 			continue
-		drums = [drum for drum in ready_drums(line.item_code, line.warehouse) if drum.drum not in taken]
+		drums = [drum for drum in ready_drums(line.item_code, line.warehouse, doc.name) if drum.drum not in taken]
 		for drum, metres in choose(drums, flt(line.qty), line):
 			row = clean(line.as_dict(no_default_fields=True))
 			row.update(qty=metres, stock_qty=metres, use_serial_batch_fields=1, batch_no=drum.drum)
@@ -65,8 +65,29 @@ def left_after(drum, metres):
 	return max(flt(drum.metres - metres - metres * TRIM, 3), 0)
 
 
-def ready_drums(item_code, warehouse):
-	"""Drums in this warehouse with metres left, a certificate, and not on hold."""
+def ready_drums(item_code, warehouse, delivery=None):
+	"""Certified drums in this warehouse, less the metres other draft deliveries already hold.
+
+	Pass the delivery being filled to leave those out. Without it, this is all the certified stock.
+	"""
+	drums = certified_drums(item_code, warehouse)
+	if not delivery:
+		return drums
+	held = dict(
+		frappe.db.sql(
+			"""select batch_no, sum(qty) from `tabDelivery Note Item`
+			where docstatus = 0 and item_code = %s and warehouse = %s and parent != %s and ifnull(batch_no, '') != ''
+			group by batch_no""",
+			(item_code, warehouse, delivery),
+		)
+	)
+	for drum in drums:
+		if held.get(drum.drum):
+			drum.metres = left_after(drum, flt(held[drum.drum]))
+	return [drum for drum in drums if drum.metres > 0]
+
+
+def certified_drums(item_code, warehouse):
 	return frappe.db.sql(
 		"""select entry.batch_no drum, round(sum(entry.qty), 3) metres
 		from `tabSerial and Batch Entry` entry

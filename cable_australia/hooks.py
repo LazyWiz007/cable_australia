@@ -303,6 +303,7 @@ CUSTOM_PERMISSIONS = [
 	"Bank Statement Import",
 	"Batch",
 	"Bin",
+	"Blanket Order",
 	"Contact",
 	"Data Import Log",
 	"Delivery Note",
@@ -339,7 +340,9 @@ override_whitelisted_methods = {
 }
 
 # First page after an outside user signs in.
-role_home_page = {"Supplier": "rfq", "Customer": "quotations"}
+role_home_page = {"Supplier": "rfq", "Customer": "order-cable"}
+
+standard_portal_menu_items = [{"title": "Order cable", "route": "/order-cable", "reference_doctype": "Sales Order", "role": "Customer"}]
 
 # The four key features
 doc_events = {
@@ -353,7 +356,11 @@ doc_events = {
 		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
 	},
 	"Quotation": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
-	"Sales Order": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
+	"Blanket Order": {"validate": "cable_australia.features.contract.fill_contract"},
+	"Sales Order": {
+		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
+		"on_submit": "cable_australia.features.contract.order_confirmed",
+	},
 	"Purchase Invoice": {"on_update": "cable_australia.features.forms.keep_tax_rows_current"},
 	"Purchase Order": {
 		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
@@ -379,7 +386,11 @@ doc_events = {
 	},
 	"Delivery Note": {
 		"on_update": "cable_australia.features.forms.keep_tax_rows_current",
-		"before_submit": "cable_australia.features.dispatch.check_delivery",
+		"before_submit": [
+			"cable_australia.features.dispatch.check_delivery",
+			"cable_australia.features.contract.leave_warehouse",
+		],
+		"on_update_after_submit": "cable_australia.features.contract.signed_for",
 		"on_submit": "cable_australia.features.drums.after_dispatch",
 		"before_cancel": "cable_australia.features.drums.before_dispatch_cancel",
 		"on_cancel": "cable_australia.features.drums.update_status",

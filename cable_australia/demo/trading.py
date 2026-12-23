@@ -259,5 +259,11 @@ def setup_portal_menu():
 	changed = [row for row in settings.menu if row.title in unused and row.enabled]
 	for row in changed:
 		row.enabled = 0
+	order = [row for row in settings.menu if row.route == "/order-cable"]
+	if order and settings.menu[0] is not order[0]:
+		settings.menu = order + [row for row in settings.menu if row is not order[0]]
+		for number, row in enumerate(settings.menu, 1):
+			row.idx = number
+		changed = True
 	if changed:
 		settings.save()

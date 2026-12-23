@@ -18,7 +18,7 @@ When you answer:
 
 - Many readers are not technical. Use plain words, name the role that does the step, and give the exact button names from `GUIDE.md`.
 - `CLAUDE.md` is the **plan**, and includes features that are not built. Never describe something as working because `CLAUDE.md` mentions it. Check section 9 of `GUIDE.md`.
-- Bids are locked, **not sealed**. The "AI price" is a formula, not a call to an AI model.
+- Bids are locked, **not sealed**. The "AI price" is a formula, not a call to an AI model. Rate contract orders are automatic rules, not AI, and the truck on the map is simulated.
 - Prices, rates and limits are samples or proposals, not real or agreed figures.
 - Having this repository does not mean the system is running. Do not claim to see live orders or stock.
 - If the guide and the code disagree, trust the code and say so.
@@ -33,6 +33,9 @@ When you answer:
 | `features/receiving.py` | Receive drums, inspect, reject |
 | `features/picking.py`, `features/drums.py` | Smallest drum that fits, trim, offcut and drum status |
 | `features/dispatch.py` | Certificates, the three checks, proof of delivery |
+| `features/contract.py` | Rate contracts: copper-linked price, customer orders, automatic steps, tracking, signing |
+| `features/documents.py` | Delivery papers and signed proof as PDFs |
+| `www/`, `public/js/order_cable.js`, `public/js/track_order.js` | The customer's Order cable and Track order pages |
 | `features/bank.py` | Match payments to invoices |
 | `features/crm.py` | Link a deal to an existing customer |
 | `permissions.py`, `overrides.py` | Hide suppliers and cost from sales |
@@ -40,6 +43,7 @@ When you answer:
 | `fixtures/` | Fields, approval workflow, permissions, home screens, reminders |
 | `demo/setup.py`, `demo/users.py`, `demo/trading.py` | Sample data and logins |
 | `demo/background.py` | Other customers, enquiries, quotations and invoices |
+| `demo/contract.py` | SunPeak's sample contract, and an order against it played by script |
 | `demo/order.py` | Plays the sample order, and resets it |
 | `hooks.py` | Connects all of the above to ERPNext |
 

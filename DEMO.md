@@ -13,6 +13,22 @@ Short of time? Play the first steps by script and carry on by hand. This one sto
 
 `~/cable-australia/bench.sh bench --site development.localhost execute cable_australia.demo.order.run --kwargs '{"upto": 11}'`
 
+## Open with this: the order that runs itself (about 3 minutes)
+
+Put the customer on a phone or a narrow window, the warehouse in a second window and Neeraj in a third.
+
+| # | Sign in as | Click | Point out |
+|---|---|---|---|
+| 1 | Customer | **Order cable**. DC solar 2,000 m, fire-rated 200 m, **Order now** | Its own cables at its own prices, which follow copper. $11,814.00 before GST |
+| 2 | Customer | Watch **Track order** | In a few seconds the drums are chosen and the papers are made. Nobody typed anything |
+| 3 | Warehouse, Brisbane | **Deliveries**, open the draft. Tick the site and the driver, Save, Submit | People do only what needs eyes: is the site safe, is the driver ready |
+| 4 | Neeraj | **Sales orders**, open it, **Track order** | The truck moves, and the blue bar counts what the system did |
+| 5 | Customer | After 90 seconds, **Sign for delivery** | The invoice appears by itself |
+
+Say that the truck is simulated and that this is automation, not AI. An order above $50,000 waits for sales, which is worth showing: battery storage cable, 1,500 m.
+
+This order and the one below use different drums, so you can show both without a reset.
+
 ## The order
 
 | # | Sign in as | Click | Point out |
@@ -56,6 +72,7 @@ These are not in the demo yet:
 - Bids lock when sent, but are not sealed: purchasing and Neeraj can open them as they arrive.
 - Suppliers and logistics partners do not record their own replies, arrival dates or proof. Our staff enter them.
 - A changed arrival date does not alert anyone yet.
-- The packing list and consignment note are not produced.
+- Rate contract orders get a delivery docket and packing list. The consignment note, and papers for other orders, are not produced.
+- The truck on the map is simulated.
 - Reminder emails are written but not sent. Email is switched off.
 - All prices, companies and rates are made up.

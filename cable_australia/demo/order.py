@@ -89,6 +89,8 @@ def find(doctype, **filters):
 	filters.setdefault("docstatus", ["<", 2])
 	if doctype in CUSTOMER_FIELD:
 		filters.setdefault(CUSTOMER_FIELD[doctype], CUSTOMER)
+	if doctype in ("Sales Order", "Delivery Note", "Sales Invoice"):
+		filters.setdefault("ca_rate_contract", ["is", "not set"])  # orders SunPeak placed itself
 	return frappe.db.get_value(doctype, filters, "name", order_by="creation desc")
 
 
@@ -545,6 +547,7 @@ def reset():
 			frappe.delete_doc(doctype, name, force=1, ignore_permissions=True)
 			removed += 1
 
+	frappe.db.delete("Notification Log", {"from_user": "automatic.orders@example.com"})
 	opening = frappe.get_all("Stock Reconciliation Item", {"docstatus": 1}, pluck="batch_no")
 	for drum in frappe.get_all("Batch", {"name": ["not in", opening]}, pluck="name"):
 		frappe.delete_doc("Batch", drum, force=1)

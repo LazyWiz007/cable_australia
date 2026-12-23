@@ -1,0 +1,12 @@
+{% include "cable_australia/templates/papers/style.html" %}
+<h1>{{ _("Proof of delivery") }} {{ note.name }}</h1>
+<table class="k">
+<tr><td>{{ _("Customer") }}</td><td>{{ note.customer_name | e }}</td></tr>
+<tr><td>{{ _("Arrived") }}</td><td>{{ when(note.ca_arrived_at) }}</td></tr>
+<tr><td>{{ _("Signed") }}</td><td>{{ when(note.ca_signed_at) }}</td></tr>
+<tr><td>{{ _("Received by") }}</td><td>{{ note.ca_received_by | e }}</td></tr>
+<tr><td>{{ _("Signature") }}</td><td><img src="data:image/png;base64,{{ signature }}" style="height:110px"></td></tr>
+</table>
+<h2>{{ _("Drums received") }}</h2>
+<table>{% for row in note.items %}<tr><td>{{ row.batch_no }}</td><td>{{ row.item_name | e }}</td><td class="n">{{ "{:,.0f}".format(row.qty) }} m</td></tr>{% endfor %}</table>
+<p class="foot">{{ _("Demo document with fictional data.") }}</p>

@@ -17,6 +17,7 @@ Everything in it is fictional: companies, people, prices, bank details and docum
 9. [What is not in the demo yet](#9-what-is-not-in-the-demo-yet)
 10. [Common questions](#10-common-questions)
 11. [Words used](#11-words-used)
+12. [The order that runs itself: rate contracts](#12-the-order-that-runs-itself-rate-contracts)
 
 ---
 
@@ -39,6 +40,7 @@ Each person signs in and sees a home screen with only their own work. The demo a
 | **Drum tracking** | Every drum has its own number, metres left and status. The system suggests which drum to cut |
 | **Certificates** | A drum without its test certificate cannot leave the warehouse |
 | **Checks before the truck leaves** | Three checks must be ticked before goods can be sent |
+| **Rate contracts** | A regular customer orders from its own price list on a phone. The system prepares the delivery and the invoice by itself. See [section 12](#12-the-order-that-runs-itself-rate-contracts) |
 | **Payment matching** | Bank deposits are matched to invoices by invoice number and exact amount |
 
 "AI price" is the feature's name. In the demo it is a formula, and no AI service is called.
@@ -70,7 +72,7 @@ Downloading this repository gives you the code and this guide, not a running sys
 
 **Does:** logs enquiries, checks stock, sends quotations and revisions, turns an accepted quotation into a sales order, follows whether the customer has paid.
 
-**Home screen:** Enquiries and deals, Drums in stock, Quotations, Sales orders, Invoices and payments.
+**Home screen:** Enquiries and deals, Drums in stock, Quotations, Sales orders, Invoices and payments, Rate contracts.
 
 **Cannot:** see suppliers, bids, purchase orders or what the cable cost.
 
@@ -114,7 +116,7 @@ Downloading this repository gives you the code and this guide, not a running sys
 
 ### Customer (outside login)
 
-**Does:** views its own quotations, orders, shipments and invoices.
+**Does:** views its own quotations, orders, shipments and invoices. With a rate contract, it also orders cable, follows the truck on a map and signs for the delivery.
 
 **Cannot:** see anyone else's records, or anything about suppliers and cost.
 
@@ -444,7 +446,8 @@ The other customers' work is there so the screens look like a business in use. T
 - **A website enquiry form** or a connected inbox.
 - **An automatic handover** from sales to purchasing when stock is short.
 - **Freight bill checks** against the agreed rate, standby time and truck type.
-- **Packing list and consignment note**, and one combined download of all delivery documents.
+- **Consignment note.** Rate contract orders get a delivery docket, packing list and test certificates in one download. Other orders do not yet.
+- **Real truck tracking.** The truck on the map is simulated. Real tracking needs the driver's phone or the trucking company's data.
 - **Empty drum returns.**
 - **Live copper prices and exchange rates**, a real bank connection, and an AI assistant inside the system.
 
@@ -490,3 +493,42 @@ No real business data is connected. An administrator can clear the orders and st
 | Landed cost | The cable's full cost once freight and duty are added |
 | MTC | Manufacturer test certificate |
 | Offcut | A short length left on a drum, under 50 m |
+
+## 12. The order that runs itself: rate contracts
+
+A **rate contract** is an agreed price list for a customer that buys often. The customer orders from it directly, without calling anyone.
+
+**What happens**
+
+| # | Step | Who |
+|---|---|---|
+| 1 | Opens **Order cable**, enters the metres and presses **Order now** | Customer |
+| 2 | Contract price, stock and order limit are checked, and the sales order is made | System |
+| 3 | The smallest drums that fit are chosen and held | System |
+| 4 | Delivery docket, packing list and test certificates are put in one PDF, and the warehouse is notified | System |
+| 5 | Confirms the site and the driver, saves, then presses **Submit** as the truck leaves | Warehouse |
+| 6 | The truck moves on the map, with the time and distance left | Simulated |
+| 7 | Signs on the phone when the truck arrives | Customer |
+| 8 | The signed proof is filed and the invoice is made | System |
+
+The customer sees every step on **Track order**. Staff can open the same page with **Track order** on the sales order. It shows them how many steps the system did.
+
+**The price follows copper.** Each contract remembers the metal price on the day it was agreed:
+
+```
+price today = agreed price + (metal price per kg today - metal price per kg when agreed) x kg of metal per metre
+```
+
+For example, fire-rated cable was agreed at A$28.00 when copper was US$9,800 a tonne. At today's sample price of US$10,000 it is A$28.27. If copper falls, the price falls too. Untick **Price follows the metal price** for a fixed price.
+
+**What still needs a person**
+
+- An order above the contract's limit (A$50,000 before GST in the sample) waits for sales to check and submit it.
+- The warehouse always confirms the site and the driver.
+- If the system cannot finish a step, it tells staff to do it by hand.
+
+**Setting one up.** Sales opens **Rate contracts**, adds one with the customer, dates, site, warehouse, cables, agreed prices and yearly metres, and saves it. The CEO submits it. The customer needs a login.
+
+**In the sample data.** SunPeak has a contract for DC solar, fire-rated, battery storage and 4-core 16 mm² cable. Records the system makes show "Automatic orders" as their author. Nobody can sign in as that account.
+
+None of this uses AI. It is fixed rules. The map background needs an internet connection; without it, the route still shows on a plain background.

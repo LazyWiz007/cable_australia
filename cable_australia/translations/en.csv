@@ -32,3 +32,6 @@ Serial and Batch No,Drum No
 Serial & Batch,Drums
 Recalculate Batch Qty,Recalculate Metres Left
 Use Batch-wise Valuation,Use Drum-wise Valuation
+Blanket Order,Rate Contract
+Blanket Orders,Rate Contracts
+Blanket Order Rate,Agreed Price

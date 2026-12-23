@@ -1,0 +1,12 @@
+{% include "cable_australia/templates/papers/style.html" %}
+<h1>{{ _("Delivery docket") }} {{ note.name }}</h1>
+<table class="k">
+<tr><td>{{ _("Deliver to") }}</td><td>{{ note.customer_name | e }}<br>{{ note.shipping_address or note.address_display or "" }}</td></tr>
+<tr><td>{{ _("Order") }}</td><td>{{ note.items[0].against_sales_order }}</td></tr>
+<tr><td>{{ _("Date") }}</td><td>{{ date }}</td></tr>
+<tr><td>{{ _("Truck") }}</td><td>{{ note.transporter_name or note.transporter or "" }}</td></tr>
+</table>
+<h2>{{ _("Packing list") }}</h2>
+<table><tr><th>{{ _("Drum") }}</th><th>{{ _("Cable") }}</th><th class="n">{{ _("Metres") }}</th></tr>
+{% for row in drums %}<tr><td>{{ row.drum }}</td><td>{{ row.cable | e }}</td><td class="n">{{ "{:,.0f}".format(row.metres) }}</td></tr>{% endfor %}</table>
+<p class="foot">{{ _("Test certificates follow. Demo document with fictional data.") }}</p>

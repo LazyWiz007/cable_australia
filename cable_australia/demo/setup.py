@@ -106,6 +106,8 @@ OPENING_STOCK_DATE = "2026-12-01"
 
 
 def run():
+	from cable_australia.demo import contract
+
 	setup_company()
 	remove_crm_samples()
 	setup_system()
@@ -121,6 +123,7 @@ def run():
 	setup_shared_bank_account()
 	trading.run()
 	background.run()
+	contract.setup()
 	for drum in frappe.get_all("Batch", pluck="name"):
 		set_drum_status(drum)
 	frappe.db.commit()

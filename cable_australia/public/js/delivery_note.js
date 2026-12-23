@@ -4,6 +4,15 @@ frappe.ui.form.on("Delivery Note", {
 			(row) => row.item_code && !row.batch_no && !row.serial_and_batch_bundle
 		);
 		if (frm.doc.docstatus === 1 && !frm.doc.is_return) after_dispatch(frm);
+		if (frm.doc.docstatus === 0 && frm.doc.ca_document_pack && !frm.is_dirty()) {
+			const left = !frm.doc.ca_site_ready || !frm.doc.ca_driver_inducted;
+			frm.set_intro(
+				left
+					? __("Drums and papers are done. Confirm the site and the driver, save, then press Submit when the truck leaves.")
+					: __("All checked. Press Submit when the truck leaves."),
+				"blue"
+			);
+		}
 		if (frm.doc.docstatus !== 0 || frm.doc.is_return || !waiting.length) return;
 		const hint = __("Press Suggest drums to choose the smallest drums that fit.");
 		add_main_action(frm, hint, __("Suggest drums"), async () => {
@@ -26,7 +35,9 @@ frappe.ui.form.on("Delivery Note", {
 
 function after_dispatch(frm) {
 	if (!frm.doc.ca_proof_of_delivery) {
-		const hint = frm.has_perm("write")
+		const hint = frm.doc.ca_rate_contract
+			? __("On its way. The customer signs on their phone, and the invoice then makes itself.")
+			: frm.has_perm("write")
 			? __("Delivered? Fill in who received it and when, then attach the signed proof. It saves by itself.")
 			: __("Waiting for the signed proof of delivery.");
 		frm.set_intro(hint, "blue");

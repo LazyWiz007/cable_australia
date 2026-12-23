@@ -1,0 +1,8 @@
+{% extends "templates/web.html" %}
+{% block title %}Track order{% endblock %}
+{% block page_content %}
+<link rel="stylesheet" href="/assets/frappe/js/lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="/assets/cable_australia/css/contract.css">
+<main class="ca" id="ca-track" aria-busy="true"><p class="ca-quiet">Loading your order…</p></main>
+{% endblock %}
+{% block script %}<script src="/assets/frappe/js/lib/leaflet/leaflet.js"></script><script src="/assets/cable_australia/js/contract_shared.js"></script><script src="/assets/cable_australia/js/track_order.js"></script>{% endblock %}

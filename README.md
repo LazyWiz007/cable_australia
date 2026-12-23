@@ -77,6 +77,7 @@ After `demo.setup.run`, these commands play the order from enquiry to matched pa
 | To do this | Run |
 |---|---|
 | Play the whole order | `bench --site development.localhost execute cable_australia.demo.order.run` |
+| Play a rate contract order | `bench --site development.localhost execute cable_australia.demo.contract.run` |
 | Stop after a step, then carry on by hand | `bench --site development.localhost execute cable_australia.demo.order.run --kwargs '{"upto": 8}'` |
 | Make the bank file for matching by hand | `bench --site development.localhost execute cable_australia.demo.order.bank_file` |
 | Clear the order and start again | `bench --site development.localhost execute cable_australia.demo.order.reset` |
